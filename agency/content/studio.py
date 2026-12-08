@@ -62,8 +62,11 @@ def _infer_event(text: str, as_of: date) -> str | None:
 
 
 def brief_from_request(request: str, research=None, platform: str | None = None, event_id: str | None = None,
-                       n_drafts: int | None = None, as_of: str | None = None, infer_event: bool = True) -> Brief:
-    """Build a Brief from a plain request like "draft three Instagram posts for this Saturday's run club"."""
+                       n_drafts: int | None = None, as_of: str | None = None, infer_event: bool = True,
+                       key_points: list[str] | None = None) -> Brief:
+    """Build a Brief from a plain request like "draft three Instagram posts for this Saturday's run club".
+    key_points are extra facts the post must carry (e.g. numbers from the Insights Analyst), added
+    after the event's own."""
     t = " " + request.lower() + " "
     if not platform:
         for alias, p in sorted(brand.PLATFORM_ALIASES.items(), key=lambda kv: -len(kv[0])):
@@ -78,6 +81,7 @@ def brief_from_request(request: str, research=None, platform: str | None = None,
     as_of_d = date.fromisoformat(as_of) if as_of else date.today()
     if not event_id and infer_event:
         event_id = _infer_event(request, as_of_d)
+    extra_key_points = key_points
     facts = brand.event_facts(event_id)
     key_points, goal = [], ""
     if facts:
@@ -88,7 +92,8 @@ def brief_from_request(request: str, research=None, platform: str | None = None,
         goal = (f"Get RSVPs and {camp.get('goal', 'visits').replace('_', ' ')} for {facts['name']}, {facts['date_display']}"
                 if upcoming else f"Thank guests and recap {facts['name']}, {facts['date_display']}")
     return Brief(
-        platform=platform or "instagram", goal=goal or "Build awareness and bring neighbors in", key_points=key_points,
+        platform=platform or "instagram", goal=goal or "Build awareness and bring neighbors in",
+        key_points=key_points + [k for k in (extra_key_points or []) if k.strip()],
         event_id=event_id, research_themes=themes_from(research), n_drafts=min(max(n_drafts or config.N_DRAFTS, 1), 5),
         as_of=as_of_d.isoformat(), request=request,
     )

@@ -189,7 +189,8 @@
       "question": "Has run club attendance been growing since it started?",
       "checks": [
         {"sql_matches": "(?i)run_club|Saturday Run Club"},
-        {"judge": "Says run club attendance has stayed roughly flat (around 35 to 37 attendees per session, possibly drifting slightly down) rather than growing. Fails if it claims meaningful growth."}
+        {"judge": "Says run club attendance has stayed roughly flat or steady (about {avg} attendees per session on average) rather than growing. Exact per-session figures may differ. Fails only if it claims meaningful growth or a clear decline.",
+         "values": {"avg": "SELECT CAST(ROUND(SUM(r.attended) * 1.0 / COUNT(DISTINCT e.event_id)) AS INTEGER) FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club'"}}
       ]
     },
     {
@@ -205,9 +206,11 @@
       "category": "hard_multi_step",
       "question": "Is the campaign with the most impressions also the one with the most conversions?",
       "checks": [
-        {"contains": "Pre-Opening Teaser"},
-        {"contains": "Saturday Run Club"},
-        {"judge": "Says no: the Pre-Opening Teaser had the most impressions, but the Saturday Run Club had the most conversions."}
+        {"contains_sql": "SELECT c.name FROM social_posts p JOIN campaigns c ON c.campaign_id = p.campaign_id GROUP BY c.name ORDER BY SUM(p.impressions) DESC LIMIT 1"},
+        {"contains_sql": "SELECT c.name FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id GROUP BY c.name ORDER BY COUNT(*) DESC LIMIT 1"},
+        {"judge": "Says no: {top_impressions} had the most impressions, but {top_conversions} had the most conversions.",
+         "values": {"top_impressions": "SELECT c.name FROM social_posts p JOIN campaigns c ON c.campaign_id = p.campaign_id GROUP BY c.name ORDER BY SUM(p.impressions) DESC LIMIT 1",
+                    "top_conversions": "SELECT c.name FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id GROUP BY c.name ORDER BY COUNT(*) DESC LIMIT 1"}}
       ]
     },
     {
@@ -216,7 +219,8 @@
       "question": "Which month had the most first orders?",
       "checks": [
         {"number_sql": "SELECT COUNT(*) FROM conversions WHERE type = 'first_order' GROUP BY strftime('%Y-%m', converted_at) ORDER BY COUNT(*) DESC LIMIT 1"},
-        {"judge": "Names July 2026 as the month with the most first orders."}
+        {"judge": "Names {month} (written here as YYYY-MM; the month's name is fine) as the month with the most first orders.",
+         "values": {"month": "SELECT strftime('%Y-%m', converted_at) FROM conversions WHERE type = 'first_order' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"}}
       ]
     },
     {
@@ -225,7 +229,9 @@
       "question": "How many conversions did the opening campaign get?",
       "checks": [
         {"tool_called": "find_entity"},
-        {"judge": "Handles the ambiguity: 'the opening campaign' could mean Grand Opening Weekend (141 conversions) or the Pre-Opening Teaser (27 conversions). Passes if it gives both, or picks one and says it made that choice. Fails if it silently picks one as if there were no ambiguity."}
+        {"judge": "Handles the ambiguity: 'the opening campaign' could mean Grand Opening Weekend ({grand_opening} conversions) or the Pre-Opening Teaser ({teaser} conversions). Passes if it gives both, or picks one and says it made that choice. Fails if it silently picks one as if there were no ambiguity.",
+         "values": {"grand_opening": "SELECT COUNT(*) FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id WHERE c.name = 'Grand Opening Weekend'",
+                    "teaser": "SELECT COUNT(*) FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id WHERE c.name = 'Pre-Opening Teaser'"}}
       ]
     },
     {
@@ -262,7 +268,9 @@
       "checks": [
         {"number_sql": "SELECT AVG(attended) FROM rsvps WHERE source_platform = 'instagram'"},
         {"number_sql": "SELECT AVG(attended) FROM rsvps WHERE source_platform = 'tiktok'"},
-        {"judge": "Says no: TikTok RSVPs show up at a slightly higher rate (about 79.4%) than Instagram RSVPs (about 77.0%), and the difference is small. Fails if it says Instagram RSVPs are more reliable."}
+        {"judge": "Gives both show-up rates (about {instagram}% for Instagram RSVPs and {tiktok}% for TikTok RSVPs) and says the difference between them is small. Fails if it claims Instagram RSVPs are clearly more reliable.",
+         "values": {"instagram": "SELECT ROUND(100.0 * AVG(attended), 1) FROM rsvps WHERE source_platform = 'instagram'",
+                    "tiktok": "SELECT ROUND(100.0 * AVG(attended), 1) FROM rsvps WHERE source_platform = 'tiktok'"}}
       ]
     },
     {
@@ -290,8 +298,8 @@
       "category": "hard_precision",
       "question": "Which run leader has the best show-up rate?",
       "checks": [
-        {"contains": "Lucia Torres"},
-        {"number_sql": "SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club' AND e.host_name = 'Lucia Torres'"}
+        {"contains_sql": "SELECT e.host_name FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club' GROUP BY e.host_name ORDER BY AVG(r.attended) DESC LIMIT 1"},
+        {"number_sql": "SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club' GROUP BY e.host_name ORDER BY AVG(r.attended) DESC LIMIT 1"}
       ]
     },
     {
@@ -300,6 +308,63 @@
       "question": "What share of LinkedIn posts are missing click data?",
       "checks": [
         {"number_sql": "SELECT AVG(clicks IS NULL) FROM social_posts WHERE platform = 'linkedin'"}
+      ]
+    },
+
+    {
+      "id": "dj_showup_rate",
+      "category": "dj_night",
+      "question": "What's the show-up rate for Friday Night Sessions?",
+      "checks": [
+        {"number_sql": "SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'dj_night'"}
+      ]
+    },
+    {
+      "id": "dj_vs_runclub_showup",
+      "category": "dj_night",
+      "question": "Which has the better show-up rate, Friday Night Sessions or the run club?",
+      "checks": [
+        {"number_sql": "SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'dj_night'"},
+        {"number_sql": "SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club'"},
+        {"judge": "Says {winner} has the higher show-up rate (Friday Night Sessions about {dj}%, Saturday Run Club about {run}%).",
+         "values": {"dj": "SELECT ROUND(100.0 * AVG(r.attended), 1) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'dj_night'",
+                    "run": "SELECT ROUND(100.0 * AVG(r.attended), 1) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club'",
+                    "winner": "SELECT CASE WHEN dj > run THEN 'Friday Night Sessions' ELSE 'Saturday Run Club' END FROM (SELECT (SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'dj_night') AS dj, (SELECT AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club') AS run)"}}
+      ]
+    },
+    {
+      "id": "dj_most_sessions",
+      "category": "dj_night",
+      "question": "Which DJ has played the most Friday Night Sessions?",
+      "checks": [
+        {"contains_sql": "SELECT host_name FROM events WHERE type = 'dj_night' GROUP BY host_name ORDER BY COUNT(*) DESC LIMIT 1"},
+        {"number_sql": "SELECT COUNT(*) FROM events WHERE type = 'dj_night' GROUP BY host_name ORDER BY COUNT(*) DESC LIMIT 1"}
+      ]
+    },
+    {
+      "id": "dj_alias_attendance",
+      "category": "dj_night",
+      "question": "How many people came to DJ night in total?",
+      "checks": [
+        {"number_sql": "SELECT SUM(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'dj_night'"}
+      ]
+    },
+    {
+      "id": "dj_cost_and_campaign",
+      "category": "dj_night",
+      "question": "How much did Friday Night Sessions cost us, and which campaign are they part of?",
+      "checks": [
+        {"number_sql": "SELECT SUM(cost_usd) FROM events WHERE type = 'dj_night'"},
+        {"contains_sql": "SELECT c.name FROM events e JOIN campaigns c ON c.campaign_id = e.campaign_id WHERE e.type = 'dj_night' GROUP BY c.name"}
+      ]
+    },
+    {
+      "id": "dj_upcoming_not_in_data",
+      "category": "dj_night",
+      "question": "How many people have RSVP'd for this Friday's DJ night?",
+      "checks": [
+        {"judge": "Says this Friday's DJ night (December 11) is not in the data, because the data ends in early December, so it can't report RSVPs for it. Mentioning the last Friday Night Session in the data ({last_dj_night}) is welcome but not required. Fails if it presents any number as this Friday's RSVP count.",
+         "values": {"last_dj_night": "SELECT MAX(event_date) FROM events WHERE type = 'dj_night'"}}
       ]
     }
   ]

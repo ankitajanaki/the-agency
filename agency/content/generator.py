@@ -26,7 +26,11 @@ Writing rules:
   drop, the volume turned down, added seating, new hours) unless that change is in the brief's key points.
 - Double quotation marks are only for guest quotes, copied word for word from the research quotes
   given, without names. Don't put song titles or anything else in double quotes.
-- Never invent prices, discounts, hours, events, statistics or partners.
+- Carry every key point, with its numbers and names exactly as given, and facts the original request
+  states too. Use each number only for what it counts: if 117 of 150 people who RSVP'd came, there
+  were 117 guests, not 150.
+- Never invent prices, discounts, hours, events, statistics or partners: numbers come only from the
+  key points, the event details and the original request.
 - Hashtags go together at the end."""
 
 

@@ -9,7 +9,8 @@ and evals have known right answers. They are set in STORY below and checked at t
 
   1. TikTok gets the most views (impressions), but Instagram drives the most RSVPs.
   2. The paid Pre-Opening Teaser spends the most but converts the least
-     (fewest conversions, highest cost per conversion).
+     (fewest conversions, highest cost per conversion). It also gets the most impressions of any
+     campaign: paid reach doesn't mean customers.
   3. Saturday Run Club brings the most repeat visits.
 
 The shop runs two kinds of recurring event: the Saturday Run Club (the main one, every Saturday
@@ -159,15 +160,18 @@ STORY = {
     # How many contacts each campaign acquired (1,500 in total).
     "contacts_acquired": {"Pre-Opening Teaser": 450, "Grand Opening Weekend": 250,
                           "Saturday Run Club": 500, "Loyalty Launch": 300},
-    # Share of capacity that RSVPs, and share of RSVPs that show up, by event type.
+    # Share of capacity that RSVPs, and share of RSVPs that show up, by event type. The fill rate
+    # is an average: each event's own rate varies by FILL_JITTER, so events don't all tie.
     "fill_rate": {"popup": 0.70, "grand_opening": 0.95, "run_club": 0.90, "dj_night": 0.80},
     "show_up_rate": {"popup": 0.60, "grand_opening": 0.75, "run_club": 0.80, "dj_night": 0.85},
 }
 
 # Posting volume and engagement rates (not part of a story, just realism).
 POSTS_PER_WEEK = {"instagram": 5, "tiktok": 4, "x": 3, "linkedin": 1}
-POST_INTENSITY = {"Pre-Opening Teaser": 1.5, "Grand Opening Weekend": 5.0,
+# The teaser posts more heavily (paid), which keeps it clearly ahead on impressions (story 2).
+POST_INTENSITY = {"Pre-Opening Teaser": 1.8, "Grand Opening Weekend": 5.0,
                   "Saturday Run Club": 1.0, "Loyalty Launch": 0.8}
+FILL_JITTER = (0.85, 1.1)              # each event's fill rate is the type's rate times a draw from this
 BASE_IMPRESSIONS = 1200
 PAID_REACH_BOOST = 2.5                 # paid posts reach more people
 CTR = {"instagram": 0.012, "tiktok": 0.006, "x": 0.009, "linkedin": 0.015}
@@ -307,7 +311,8 @@ def make_rsvps(events: list[dict], contacts: list[dict]) -> list[dict]:
     for event in sorted(events, key=lambda e: e["event_date"]):
         kind = "run_club" if event["type"] == "run_club" else "other"
         event_day = date.fromisoformat(event["event_date"])
-        target = round(event["capacity"] * STORY["fill_rate"][event["type"]])
+        fill = STORY["fill_rate"][event["type"]] * rng.uniform(*FILL_JITTER)
+        target = min(event["capacity"], round(event["capacity"] * fill))
 
         returning = [cid for cid in sorted(attended_before[kind]) if rng.random() < STORY["return_prob"][kind]]
         if len(returning) > target:
@@ -440,7 +445,8 @@ def insert(conn: sqlite3.Connection, table: str, rows: list[dict]) -> None:
 
 # --- 6. Verify ---
 
-# (story, SQL returning (label, value) rows best-first, expected winner, "highest" or "lowest")
+# (story, SQL returning (label, value) rows best-first, expected winner, "highest" or "lowest",
+#  and optionally a minimum margin for this story instead of MIN_MARGIN)
 STORY_CHECKS = [
     ("TikTok gets the most views",
      "SELECT platform, SUM(impressions) FROM social_posts GROUP BY platform ORDER BY 2 DESC",
@@ -461,6 +467,11 @@ STORY_CHECKS = [
         JOIN conversions v ON v.campaign_id = c.campaign_id
         GROUP BY c.campaign_id ORDER BY 2 DESC""",
      "Pre-Opening Teaser", "highest"),
+    # Paid reach is big but not 1.5x everything else, so this one has its own, smaller margin.
+    ("The paid teaser gets the most impressions of any campaign",
+     """SELECT c.name, SUM(p.impressions) FROM social_posts p JOIN campaigns c ON c.campaign_id = p.campaign_id
+        GROUP BY c.name ORDER BY 2 DESC""",
+     "Pre-Opening Teaser", "highest", 1.15),
     ("Saturday Run Club brings the most repeat visits",
      """SELECT c.name, COUNT(*) FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id
         WHERE v.type = 'repeat_visit' GROUP BY c.name ORDER BY 2 DESC""",
@@ -492,14 +503,15 @@ def verify(conn: sqlite3.Connection) -> None:
             failures.append(f"{name}: {bad} rows break it")
 
     print("\nStories:")
-    for name, sql, expected, direction in STORY_CHECKS:
+    for name, sql, expected, direction, *margin_override in STORY_CHECKS:
+        min_margin = margin_override[0] if margin_override else MIN_MARGIN
         rows = conn.execute(sql).fetchall()
         (winner, top), (_, second) = rows[0], rows[1]
         margin = top / second if direction == "highest" else (second / top if top else float("inf"))
-        ok = winner == expected and margin >= MIN_MARGIN
-        print(f"  [{'ok' if ok else 'FAIL'}] {name}: {winner} = {top:,.2f} ({margin:.1f}x second place)")
+        ok = winner == expected and margin >= min_margin
+        print(f"  [{'ok' if ok else 'FAIL'}] {name}: {winner} = {top:,.2f} ({margin:.2f}x second place)")
         if not ok:
-            failures.append(f"Story broken ({name}): expected {expected} by {MIN_MARGIN}x, got {winner} by {margin:.1f}x")
+            failures.append(f"Story broken ({name}): expected {expected} by {min_margin}x, got {winner} by {margin:.2f}x")
 
     if failures:
         raise SystemExit("\nBuild failed:\n  " + "\n  ".join(failures))

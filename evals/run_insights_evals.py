@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))  # so `agency` imports when run as a script
 from agents import Agent, RunHooks, Runner  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
-from agency.insights import MAX_TURNS, insights_agent  # noqa: E402
+from agency.insights import run_insights  # noqa: E402
 from agency.insights.db import MAPPINGS_PATH, run_query  # noqa: E402
 from agency.models import GEMINI_SETTINGS, MODEL_NAME, gemini  # noqa: E402
 
@@ -122,10 +122,19 @@ async def judge(question: str, answer: str, rubric: str) -> tuple[bool, str]:
 
 # --- Scoring one case ---
 
+def fill_rubric(rubric: str, values: dict[str, str]) -> str:
+    """Put reference values into a judge rubric: {name} becomes the result of values[name]'s SQL.
+
+    Rubrics that quote numbers this way stay correct when the data changes, like number_sql does.
+    """
+    return rubric.format(**{name: reference_value(sql) for name, sql in values.items()})
+
+
 async def score(case: dict, answer: str, executed_sql: list[str], tools_called: set[str]) -> list[dict]:
     results = []
     for check in case["checks"]:
-        (kind, spec), = check.items()
+        kind = next(k for k in check if k != "values")  # 'values' only feeds a judge rubric
+        spec = check[kind]
         if kind in ("number", "number_sql"):
             expected = spec if kind == "number" else reference_value(spec)
             passed = states_number(answer, float(expected))
@@ -144,7 +153,7 @@ async def score(case: dict, answer: str, executed_sql: list[str], tools_called: 
             passed = spec in tools_called
             detail = f"called {spec}" if passed else f"never called {spec}"
         elif kind == "judge":
-            passed, detail = await judge(case["question"], answer, spec)
+            passed, detail = await judge(case["question"], answer, fill_rubric(spec, check.get("values", {})))
         else:
             raise ValueError(f"Unknown check type '{kind}' in case {case['id']}")
         results.append({"check": kind, "passed": passed, "detail": detail})
@@ -155,18 +164,20 @@ async def run_case(case: dict, semaphore: asyncio.Semaphore) -> dict:
     async with semaphore:
         hooks = RecordToolCalls()
         start = time.monotonic()
-        answer, sql, error, tokens = "", [], None, None
+        answer, sql, error, tokens, ran_out_of_turns = "", [], None, None, False
         try:
-            result = await Runner.run(insights_agent, case["question"], max_turns=MAX_TURNS, hooks=hooks)
+            result = await run_insights(case["question"], hooks=hooks)
             answer, sql = result.final_output.answer, result.final_output.sql
             tokens = result.context_wrapper.usage.total_tokens
+            ran_out_of_turns = result.context_wrapper.context.get("ran_out_of_turns", False)
         except Exception as e:  # max turns, model errors: the case fails, the run goes on
             error = f"{type(e).__name__}: {str(e)[:300]}"
         seconds = round(time.monotonic() - start, 1)
 
         executed_sql = [c["args"].get("query", "") for c in hooks.calls if c["tool"] == "run_sql"]
         if error:
-            checks = [{"check": next(iter(c)), "passed": False, "detail": f"run failed: {error}"} for c in case["checks"]]
+            checks = [{"check": next(k for k in c if k != "values"), "passed": False, "detail": f"run failed: {error}"}
+                      for c in case["checks"]]
         else:
             checks = await score(case, answer, executed_sql, {c["tool"] for c in hooks.calls})
 
@@ -175,7 +186,7 @@ async def run_case(case: dict, semaphore: asyncio.Semaphore) -> dict:
             "passed": all(c["passed"] for c in checks), "checks": checks,
             "answer": answer, "reported_sql": sql, "error": error,
             "tool_calls": len(hooks.calls), "failed_tool_calls": sum(c["failed"] for c in hooks.calls),
-            "calls": hooks.calls, "seconds": seconds, "tokens": tokens,
+            "calls": hooks.calls, "seconds": seconds, "tokens": tokens, "ran_out_of_turns": ran_out_of_turns,
         }
 
 
@@ -184,7 +195,8 @@ async def run_case(case: dict, semaphore: asyncio.Semaphore) -> dict:
 def report(runs: list[dict]) -> None:
     for run in runs:
         mark = "PASS" if run["passed"] else "FAIL"
-        print(f"{mark}  {run['id']:<34} {run['tool_calls']:>2} tools, {run['failed_tool_calls']} failed, {run['seconds']:>5}s")
+        fallback = "  (hit turn limit, answered from findings)" if run["ran_out_of_turns"] else ""
+        print(f"{mark}  {run['id']:<34} {run['tool_calls']:>2} tools, {run['failed_tool_calls']} failed, {run['seconds']:>5}s{fallback}")
         if not run["passed"]:
             for check in run["checks"]:
                 if not check["passed"]:
@@ -208,6 +220,7 @@ def report(runs: list[dict]) -> None:
     checks = [c for r in runs for c in r["checks"]]
     print(f"\nCases:  {sum(r['passed'] for r in runs)}/{len(runs)} passed")
     print(f"Checks: {sum(c['passed'] for c in checks)}/{len(checks)} passed")
+    print(f"Turn-limit fallback used in {sum(r['ran_out_of_turns'] for r in runs)} of {len(runs)} runs")
     print(f"Avg {sum(r['tool_calls'] for r in runs) / len(runs):.1f} tool calls, "
           f"{sum(r['failed_tool_calls'] for r in runs)} failed tool calls in total, "
           f"avg {sum(r['seconds'] for r in runs) / len(runs):.1f}s per case")

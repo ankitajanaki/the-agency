@@ -7,9 +7,9 @@ import asyncio
 import json
 import sys
 
-from agents import RunHooks, Runner
+from agents import RunHooks
 
-from . import MAX_TURNS, insights_agent
+from . import run_insights
 
 
 class PrintToolCalls(RunHooks):
@@ -23,8 +23,10 @@ class PrintToolCalls(RunHooks):
 
 async def main(question: str) -> None:
     print(f"Q: {question}\n")
-    result = await Runner.run(insights_agent, question, max_turns=MAX_TURNS, hooks=PrintToolCalls())
+    result = await run_insights(question, hooks=PrintToolCalls())
     output = result.final_output
+    if result.context_wrapper.context.get("ran_out_of_turns"):
+        print("\n(Hit the turn limit: this answer was written from the queries already run.)")
     print(f"\nA: {output.answer}\n")
     for query in output.sql:
         print(f"SQL: {query}\n")
