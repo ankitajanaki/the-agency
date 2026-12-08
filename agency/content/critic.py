@@ -18,7 +18,9 @@ Rubric items (score each 1 to 5, using the table in the brand voice guide):
 - warmth: speaks to the reader as a neighbor, inclusive; not corporate or salesy.
 - laid_back_tone: calm rhythm, at most one exclamation mark, no all caps, no hype or pressure.
 - event_detail: accurate, specific detail (the run leader or DJ by name; for runs the 5K, the pace,
-  the coffee after; for DJ nights the genre and the room); not generic "great vibes".
+  the coffee after; for DJ nights the genre and the room); not generic "great vibes". Carries the
+  brief's key points and the facts the request states, each number used for what it counts
+  (people who came are not people who RSVP'd).
 - cta_clarity: exactly one clear next step that fits the platform.
 - platform_fit: length, hashtags, emoji and format follow the platform rules for this platform.
 - grounded_in_research: reflects what guests actually said where relevant, honestly and without

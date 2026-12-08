@@ -71,6 +71,7 @@ async def draft_social_posts(
     event_id: str | None = None,
     n_drafts: int | None = None,
     research_themes: str | None = None,
+    key_points: list[str] | None = None,
 ) -> str:
     """Drafts on-brand social posts for MarketMind Coffee. Each draft is checked against the brand's
     hard rules and scored by a brand-voice critic, then revised until it passes (up to 3 rounds).
@@ -86,13 +87,15 @@ async def draft_social_posts(
         n_drafts: Optional number of drafts, 1 to 5. Inferred from the request, default 3.
         research_themes: Optional. The customer_researcher's output (its full JSON or its themes), so
             the posts reflect what guests said.
+        key_points: Optional facts the posts must carry, each with what its number counts, e.g.
+            ["117 people came to the Grand Opening Party, out of 150 who RSVP'd"].
     """
     try:
         event_id = _check_event_id(request, event_id or None)
         # create_posts() makes blocking model calls: run it off the event loop.
         research = _verified_themes(research_themes) if research_themes else None
         r = await asyncio.to_thread(create_posts, request, research=research, platform=platform or None,
-                                    event_id=event_id, n_drafts=n_drafts or None)
+                                    event_id=event_id, n_drafts=n_drafts or None, key_points=key_points or None)
     except Exception as e:  # no gcloud credentials, model errors, ...: tell the router instead of crashing the run
         return json.dumps({"status": "error", "message": f"The Content Studio failed: {type(e).__name__}: {str(e)[:300]}"})
     return r.model_dump_json(exclude={"drafts": {"__all__": {"history"}}})

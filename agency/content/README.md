@@ -47,6 +47,24 @@ Friday's DJ night" is EVT-032 with DJ Static Bloom; "thank everyone who came to 
 last Saturday run before today). Pass `platform`, `event_id` or `n_drafts`
 to override.
 
+Pass `key_points` for facts the posts must carry, each saying what its number counts, e.g.
+`["117 people came to the Grand Opening Party, out of 150 who RSVP'd"]`. The router does this
+with numbers from the Insights Analyst. Key points are added after the event's own. The
+`key_point` rule warns when a key point is missing from a draft: a key point with numbers needs
+one of them, written as digits. Facts stated in the request itself are part of the brief too,
+but only key points are checked.
+
+The platforms' call-to-action styles ("RSVP at the link in bio", "save a spot") are written for
+upcoming events. For other posts, the brief tells the generator and critic what the call to action
+should be:
+- A recap of a past event points to what's next ("Save a spot for the next one at the link in bio"),
+  not an RSVP to the event that already happened.
+- A post with no event (opening hours, the loyalty program) points to the shop or to the action in
+  the key points ("Find us at the link in bio", "Sign up at the counter"), with no RSVP.
+
+Without this, the critic marks down an RSVP that makes no sense, then also marks down a call to
+action that isn't in the platform's style, and the draft ends `needs_review`.
+
 ## Hard rules (agency/content/rules.py)
 
 Checked in code before the critic, from data/brand/compliance_rules.md and platform_rules.md.
@@ -66,6 +84,8 @@ A draft with any error is never marked `passed` and can't be approved.
 | late_night | no "all night", "the whole night", "till late", "get loud" (DJ nights end at 11pm) |
 | hashtag_count, brand_hashtag, emoji_count, link_in_body | platform rules |
 | exclamation, all_caps | at most one "!", no shouting |
+
+Warnings don't block `passed`. They go to the critic and the reviser as style notes: `target_length`, `other_host`, `check_change`, `hashtag_position`, `alt_text`, and `key_point` (a key point from the brief is missing from the post).
 
 ## Eval
 

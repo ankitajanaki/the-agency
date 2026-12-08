@@ -26,8 +26,22 @@ def brief_block(brief: Brief) -> str:
             + f"Capacity {facts['capacity']}. "
             + ("Serves alcohol: posts must say \"21+ with ID\"." if brief.serves_alcohol else "No alcohol is served.")
         )
+    if not facts:
+        # The platform CTA styles are written for events ("RSVP at the link in bio", "save a spot").
+        # Without this, a post with no event asks for an RSVP to nothing, the critic marks it down,
+        # and the reviser keeps it.
+        lines.append("This post isn't about an event, so there is nothing to RSVP to. Its one call to action "
+                     "fits the platform's style and points to the shop or to the action the key points give, e.g. "
+                     "\"Find us at the link in bio\" or \"Sign up at the counter\". Don't ask for an RSVP or to save a spot.")
     if brief.as_of:
         lines.append(f"Today's date: {brief.as_of}")
+        if facts and facts["date"] < brief.as_of:
+            # The platform CTA styles ("RSVP at the link in bio", "save a spot") are for upcoming
+            # events. Without this, a recap's CTA swings between "RSVPs to a past event" and "not an
+            # approved CTA style" and never passes.
+            lines.append("This event has already happened: the post is a recap. Its one call to action points to "
+                         "what's next, in the platform's CTA style, e.g. \"Save a spot for the next one at the link "
+                         "in bio\". Don't ask people to RSVP to this event.")
     if brief.research_themes:
         th = []
         for t in brief.research_themes:
@@ -37,5 +51,5 @@ def brief_block(brief: Brief) -> str:
     else:
         lines.append("What guests told us: no research was passed for this brief.")
     if brief.request:
-        lines.append(f"Original request: {brief.request}")
+        lines.append(f"Original request (facts it states are part of the brief): {brief.request}")
     return "\n\n".join(lines)
