@@ -1,0 +1,44 @@
+{
+  "_note": "Research themes handed to the Content Studio in the eval briefs, in the shape the Customer Researcher returns (agency.research.schema.Theme). Every quote is verbatim from data/research/corpus.jsonl under the cited doc_id, so the eval doesn't need a live research call.",
+  "fns": [
+    {"theme": "Music too loud to talk", "summary": "Many Friday guests love the vibe but say the volume makes conversation hard after 8.", "mentions": 6,
+     "quotes": [{"quote": "Love the vibe but it's way too loud to have a conversation after 8.", "doc_id": "SRV-0135"},
+                {"quote": "The sound level made it impossible to catch up with anyone.", "doc_id": "SRV-0085"}]},
+    {"theme": "Praise for the DJs", "summary": "Guests single out the selectors, Selector Rue especially, for warm, well-judged sets.", "mentions": 4,
+     "quotes": [{"quote": "Huge props to Selector Rue, the track selection was perfect.", "doc_id": "SRV-0084"},
+                {"quote": "The DJ, Selector Rue, kept the energy warm without going too hard.", "doc_id": "INT-005"}]},
+    {"theme": "Great espresso", "summary": "The espresso and cortados are a consistent highlight.", "mentions": 5,
+     "quotes": [{"quote": "The espresso is genuinely excellent, rich and not bitter at all.", "doc_id": "SRV-0087"}]},
+    {"theme": "Sound system quality", "summary": "The sound system is praised as warm and clear.", "mentions": 3,
+     "quotes": [{"quote": "Audio setup is clearly high end, the low end is clean not muddy.", "doc_id": "SRV-0132"}]},
+    {"theme": "Pastries sell out", "summary": "Croissants and pastries run out early on Fridays.", "mentions": 3,
+     "quotes": [{"quote": "They ran out of croissants really fast.", "doc_id": "SRV-0087"}]}
+  ],
+  "opening": [
+    {"theme": "Long line at the opening", "summary": "Opening weekend guests waited a long time to get in and to order.", "mentions": 5,
+     "quotes": [{"quote": "Waited close to an hour just to order a drink on opening day.", "doc_id": "INT-001"},
+                {"quote": "Long wait outside, would have been nice if someone came by with water or samples.", "doc_id": "INT-002"}]},
+    {"theme": "Music too loud", "summary": "The opening party was too loud to talk for some neighbors.", "mentions": 4,
+     "quotes": [{"quote": "The music was so loud we couldn't hear each other talk.", "doc_id": "INT-003"}]},
+    {"theme": "Friendly staff", "summary": "Staff stayed warm even when it was busy.", "mentions": 2,
+     "quotes": [{"quote": "Staff were warm and welcoming even when it was slammed.", "doc_id": "REV-0031"}]}
+  ],
+  "daytime": [
+    {"theme": "Want more daytime sets", "summary": "Neighbors, parents and workers ask for daytime or weekend afternoon music.", "mentions": 6,
+     "quotes": [{"quote": "So, more daytime sets please, the evening events are hard with work.", "doc_id": "INT-003"},
+                {"quote": "A Sunday afternoon DJ would be my dream weekend plan.", "doc_id": "SRV-0088"}]},
+    {"theme": "Cozy room", "summary": "Guests like the room and the record wall.", "mentions": 3,
+     "quotes": [{"quote": "The space feels cozy and the record wall is gorgeous.", "doc_id": "SRV-0131"}]},
+    {"theme": "Vinyl sounds warm", "summary": "Records sound warm and detailed on the system.", "mentions": 3,
+     "quotes": [{"quote": "Vinyl sounds amazing in there, really warm.", "doc_id": "SRV-0137"},
+                {"quote": "Hearing records on those speakers was a treat, so much detail.", "doc_id": "INT-005"}]}
+  ],
+  "workers": [
+    {"theme": "Want more seating and outlets", "summary": "Remote workers and students would come daily with more seats and plugs.", "mentions": 5,
+     "quotes": [{"quote": "Would come daily to work if there was more seating.", "doc_id": "INT-001"}]},
+    {"theme": "Great coffee", "summary": "The coffee itself wins people over.", "mentions": 5,
+     "quotes": [{"quote": "Coffee itself is top notch, you can tell they care about the roast.", "doc_id": "INT-002"}]},
+    {"theme": "Calm daytime room", "summary": "Daytime is calm enough to read or work.", "mentions": 2,
+     "quotes": [{"quote": "Chill atmosphere during the day, perfect for reading.", "doc_id": "SRV-0134"}]}
+  ]
+}

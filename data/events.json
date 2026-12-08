@@ -1,0 +1,29 @@
+{
+  "_note": "Shared list of campaigns and events for Bassline Café. The research corpus (data/research/corpus.jsonl) uses these exact campaign_id and event_id values. The marketing database's campaigns and events tables should use the same ids, names and dates so the Insights Analyst and the Customer Researcher can be joined on event_id. Aliases are phrases people use for an event; both agents can use them for entity matching.",
+  "campaigns": [
+    {"campaign_id": "CMP-01", "name": "Pre-Opening Teaser", "start_date": "2026-09-01", "end_date": "2026-10-01", "goal": "awareness", "aliases": ["teaser", "pre-opening", "pop-ups", "popups"]},
+    {"campaign_id": "CMP-02", "name": "Grand Opening Weekend", "start_date": "2026-10-02", "end_date": "2026-10-04", "goal": "first visits", "aliases": ["grand opening", "opening weekend", "the opening", "opening party", "launch"]},
+    {"campaign_id": "CMP-03", "name": "Friday Night Sessions", "start_date": "2026-10-09", "end_date": "2026-12-18", "goal": "repeat visits", "aliases": ["friday night sessions", "friday nights", "fns", "dj night", "dj nights", "friday dj"]},
+    {"campaign_id": "CMP-04", "name": "Loyalty Launch", "start_date": "2026-11-02", "end_date": "2026-12-20", "goal": "loyalty signups", "aliases": ["loyalty", "loyalty program", "rewards", "vinyl sundays", "listening sessions"]}
+  ],
+  "events": [
+    {"event_id": "EVT-001", "campaign_id": "CMP-01", "name": "Pop-Up at Maria Hernandez Park", "event_date": "2026-09-12", "type": "pop_up", "dj_name": "Kofi Lane", "cost_usd": 850, "capacity": 150, "aliases": ["park pop-up", "first pop-up"]},
+    {"event_id": "EVT-002", "campaign_id": "CMP-01", "name": "Pop-Up at Knickerbocker Ave Market", "event_date": "2026-09-26", "type": "pop_up", "dj_name": "Selector Rue", "cost_usd": 920, "capacity": 120, "aliases": ["market pop-up", "second pop-up", "rainy pop-up"]},
+    {"event_id": "EVT-003", "campaign_id": "CMP-02", "name": "Grand Opening Launch Party", "event_date": "2026-10-02", "type": "opening_party", "dj_name": "Mara Vos", "cost_usd": 3200, "capacity": 200, "aliases": ["launch party", "opening night", "opening party"]},
+    {"event_id": "EVT-004", "campaign_id": "CMP-02", "name": "Grand Opening Block Party", "event_date": "2026-10-03", "type": "opening_party", "dj_name": "Kofi Lane", "cost_usd": 2600, "capacity": 300, "aliases": ["block party", "opening saturday"]},
+    {"event_id": "EVT-005", "campaign_id": "CMP-02", "name": "Grand Opening Vinyl Brunch", "event_date": "2026-10-04", "type": "vinyl_session", "dj_name": "Tomás Ibarra", "cost_usd": 1100, "capacity": 80, "aliases": ["vinyl brunch", "opening sunday"]},
+    {"event_id": "EVT-006", "campaign_id": "CMP-03", "name": "Friday Night Sessions #1", "event_date": "2026-10-09", "type": "dj_night", "dj_name": "Mara Vos", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-007", "campaign_id": "CMP-03", "name": "Friday Night Sessions #2", "event_date": "2026-10-16", "type": "dj_night", "dj_name": "Kofi Lane", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-008", "campaign_id": "CMP-03", "name": "Friday Night Sessions #3", "event_date": "2026-10-23", "type": "dj_night", "dj_name": "Selector Rue", "cost_usd": 550, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-009", "campaign_id": "CMP-03", "name": "Friday Night Sessions #4", "event_date": "2026-10-30", "type": "dj_night", "dj_name": "Nadia Sol", "cost_usd": 700, "capacity": 90, "aliases": ["halloween session"]},
+    {"event_id": "EVT-010", "campaign_id": "CMP-03", "name": "Friday Night Sessions #5", "event_date": "2026-11-06", "type": "dj_night", "dj_name": "Jules Okafor", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-011", "campaign_id": "CMP-03", "name": "Friday Night Sessions #6", "event_date": "2026-11-13", "type": "dj_night", "dj_name": "Mara Vos", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-012", "campaign_id": "CMP-03", "name": "Friday Night Sessions #7", "event_date": "2026-11-20", "type": "dj_night", "dj_name": "Tomás Ibarra", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-013", "campaign_id": "CMP-03", "name": "Friday Night Sessions #8", "event_date": "2026-11-27", "type": "dj_night", "dj_name": "Nadia Sol", "cost_usd": 700, "capacity": 90, "aliases": ["black friday session"]},
+    {"event_id": "EVT-014", "campaign_id": "CMP-03", "name": "Friday Night Sessions #9", "event_date": "2026-12-04", "type": "dj_night", "dj_name": "Kofi Lane", "cost_usd": 600, "capacity": 90, "aliases": []},
+    {"event_id": "EVT-015", "campaign_id": "CMP-03", "name": "Friday Night Sessions #10", "event_date": "2026-12-11", "type": "dj_night", "dj_name": "Selector Rue", "cost_usd": 600, "capacity": 90, "aliases": ["next friday"]},
+    {"event_id": "EVT-016", "campaign_id": "CMP-04", "name": "Vinyl Sunday Listening Session #1", "event_date": "2026-11-08", "type": "vinyl_session", "dj_name": "Tomás Ibarra", "cost_usd": 300, "capacity": 40, "aliases": ["vinyl sunday", "listening session"]},
+    {"event_id": "EVT-017", "campaign_id": "CMP-04", "name": "Vinyl Sunday Listening Session #2", "event_date": "2026-11-22", "type": "vinyl_session", "dj_name": "Jules Okafor", "cost_usd": 300, "capacity": 40, "aliases": []},
+    {"event_id": "EVT-018", "campaign_id": "CMP-04", "name": "Vinyl Sunday Listening Session #3", "event_date": "2026-12-06", "type": "vinyl_session", "dj_name": "Nadia Sol", "cost_usd": 300, "capacity": 40, "aliases": []}
+  ]
+}
