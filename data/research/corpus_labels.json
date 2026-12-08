@@ -1,0 +1,2301 @@
+{
+ "themes": {
+  "great_espresso": [
+   "INT-001",
+   "INT-002",
+   "INT-003",
+   "INT-005",
+   "INT-007",
+   "INT-008",
+   "INT-019",
+   "INT-022",
+   "INT-025",
+   "INT-031",
+   "INT-034",
+   "INT-037",
+   "INT-038",
+   "INT-040",
+   "INT-041",
+   "SRV-0004",
+   "SRV-0006",
+   "SRV-0007",
+   "SRV-0010",
+   "SRV-0011",
+   "SRV-0012",
+   "SRV-0014",
+   "SRV-0017",
+   "SRV-0021",
+   "SRV-0024",
+   "SRV-0027",
+   "SRV-0031",
+   "SRV-0033",
+   "SRV-0035",
+   "SRV-0042",
+   "SRV-0045",
+   "SRV-0057",
+   "SRV-0058",
+   "SRV-0060",
+   "SRV-0061",
+   "SRV-0064",
+   "SRV-0068",
+   "SRV-0069",
+   "SRV-0070",
+   "SRV-0071",
+   "SRV-0072",
+   "SRV-0076",
+   "SRV-0078",
+   "SRV-0082",
+   "SRV-0085",
+   "SRV-0086",
+   "SRV-0087",
+   "SRV-0090",
+   "SRV-0093",
+   "SRV-0096",
+   "SRV-0097",
+   "SRV-0098",
+   "SRV-0100",
+   "SRV-0102",
+   "SRV-0103",
+   "SRV-0104",
+   "SRV-0105",
+   "SRV-0106",
+   "SRV-0108",
+   "SRV-0111",
+   "SRV-0112",
+   "SRV-0114",
+   "SRV-0117",
+   "SRV-0120",
+   "SRV-0121",
+   "SRV-0122",
+   "SRV-0125",
+   "SRV-0127",
+   "SRV-0128",
+   "SRV-0131",
+   "SRV-0139",
+   "SRV-0140",
+   "SRV-0142",
+   "SRV-0146",
+   "SRV-0150",
+   "SRV-0152",
+   "SRV-0153",
+   "SRV-0154",
+   "SRV-0156",
+   "SRV-0159",
+   "REV-0010",
+   "REV-0013",
+   "REV-0014",
+   "REV-0015",
+   "REV-0016",
+   "REV-0018",
+   "REV-0022",
+   "REV-0023",
+   "REV-0026",
+   "REV-0030",
+   "REV-0031",
+   "REV-0033",
+   "REV-0035",
+   "REV-0036",
+   "REV-0038",
+   "REV-0039",
+   "REV-0040",
+   "REV-0041",
+   "REV-0043",
+   "REV-0044",
+   "REV-0045",
+   "REV-0049",
+   "REV-0052",
+   "REV-0054",
+   "REV-0055",
+   "REV-0057",
+   "REV-0058",
+   "REV-0059",
+   "REV-0060",
+   "REV-0061",
+   "REV-0062",
+   "REV-0063",
+   "REV-0064",
+   "REV-0066",
+   "REV-0068",
+   "REV-0072",
+   "REV-0076",
+   "REV-0077",
+   "REV-0078",
+   "REV-0079",
+   "REV-0080",
+   "REV-0081",
+   "REV-0083",
+   "REV-0088",
+   "REV-0089",
+   "REV-0091",
+   "REV-0093",
+   "REV-0096",
+   "REV-0098",
+   "REV-0100",
+   "REV-0101",
+   "REV-0103",
+   "REV-0105",
+   "REV-0107",
+   "REV-0108",
+   "REV-0110",
+   "REV-0112"
+  ],
+  "long_line_opening": [
+   "INT-001",
+   "INT-002",
+   "INT-006",
+   "INT-020",
+   "INT-023",
+   "INT-031",
+   "INT-037",
+   "SRV-0019",
+   "SRV-0021",
+   "SRV-0022",
+   "SRV-0025",
+   "SRV-0029",
+   "SRV-0030",
+   "SRV-0032",
+   "SRV-0033",
+   "SRV-0035",
+   "SRV-0036",
+   "SRV-0042",
+   "SRV-0044",
+   "SRV-0045",
+   "SRV-0047",
+   "SRV-0049",
+   "SRV-0054",
+   "SRV-0059",
+   "SRV-0062",
+   "REV-0018",
+   "REV-0051",
+   "REV-0063",
+   "REV-0085",
+   "REV-0102"
+  ],
+  "music_too_loud": [
+   "INT-001",
+   "INT-003",
+   "INT-004",
+   "INT-006",
+   "INT-007",
+   "INT-010",
+   "INT-012",
+   "INT-014",
+   "INT-015",
+   "INT-016",
+   "INT-018",
+   "INT-021",
+   "INT-022",
+   "INT-023",
+   "INT-024",
+   "INT-025",
+   "INT-026",
+   "INT-028",
+   "INT-029",
+   "INT-033",
+   "INT-034",
+   "INT-036",
+   "INT-037",
+   "INT-039",
+   "INT-040",
+   "INT-041",
+   "INT-042",
+   "SRV-0022",
+   "SRV-0023",
+   "SRV-0026",
+   "SRV-0028",
+   "SRV-0029",
+   "SRV-0033",
+   "SRV-0037",
+   "SRV-0039",
+   "SRV-0040",
+   "SRV-0041",
+   "SRV-0043",
+   "SRV-0044",
+   "SRV-0047",
+   "SRV-0050",
+   "SRV-0051",
+   "SRV-0057",
+   "SRV-0058",
+   "SRV-0062",
+   "SRV-0065",
+   "SRV-0071",
+   "SRV-0074",
+   "SRV-0075",
+   "SRV-0077",
+   "SRV-0085",
+   "SRV-0086",
+   "SRV-0091",
+   "SRV-0095",
+   "SRV-0100",
+   "SRV-0102",
+   "SRV-0104",
+   "SRV-0105",
+   "SRV-0106",
+   "SRV-0107",
+   "SRV-0111",
+   "SRV-0113",
+   "SRV-0117",
+   "SRV-0118",
+   "SRV-0119",
+   "SRV-0123",
+   "SRV-0127",
+   "SRV-0128",
+   "SRV-0129",
+   "SRV-0131",
+   "SRV-0133",
+   "SRV-0134",
+   "SRV-0135",
+   "REV-0010",
+   "REV-0011",
+   "REV-0012",
+   "REV-0014",
+   "REV-0015",
+   "REV-0018",
+   "REV-0019",
+   "REV-0020",
+   "REV-0022",
+   "REV-0024",
+   "REV-0025",
+   "REV-0032",
+   "REV-0033",
+   "REV-0036",
+   "REV-0037",
+   "REV-0039",
+   "REV-0041",
+   "REV-0042",
+   "REV-0043",
+   "REV-0044",
+   "REV-0045",
+   "REV-0049",
+   "REV-0050",
+   "REV-0051",
+   "REV-0053",
+   "REV-0058",
+   "REV-0059",
+   "REV-0061",
+   "REV-0063",
+   "REV-0064",
+   "REV-0065",
+   "REV-0066",
+   "REV-0068",
+   "REV-0069",
+   "REV-0070",
+   "REV-0073",
+   "REV-0075",
+   "REV-0076",
+   "REV-0079",
+   "REV-0080",
+   "REV-0081",
+   "REV-0082",
+   "REV-0083",
+   "REV-0085",
+   "REV-0086",
+   "REV-0090",
+   "REV-0091",
+   "REV-0092",
+   "REV-0093",
+   "REV-0094",
+   "REV-0095",
+   "REV-0096",
+   "REV-0097",
+   "REV-0100",
+   "REV-0102",
+   "REV-0103",
+   "REV-0104",
+   "REV-0106",
+   "REV-0107",
+   "REV-0111"
+  ],
+  "seating_laptop": [
+   "INT-001",
+   "INT-002",
+   "INT-004",
+   "INT-007",
+   "INT-014",
+   "INT-018",
+   "INT-019",
+   "INT-020",
+   "INT-025",
+   "INT-026",
+   "INT-031",
+   "INT-032",
+   "INT-034",
+   "INT-035",
+   "INT-037",
+   "INT-038",
+   "INT-039",
+   "INT-041",
+   "REV-0019",
+   "REV-0021",
+   "REV-0026",
+   "REV-0027",
+   "REV-0028",
+   "REV-0029",
+   "REV-0047",
+   "REV-0050",
+   "REV-0055",
+   "REV-0057",
+   "REV-0068",
+   "REV-0071",
+   "REV-0073",
+   "REV-0093",
+   "REV-0096",
+   "REV-0100",
+   "REV-0103"
+  ],
+  "wifi_slow": [
+   "INT-001",
+   "INT-005",
+   "INT-007",
+   "INT-010",
+   "INT-011",
+   "INT-013",
+   "INT-018",
+   "INT-019",
+   "INT-023",
+   "INT-025",
+   "INT-026",
+   "INT-030",
+   "INT-031",
+   "INT-038",
+   "REV-0019",
+   "REV-0027",
+   "REV-0028",
+   "REV-0046",
+   "REV-0055",
+   "REV-0064",
+   "REV-0066",
+   "REV-0082",
+   "REV-0097"
+  ],
+  "price_high": [
+   "INT-002",
+   "INT-004",
+   "INT-006",
+   "INT-008",
+   "INT-009",
+   "INT-013",
+   "INT-014",
+   "INT-015",
+   "INT-017",
+   "INT-020",
+   "INT-024",
+   "INT-025",
+   "INT-026",
+   "INT-027",
+   "INT-028",
+   "INT-032",
+   "INT-033",
+   "INT-039",
+   "INT-042",
+   "SRV-0003",
+   "SRV-0004",
+   "SRV-0008",
+   "SRV-0009",
+   "SRV-0016",
+   "SRV-0020",
+   "SRV-0028",
+   "SRV-0032",
+   "SRV-0039",
+   "SRV-0041",
+   "SRV-0052",
+   "SRV-0055",
+   "SRV-0079",
+   "SRV-0096",
+   "SRV-0099",
+   "SRV-0101",
+   "SRV-0103",
+   "SRV-0110",
+   "SRV-0112",
+   "SRV-0130",
+   "SRV-0132",
+   "SRV-0141",
+   "SRV-0143",
+   "SRV-0148",
+   "SRV-0155",
+   "SRV-0156",
+   "SRV-0157",
+   "REV-0009",
+   "REV-0012",
+   "REV-0013",
+   "REV-0017",
+   "REV-0019",
+   "REV-0021",
+   "REV-0024",
+   "REV-0026",
+   "REV-0027",
+   "REV-0029",
+   "REV-0034",
+   "REV-0043",
+   "REV-0047",
+   "REV-0056",
+   "REV-0062",
+   "REV-0065",
+   "REV-0067",
+   "REV-0071",
+   "REV-0074",
+   "REV-0078",
+   "REV-0080",
+   "REV-0082",
+   "REV-0083",
+   "REV-0085",
+   "REV-0086",
+   "REV-0090",
+   "REV-0097",
+   "REV-0098",
+   "REV-0099",
+   "REV-0102",
+   "REV-0103",
+   "REV-0111"
+  ],
+  "sound_quality": [
+   "INT-002",
+   "INT-004",
+   "INT-005",
+   "INT-011",
+   "INT-016",
+   "INT-017",
+   "INT-022",
+   "INT-023",
+   "INT-028",
+   "INT-029",
+   "INT-031",
+   "INT-034",
+   "INT-035",
+   "INT-040",
+   "INT-041",
+   "SRV-0034",
+   "SRV-0057",
+   "SRV-0061",
+   "SRV-0063",
+   "SRV-0066",
+   "SRV-0067",
+   "SRV-0072",
+   "SRV-0073",
+   "SRV-0082",
+   "SRV-0092",
+   "SRV-0098",
+   "SRV-0106",
+   "SRV-0118",
+   "SRV-0128",
+   "SRV-0132",
+   "SRV-0137",
+   "SRV-0140",
+   "SRV-0149",
+   "SRV-0152",
+   "SRV-0153",
+   "SRV-0155",
+   "REV-0009",
+   "REV-0011",
+   "REV-0012",
+   "REV-0017",
+   "REV-0018",
+   "REV-0020",
+   "REV-0023",
+   "REV-0026",
+   "REV-0028",
+   "REV-0034",
+   "REV-0042",
+   "REV-0046",
+   "REV-0053",
+   "REV-0058",
+   "REV-0059",
+   "REV-0075",
+   "REV-0076",
+   "REV-0077",
+   "REV-0084",
+   "REV-0089",
+   "REV-0094",
+   "REV-0104",
+   "REV-0109",
+   "REV-0111"
+  ],
+  "friendly_staff": [
+   "INT-003",
+   "INT-009",
+   "INT-011",
+   "INT-015",
+   "INT-023",
+   "INT-027",
+   "INT-033",
+   "INT-039",
+   "SRV-0005",
+   "SRV-0006",
+   "SRV-0007",
+   "SRV-0008",
+   "SRV-0011",
+   "SRV-0012",
+   "SRV-0014",
+   "SRV-0015",
+   "SRV-0038",
+   "SRV-0046",
+   "SRV-0052",
+   "SRV-0054",
+   "SRV-0058",
+   "SRV-0065",
+   "SRV-0066",
+   "SRV-0069",
+   "SRV-0077",
+   "SRV-0097",
+   "SRV-0104",
+   "SRV-0110",
+   "SRV-0112",
+   "SRV-0122",
+   "SRV-0124",
+   "SRV-0129",
+   "SRV-0139",
+   "SRV-0145",
+   "SRV-0148",
+   "SRV-0151",
+   "SRV-0152",
+   "SRV-0159",
+   "REV-0010",
+   "REV-0011",
+   "REV-0012",
+   "REV-0016",
+   "REV-0020",
+   "REV-0025",
+   "REV-0030",
+   "REV-0031",
+   "REV-0035",
+   "REV-0038",
+   "REV-0040",
+   "REV-0045",
+   "REV-0050",
+   "REV-0055",
+   "REV-0059",
+   "REV-0060",
+   "REV-0070",
+   "REV-0074",
+   "REV-0079",
+   "REV-0086",
+   "REV-0087",
+   "REV-0098",
+   "REV-0099",
+   "REV-0100",
+   "REV-0101",
+   "REV-0110"
+  ],
+  "more_daytime_sets": [
+   "INT-003",
+   "INT-005",
+   "INT-007",
+   "INT-008",
+   "INT-009",
+   "INT-012",
+   "INT-013",
+   "INT-014",
+   "INT-015",
+   "INT-016",
+   "INT-018",
+   "INT-021",
+   "INT-024",
+   "INT-026",
+   "INT-029",
+   "INT-030",
+   "INT-032",
+   "INT-036",
+   "INT-038",
+   "INT-039",
+   "INT-041",
+   "INT-042",
+   "SRV-0001",
+   "SRV-0002",
+   "SRV-0011",
+   "SRV-0014",
+   "SRV-0017",
+   "SRV-0025",
+   "SRV-0060",
+   "SRV-0067",
+   "SRV-0068",
+   "SRV-0073",
+   "SRV-0076",
+   "SRV-0078",
+   "SRV-0079",
+   "SRV-0081",
+   "SRV-0088",
+   "SRV-0089",
+   "SRV-0094",
+   "SRV-0108",
+   "SRV-0113",
+   "SRV-0115",
+   "SRV-0118",
+   "SRV-0124",
+   "SRV-0125",
+   "SRV-0134",
+   "SRV-0145",
+   "SRV-0147",
+   "SRV-0150",
+   "SRV-0154",
+   "SRV-0158",
+   "SRV-0159",
+   "REV-0009",
+   "REV-0016",
+   "REV-0029",
+   "REV-0032",
+   "REV-0041",
+   "REV-0046",
+   "REV-0048",
+   "REV-0053",
+   "REV-0058",
+   "REV-0060",
+   "REV-0065",
+   "REV-0069",
+   "REV-0072",
+   "REV-0105",
+   "REV-0106",
+   "REV-0111"
+  ],
+  "dj_praise": [
+   "INT-004",
+   "INT-005",
+   "INT-008",
+   "INT-011",
+   "INT-016",
+   "INT-017",
+   "INT-018",
+   "INT-019",
+   "INT-020",
+   "INT-021",
+   "INT-027",
+   "INT-029",
+   "INT-032",
+   "INT-035",
+   "INT-038",
+   "INT-041",
+   "SRV-0005",
+   "SRV-0010",
+   "SRV-0013",
+   "SRV-0018",
+   "SRV-0019",
+   "SRV-0023",
+   "SRV-0024",
+   "SRV-0026",
+   "SRV-0031",
+   "SRV-0059",
+   "SRV-0066",
+   "SRV-0069",
+   "SRV-0073",
+   "SRV-0080",
+   "SRV-0081",
+   "SRV-0084",
+   "SRV-0088",
+   "SRV-0123",
+   "SRV-0136",
+   "SRV-0140",
+   "SRV-0154",
+   "SRV-0155",
+   "REV-0025",
+   "REV-0038",
+   "REV-0048",
+   "REV-0078",
+   "REV-0088",
+   "REV-0092",
+   "REV-0094",
+   "REV-0095",
+   "REV-0098",
+   "REV-0099",
+   "REV-0102",
+   "REV-0108"
+  ],
+  "pastries_sold_out": [
+   "INT-004",
+   "INT-011",
+   "INT-018",
+   "INT-020",
+   "INT-023",
+   "INT-029",
+   "INT-030",
+   "SRV-0004",
+   "SRV-0020",
+   "SRV-0027",
+   "SRV-0028",
+   "SRV-0038",
+   "SRV-0040",
+   "SRV-0044",
+   "SRV-0053",
+   "SRV-0054",
+   "SRV-0056",
+   "SRV-0070",
+   "SRV-0074",
+   "SRV-0087",
+   "SRV-0092",
+   "SRV-0093",
+   "SRV-0101",
+   "SRV-0114",
+   "SRV-0115",
+   "SRV-0120",
+   "SRV-0133",
+   "SRV-0138",
+   "SRV-0148",
+   "SRV-0149",
+   "SRV-0151",
+   "SRV-0153",
+   "SRV-0157",
+   "SRV-0158",
+   "REV-0031",
+   "REV-0037",
+   "REV-0041",
+   "REV-0042",
+   "REV-0048",
+   "REV-0053",
+   "REV-0057",
+   "REV-0062",
+   "REV-0066",
+   "REV-0067",
+   "REV-0080",
+   "REV-0081",
+   "REV-0084",
+   "REV-0093",
+   "REV-0094",
+   "REV-0109",
+   "REV-0112"
+  ],
+  "cozy_vibe": [
+   "INT-010",
+   "INT-028",
+   "INT-036",
+   "SRV-0001",
+   "SRV-0009",
+   "SRV-0013",
+   "SRV-0015",
+   "SRV-0016",
+   "SRV-0024",
+   "SRV-0034",
+   "SRV-0035",
+   "SRV-0037",
+   "SRV-0038",
+   "SRV-0048",
+   "SRV-0051",
+   "SRV-0059",
+   "SRV-0060",
+   "SRV-0083",
+   "SRV-0090",
+   "SRV-0109",
+   "SRV-0113",
+   "SRV-0116",
+   "SRV-0126",
+   "SRV-0130",
+   "SRV-0131",
+   "SRV-0132",
+   "SRV-0134",
+   "SRV-0135",
+   "SRV-0143",
+   "SRV-0144",
+   "SRV-0146",
+   "REV-0014",
+   "REV-0017",
+   "REV-0033",
+   "REV-0037",
+   "REV-0039",
+   "REV-0052",
+   "REV-0054",
+   "REV-0056",
+   "REV-0067",
+   "REV-0068",
+   "REV-0087",
+   "REV-0092",
+   "REV-0096",
+   "REV-0099",
+   "REV-0107"
+  ]
+ },
+ "needles": {
+  "oat_milk_ran_out": [
+   "SRV-0047",
+   "SRV-0049",
+   "REV-0094"
+  ],
+  "card_reader_down": [
+   "SRV-0028",
+   "SRV-0019",
+   "REV-0045"
+  ],
+  "nadia_all_vinyl": [
+   "SRV-0098",
+   "SRV-0091",
+   "REV-0023"
+  ],
+  "one_restroom": [
+   "SRV-0131",
+   "SRV-0078",
+   "REV-0055",
+   "INT-032"
+  ],
+  "basslines_tonic": [
+   "REV-0026",
+   "SRV-0124",
+   "INT-029"
+  ],
+  "neighbor_noise": [
+   "INT-008",
+   "REV-0015",
+   "INT-025"
+  ],
+  "kids_family_set": [
+   "INT-035",
+   "SRV-0149",
+   "REV-0079"
+  ],
+  "student_discount": [
+   "INT-005",
+   "INT-017",
+   "REV-0104"
+  ],
+  "pour_over_slow": [
+   "REV-0081",
+   "REV-0058",
+   "INT-004"
+  ],
+  "wheelchair_step": [
+   "REV-0076",
+   "SRV-0042",
+   "INT-042"
+  ],
+  "cardamom_bun": [
+   "REV-0073",
+   "REV-0030",
+   "SRV-0141"
+  ],
+  "too_dark_menu": [
+   "SRV-0133",
+   "SRV-0103",
+   "REV-0071"
+  ],
+  "earplugs_quiet_room": [
+   "SRV-0084",
+   "SRV-0024",
+   "INT-037"
+  ],
+  "loyalty_points_missing": [
+   "SRV-0151",
+   "REV-0019",
+   "INT-022"
+  ],
+  "bring_your_own_record": [
+   "SRV-0153",
+   "SRV-0142",
+   "INT-006"
+  ],
+  "popup_rain_tent": [
+   "SRV-0017",
+   "SRV-0018",
+   "SRV-0012"
+  ],
+  "bike_rack": [
+   "REV-0029",
+   "INT-001",
+   "INT-030"
+  ],
+  "decaf_at_night": [
+   "SRV-0070",
+   "SRV-0114",
+   "REV-0084"
+  ],
+  "matcha_too_sweet": [
+   "REV-0097",
+   "REV-0044",
+   "SRV-0063"
+  ],
+  "record_store_collab": [
+   "INT-010",
+   "INT-019",
+   "SRV-0156"
+  ]
+ },
+ "doc_themes": {
+  "INT-001": [
+   "great_espresso",
+   "long_line_opening",
+   "music_too_loud",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-002": [
+   "great_espresso",
+   "long_line_opening",
+   "price_high",
+   "seating_laptop",
+   "sound_quality"
+  ],
+  "INT-003": [
+   "friendly_staff",
+   "great_espresso",
+   "more_daytime_sets",
+   "music_too_loud"
+  ],
+  "INT-004": [
+   "dj_praise",
+   "music_too_loud",
+   "pastries_sold_out",
+   "price_high",
+   "seating_laptop",
+   "sound_quality"
+  ],
+  "INT-005": [
+   "dj_praise",
+   "great_espresso",
+   "more_daytime_sets",
+   "sound_quality",
+   "wifi_slow"
+  ],
+  "INT-006": [
+   "long_line_opening",
+   "music_too_loud",
+   "price_high"
+  ],
+  "INT-007": [
+   "great_espresso",
+   "more_daytime_sets",
+   "music_too_loud",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-008": [
+   "dj_praise",
+   "great_espresso",
+   "more_daytime_sets",
+   "price_high"
+  ],
+  "INT-009": [
+   "friendly_staff",
+   "more_daytime_sets",
+   "price_high"
+  ],
+  "INT-010": [
+   "cozy_vibe",
+   "music_too_loud",
+   "wifi_slow"
+  ],
+  "INT-011": [
+   "dj_praise",
+   "friendly_staff",
+   "pastries_sold_out",
+   "sound_quality",
+   "wifi_slow"
+  ],
+  "INT-012": [
+   "more_daytime_sets",
+   "music_too_loud"
+  ],
+  "INT-013": [
+   "more_daytime_sets",
+   "price_high",
+   "wifi_slow"
+  ],
+  "INT-014": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high",
+   "seating_laptop"
+  ],
+  "INT-015": [
+   "friendly_staff",
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high"
+  ],
+  "INT-016": [
+   "dj_praise",
+   "more_daytime_sets",
+   "music_too_loud",
+   "sound_quality"
+  ],
+  "INT-017": [
+   "dj_praise",
+   "price_high",
+   "sound_quality"
+  ],
+  "INT-018": [
+   "dj_praise",
+   "more_daytime_sets",
+   "music_too_loud",
+   "pastries_sold_out",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-019": [
+   "dj_praise",
+   "great_espresso",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-020": [
+   "dj_praise",
+   "long_line_opening",
+   "pastries_sold_out",
+   "price_high",
+   "seating_laptop"
+  ],
+  "INT-021": [
+   "dj_praise",
+   "more_daytime_sets",
+   "music_too_loud"
+  ],
+  "INT-022": [
+   "great_espresso",
+   "music_too_loud",
+   "sound_quality"
+  ],
+  "INT-023": [
+   "friendly_staff",
+   "long_line_opening",
+   "music_too_loud",
+   "pastries_sold_out",
+   "sound_quality",
+   "wifi_slow"
+  ],
+  "INT-024": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high"
+  ],
+  "INT-025": [
+   "great_espresso",
+   "music_too_loud",
+   "price_high",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-026": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-027": [
+   "dj_praise",
+   "friendly_staff",
+   "price_high"
+  ],
+  "INT-028": [
+   "cozy_vibe",
+   "music_too_loud",
+   "price_high",
+   "sound_quality"
+  ],
+  "INT-029": [
+   "dj_praise",
+   "more_daytime_sets",
+   "music_too_loud",
+   "pastries_sold_out",
+   "sound_quality"
+  ],
+  "INT-030": [
+   "more_daytime_sets",
+   "pastries_sold_out",
+   "wifi_slow"
+  ],
+  "INT-031": [
+   "great_espresso",
+   "long_line_opening",
+   "seating_laptop",
+   "sound_quality",
+   "wifi_slow"
+  ],
+  "INT-032": [
+   "dj_praise",
+   "more_daytime_sets",
+   "price_high",
+   "seating_laptop"
+  ],
+  "INT-033": [
+   "friendly_staff",
+   "music_too_loud",
+   "price_high"
+  ],
+  "INT-034": [
+   "great_espresso",
+   "music_too_loud",
+   "seating_laptop",
+   "sound_quality"
+  ],
+  "INT-035": [
+   "dj_praise",
+   "seating_laptop",
+   "sound_quality"
+  ],
+  "INT-036": [
+   "cozy_vibe",
+   "more_daytime_sets",
+   "music_too_loud"
+  ],
+  "INT-037": [
+   "great_espresso",
+   "long_line_opening",
+   "music_too_loud",
+   "seating_laptop"
+  ],
+  "INT-038": [
+   "dj_praise",
+   "great_espresso",
+   "more_daytime_sets",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "INT-039": [
+   "friendly_staff",
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high",
+   "seating_laptop"
+  ],
+  "INT-040": [
+   "great_espresso",
+   "music_too_loud",
+   "sound_quality"
+  ],
+  "INT-041": [
+   "dj_praise",
+   "great_espresso",
+   "more_daytime_sets",
+   "music_too_loud",
+   "seating_laptop",
+   "sound_quality"
+  ],
+  "INT-042": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high"
+  ],
+  "SRV-0001": [
+   "cozy_vibe",
+   "more_daytime_sets"
+  ],
+  "SRV-0002": [
+   "more_daytime_sets"
+  ],
+  "SRV-0003": [
+   "price_high"
+  ],
+  "SRV-0004": [
+   "great_espresso",
+   "pastries_sold_out",
+   "price_high"
+  ],
+  "SRV-0005": [
+   "friendly_staff",
+   "dj_praise"
+  ],
+  "SRV-0006": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0007": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0008": [
+   "price_high",
+   "friendly_staff"
+  ],
+  "SRV-0009": [
+   "price_high",
+   "cozy_vibe"
+  ],
+  "SRV-0010": [
+   "great_espresso",
+   "dj_praise"
+  ],
+  "SRV-0011": [
+   "more_daytime_sets",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0012": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0013": [
+   "cozy_vibe",
+   "dj_praise"
+  ],
+  "SRV-0014": [
+   "more_daytime_sets",
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "SRV-0015": [
+   "friendly_staff",
+   "cozy_vibe"
+  ],
+  "SRV-0016": [
+   "cozy_vibe",
+   "price_high"
+  ],
+  "SRV-0017": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "SRV-0018": [
+   "dj_praise"
+  ],
+  "SRV-0019": [
+   "dj_praise",
+   "long_line_opening"
+  ],
+  "SRV-0020": [
+   "pastries_sold_out",
+   "price_high"
+  ],
+  "SRV-0021": [
+   "long_line_opening",
+   "great_espresso"
+  ],
+  "SRV-0022": [
+   "music_too_loud",
+   "long_line_opening"
+  ],
+  "SRV-0023": [
+   "dj_praise",
+   "music_too_loud"
+  ],
+  "SRV-0024": [
+   "dj_praise",
+   "great_espresso",
+   "cozy_vibe"
+  ],
+  "SRV-0025": [
+   "more_daytime_sets",
+   "long_line_opening"
+  ],
+  "SRV-0026": [
+   "music_too_loud",
+   "dj_praise"
+  ],
+  "SRV-0027": [
+   "pastries_sold_out",
+   "great_espresso"
+  ],
+  "SRV-0028": [
+   "pastries_sold_out",
+   "music_too_loud",
+   "price_high"
+  ],
+  "SRV-0029": [
+   "long_line_opening",
+   "music_too_loud"
+  ],
+  "SRV-0030": [
+   "long_line_opening"
+  ],
+  "SRV-0031": [
+   "great_espresso",
+   "dj_praise"
+  ],
+  "SRV-0032": [
+   "price_high",
+   "long_line_opening"
+  ],
+  "SRV-0033": [
+   "music_too_loud",
+   "long_line_opening",
+   "great_espresso"
+  ],
+  "SRV-0034": [
+   "sound_quality",
+   "cozy_vibe"
+  ],
+  "SRV-0035": [
+   "cozy_vibe",
+   "long_line_opening",
+   "great_espresso"
+  ],
+  "SRV-0036": [
+   "long_line_opening"
+  ],
+  "SRV-0037": [
+   "cozy_vibe",
+   "music_too_loud"
+  ],
+  "SRV-0038": [
+   "pastries_sold_out",
+   "friendly_staff",
+   "cozy_vibe"
+  ],
+  "SRV-0039": [
+   "music_too_loud",
+   "price_high"
+  ],
+  "SRV-0040": [
+   "music_too_loud",
+   "pastries_sold_out"
+  ],
+  "SRV-0041": [
+   "music_too_loud",
+   "price_high"
+  ],
+  "SRV-0042": [
+   "great_espresso",
+   "long_line_opening"
+  ],
+  "SRV-0043": [
+   "music_too_loud"
+  ],
+  "SRV-0044": [
+   "music_too_loud",
+   "pastries_sold_out",
+   "long_line_opening"
+  ],
+  "SRV-0045": [
+   "long_line_opening",
+   "great_espresso"
+  ],
+  "SRV-0046": [
+   "friendly_staff"
+  ],
+  "SRV-0047": [
+   "music_too_loud",
+   "long_line_opening"
+  ],
+  "SRV-0048": [
+   "cozy_vibe"
+  ],
+  "SRV-0049": [
+   "long_line_opening"
+  ],
+  "SRV-0050": [
+   "music_too_loud"
+  ],
+  "SRV-0051": [
+   "music_too_loud",
+   "cozy_vibe"
+  ],
+  "SRV-0052": [
+   "price_high",
+   "friendly_staff"
+  ],
+  "SRV-0053": [
+   "pastries_sold_out"
+  ],
+  "SRV-0054": [
+   "pastries_sold_out",
+   "long_line_opening",
+   "friendly_staff"
+  ],
+  "SRV-0055": [
+   "price_high"
+  ],
+  "SRV-0056": [
+   "pastries_sold_out"
+  ],
+  "SRV-0057": [
+   "sound_quality",
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0058": [
+   "music_too_loud",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0059": [
+   "dj_praise",
+   "cozy_vibe",
+   "long_line_opening"
+  ],
+  "SRV-0060": [
+   "great_espresso",
+   "cozy_vibe",
+   "more_daytime_sets"
+  ],
+  "SRV-0061": [
+   "great_espresso",
+   "sound_quality"
+  ],
+  "SRV-0062": [
+   "long_line_opening",
+   "music_too_loud"
+  ],
+  "SRV-0063": [
+   "sound_quality"
+  ],
+  "SRV-0064": [
+   "great_espresso"
+  ],
+  "SRV-0065": [
+   "friendly_staff",
+   "music_too_loud"
+  ],
+  "SRV-0066": [
+   "sound_quality",
+   "dj_praise",
+   "friendly_staff"
+  ],
+  "SRV-0067": [
+   "more_daytime_sets",
+   "sound_quality"
+  ],
+  "SRV-0068": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "SRV-0069": [
+   "friendly_staff",
+   "great_espresso",
+   "dj_praise"
+  ],
+  "SRV-0070": [
+   "great_espresso",
+   "pastries_sold_out"
+  ],
+  "SRV-0071": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0072": [
+   "sound_quality",
+   "great_espresso"
+  ],
+  "SRV-0073": [
+   "dj_praise",
+   "sound_quality",
+   "more_daytime_sets"
+  ],
+  "SRV-0074": [
+   "pastries_sold_out",
+   "music_too_loud"
+  ],
+  "SRV-0075": [
+   "music_too_loud"
+  ],
+  "SRV-0076": [
+   "more_daytime_sets",
+   "great_espresso"
+  ],
+  "SRV-0077": [
+   "music_too_loud",
+   "friendly_staff"
+  ],
+  "SRV-0078": [
+   "more_daytime_sets",
+   "great_espresso"
+  ],
+  "SRV-0079": [
+   "more_daytime_sets",
+   "price_high"
+  ],
+  "SRV-0080": [
+   "dj_praise"
+  ],
+  "SRV-0081": [
+   "dj_praise",
+   "more_daytime_sets"
+  ],
+  "SRV-0082": [
+   "great_espresso",
+   "sound_quality"
+  ],
+  "SRV-0083": [
+   "cozy_vibe"
+  ],
+  "SRV-0084": [
+   "dj_praise"
+  ],
+  "SRV-0085": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0086": [
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "SRV-0087": [
+   "pastries_sold_out",
+   "great_espresso"
+  ],
+  "SRV-0088": [
+   "dj_praise",
+   "more_daytime_sets"
+  ],
+  "SRV-0089": [
+   "more_daytime_sets"
+  ],
+  "SRV-0090": [
+   "great_espresso",
+   "cozy_vibe"
+  ],
+  "SRV-0091": [
+   "music_too_loud"
+  ],
+  "SRV-0092": [
+   "sound_quality",
+   "pastries_sold_out"
+  ],
+  "SRV-0093": [
+   "great_espresso",
+   "pastries_sold_out"
+  ],
+  "SRV-0094": [
+   "more_daytime_sets"
+  ],
+  "SRV-0095": [
+   "music_too_loud"
+  ],
+  "SRV-0096": [
+   "great_espresso",
+   "price_high"
+  ],
+  "SRV-0097": [
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "SRV-0098": [
+   "great_espresso",
+   "sound_quality"
+  ],
+  "SRV-0099": [
+   "price_high"
+  ],
+  "SRV-0100": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0101": [
+   "pastries_sold_out",
+   "price_high"
+  ],
+  "SRV-0102": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0103": [
+   "great_espresso",
+   "price_high"
+  ],
+  "SRV-0104": [
+   "music_too_loud",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "SRV-0105": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0106": [
+   "music_too_loud",
+   "sound_quality",
+   "great_espresso"
+  ],
+  "SRV-0107": [
+   "music_too_loud"
+  ],
+  "SRV-0108": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "SRV-0109": [
+   "cozy_vibe"
+  ],
+  "SRV-0110": [
+   "price_high",
+   "friendly_staff"
+  ],
+  "SRV-0111": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0112": [
+   "friendly_staff",
+   "price_high",
+   "great_espresso"
+  ],
+  "SRV-0113": [
+   "music_too_loud",
+   "cozy_vibe",
+   "more_daytime_sets"
+  ],
+  "SRV-0114": [
+   "great_espresso",
+   "pastries_sold_out"
+  ],
+  "SRV-0115": [
+   "pastries_sold_out",
+   "more_daytime_sets"
+  ],
+  "SRV-0116": [
+   "cozy_vibe"
+  ],
+  "SRV-0117": [
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "SRV-0118": [
+   "music_too_loud",
+   "more_daytime_sets",
+   "sound_quality"
+  ],
+  "SRV-0119": [
+   "music_too_loud"
+  ],
+  "SRV-0120": [
+   "pastries_sold_out",
+   "great_espresso"
+  ],
+  "SRV-0121": [
+   "great_espresso"
+  ],
+  "SRV-0122": [
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "SRV-0123": [
+   "dj_praise",
+   "music_too_loud"
+  ],
+  "SRV-0124": [
+   "more_daytime_sets",
+   "friendly_staff"
+  ],
+  "SRV-0125": [
+   "more_daytime_sets",
+   "great_espresso"
+  ],
+  "SRV-0126": [
+   "cozy_vibe"
+  ],
+  "SRV-0127": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "SRV-0128": [
+   "great_espresso",
+   "sound_quality",
+   "music_too_loud"
+  ],
+  "SRV-0129": [
+   "music_too_loud",
+   "friendly_staff"
+  ],
+  "SRV-0130": [
+   "price_high",
+   "cozy_vibe"
+  ],
+  "SRV-0131": [
+   "music_too_loud",
+   "cozy_vibe",
+   "great_espresso"
+  ],
+  "SRV-0132": [
+   "price_high",
+   "sound_quality",
+   "cozy_vibe"
+  ],
+  "SRV-0133": [
+   "pastries_sold_out",
+   "music_too_loud"
+  ],
+  "SRV-0134": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "cozy_vibe"
+  ],
+  "SRV-0135": [
+   "music_too_loud",
+   "cozy_vibe"
+  ],
+  "SRV-0136": [
+   "dj_praise"
+  ],
+  "SRV-0137": [
+   "sound_quality"
+  ],
+  "SRV-0138": [
+   "pastries_sold_out"
+  ],
+  "SRV-0139": [
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "SRV-0140": [
+   "sound_quality",
+   "dj_praise",
+   "great_espresso"
+  ],
+  "SRV-0141": [
+   "price_high"
+  ],
+  "SRV-0142": [
+   "great_espresso"
+  ],
+  "SRV-0143": [
+   "cozy_vibe",
+   "price_high"
+  ],
+  "SRV-0144": [
+   "cozy_vibe"
+  ],
+  "SRV-0145": [
+   "more_daytime_sets",
+   "friendly_staff"
+  ],
+  "SRV-0146": [
+   "great_espresso",
+   "cozy_vibe"
+  ],
+  "SRV-0147": [
+   "more_daytime_sets"
+  ],
+  "SRV-0148": [
+   "friendly_staff",
+   "pastries_sold_out",
+   "price_high"
+  ],
+  "SRV-0149": [
+   "pastries_sold_out",
+   "sound_quality"
+  ],
+  "SRV-0150": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "SRV-0151": [
+   "pastries_sold_out",
+   "friendly_staff"
+  ],
+  "SRV-0152": [
+   "friendly_staff",
+   "great_espresso",
+   "sound_quality"
+  ],
+  "SRV-0153": [
+   "great_espresso",
+   "sound_quality",
+   "pastries_sold_out"
+  ],
+  "SRV-0154": [
+   "more_daytime_sets",
+   "dj_praise",
+   "great_espresso"
+  ],
+  "SRV-0155": [
+   "price_high",
+   "dj_praise",
+   "sound_quality"
+  ],
+  "SRV-0156": [
+   "price_high",
+   "great_espresso"
+  ],
+  "SRV-0157": [
+   "pastries_sold_out",
+   "price_high"
+  ],
+  "SRV-0158": [
+   "more_daytime_sets",
+   "pastries_sold_out"
+  ],
+  "SRV-0159": [
+   "more_daytime_sets",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0001": [],
+  "REV-0002": [],
+  "REV-0003": [],
+  "REV-0004": [],
+  "REV-0005": [],
+  "REV-0006": [],
+  "REV-0007": [],
+  "REV-0008": [],
+  "REV-0009": [
+   "price_high",
+   "more_daytime_sets",
+   "sound_quality"
+  ],
+  "REV-0010": [
+   "music_too_loud",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0011": [
+   "friendly_staff",
+   "sound_quality",
+   "music_too_loud"
+  ],
+  "REV-0012": [
+   "sound_quality",
+   "music_too_loud",
+   "price_high",
+   "friendly_staff"
+  ],
+  "REV-0013": [
+   "price_high",
+   "great_espresso"
+  ],
+  "REV-0014": [
+   "great_espresso",
+   "cozy_vibe",
+   "music_too_loud"
+  ],
+  "REV-0015": [
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0016": [
+   "more_daytime_sets",
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0017": [
+   "cozy_vibe",
+   "price_high",
+   "sound_quality"
+  ],
+  "REV-0018": [
+   "sound_quality",
+   "long_line_opening",
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0019": [
+   "wifi_slow",
+   "music_too_loud",
+   "seating_laptop",
+   "price_high"
+  ],
+  "REV-0020": [
+   "music_too_loud",
+   "friendly_staff",
+   "sound_quality"
+  ],
+  "REV-0021": [
+   "price_high",
+   "seating_laptop"
+  ],
+  "REV-0022": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0023": [
+   "sound_quality",
+   "great_espresso"
+  ],
+  "REV-0024": [
+   "music_too_loud",
+   "price_high"
+  ],
+  "REV-0025": [
+   "friendly_staff",
+   "music_too_loud",
+   "dj_praise"
+  ],
+  "REV-0026": [
+   "great_espresso",
+   "seating_laptop",
+   "price_high",
+   "sound_quality"
+  ],
+  "REV-0027": [
+   "price_high",
+   "seating_laptop",
+   "wifi_slow"
+  ],
+  "REV-0028": [
+   "sound_quality",
+   "wifi_slow",
+   "seating_laptop"
+  ],
+  "REV-0029": [
+   "seating_laptop",
+   "price_high",
+   "more_daytime_sets"
+  ],
+  "REV-0030": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0031": [
+   "friendly_staff",
+   "great_espresso",
+   "pastries_sold_out"
+  ],
+  "REV-0032": [
+   "music_too_loud",
+   "more_daytime_sets"
+  ],
+  "REV-0033": [
+   "cozy_vibe",
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0034": [
+   "price_high",
+   "sound_quality"
+  ],
+  "REV-0035": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0036": [
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0037": [
+   "music_too_loud",
+   "pastries_sold_out",
+   "cozy_vibe"
+  ],
+  "REV-0038": [
+   "friendly_staff",
+   "great_espresso",
+   "dj_praise"
+  ],
+  "REV-0039": [
+   "cozy_vibe",
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0040": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0041": [
+   "pastries_sold_out",
+   "great_espresso",
+   "music_too_loud",
+   "more_daytime_sets"
+  ],
+  "REV-0042": [
+   "sound_quality",
+   "music_too_loud",
+   "pastries_sold_out"
+  ],
+  "REV-0043": [
+   "music_too_loud",
+   "price_high",
+   "great_espresso"
+  ],
+  "REV-0044": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0045": [
+   "music_too_loud",
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "REV-0046": [
+   "sound_quality",
+   "wifi_slow",
+   "more_daytime_sets"
+  ],
+  "REV-0047": [
+   "price_high",
+   "seating_laptop"
+  ],
+  "REV-0048": [
+   "dj_praise",
+   "pastries_sold_out",
+   "more_daytime_sets"
+  ],
+  "REV-0049": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0050": [
+   "music_too_loud",
+   "seating_laptop",
+   "friendly_staff"
+  ],
+  "REV-0051": [
+   "music_too_loud",
+   "long_line_opening"
+  ],
+  "REV-0052": [
+   "cozy_vibe",
+   "great_espresso"
+  ],
+  "REV-0053": [
+   "pastries_sold_out",
+   "sound_quality",
+   "music_too_loud",
+   "more_daytime_sets"
+  ],
+  "REV-0054": [
+   "great_espresso",
+   "cozy_vibe"
+  ],
+  "REV-0055": [
+   "great_espresso",
+   "friendly_staff",
+   "wifi_slow",
+   "seating_laptop"
+  ],
+  "REV-0056": [
+   "price_high",
+   "cozy_vibe"
+  ],
+  "REV-0057": [
+   "seating_laptop",
+   "great_espresso",
+   "pastries_sold_out"
+  ],
+  "REV-0058": [
+   "great_espresso",
+   "more_daytime_sets",
+   "sound_quality",
+   "music_too_loud"
+  ],
+  "REV-0059": [
+   "great_espresso",
+   "sound_quality",
+   "music_too_loud",
+   "friendly_staff"
+  ],
+  "REV-0060": [
+   "great_espresso",
+   "friendly_staff",
+   "more_daytime_sets"
+  ],
+  "REV-0061": [
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0062": [
+   "pastries_sold_out",
+   "price_high",
+   "great_espresso"
+  ],
+  "REV-0063": [
+   "long_line_opening",
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0064": [
+   "music_too_loud",
+   "great_espresso",
+   "wifi_slow"
+  ],
+  "REV-0065": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high"
+  ],
+  "REV-0066": [
+   "music_too_loud",
+   "great_espresso",
+   "pastries_sold_out",
+   "wifi_slow"
+  ],
+  "REV-0067": [
+   "price_high",
+   "pastries_sold_out",
+   "cozy_vibe"
+  ],
+  "REV-0068": [
+   "seating_laptop",
+   "great_espresso",
+   "cozy_vibe",
+   "music_too_loud"
+  ],
+  "REV-0069": [
+   "music_too_loud",
+   "more_daytime_sets"
+  ],
+  "REV-0070": [
+   "friendly_staff",
+   "music_too_loud"
+  ],
+  "REV-0071": [
+   "price_high",
+   "seating_laptop"
+  ],
+  "REV-0072": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "REV-0073": [
+   "music_too_loud",
+   "seating_laptop"
+  ],
+  "REV-0074": [
+   "price_high",
+   "friendly_staff"
+  ],
+  "REV-0075": [
+   "music_too_loud",
+   "sound_quality"
+  ],
+  "REV-0076": [
+   "sound_quality",
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0077": [
+   "great_espresso",
+   "sound_quality"
+  ],
+  "REV-0078": [
+   "dj_praise",
+   "price_high",
+   "great_espresso"
+  ],
+  "REV-0079": [
+   "friendly_staff",
+   "great_espresso",
+   "music_too_loud"
+  ],
+  "REV-0080": [
+   "music_too_loud",
+   "price_high",
+   "pastries_sold_out",
+   "great_espresso"
+  ],
+  "REV-0081": [
+   "music_too_loud",
+   "pastries_sold_out",
+   "great_espresso"
+  ],
+  "REV-0082": [
+   "wifi_slow",
+   "music_too_loud",
+   "price_high"
+  ],
+  "REV-0083": [
+   "music_too_loud",
+   "great_espresso",
+   "price_high"
+  ],
+  "REV-0084": [
+   "sound_quality",
+   "pastries_sold_out"
+  ],
+  "REV-0085": [
+   "price_high",
+   "music_too_loud",
+   "long_line_opening"
+  ],
+  "REV-0086": [
+   "friendly_staff",
+   "price_high",
+   "music_too_loud"
+  ],
+  "REV-0087": [
+   "friendly_staff",
+   "cozy_vibe"
+  ],
+  "REV-0088": [
+   "dj_praise",
+   "great_espresso"
+  ],
+  "REV-0089": [
+   "sound_quality",
+   "great_espresso"
+  ],
+  "REV-0090": [
+   "price_high",
+   "music_too_loud"
+  ],
+  "REV-0091": [
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0092": [
+   "music_too_loud",
+   "cozy_vibe",
+   "dj_praise"
+  ],
+  "REV-0093": [
+   "great_espresso",
+   "music_too_loud",
+   "seating_laptop",
+   "pastries_sold_out"
+  ],
+  "REV-0094": [
+   "pastries_sold_out",
+   "sound_quality",
+   "music_too_loud",
+   "dj_praise"
+  ],
+  "REV-0095": [
+   "music_too_loud",
+   "dj_praise"
+  ],
+  "REV-0096": [
+   "seating_laptop",
+   "music_too_loud",
+   "great_espresso",
+   "cozy_vibe"
+  ],
+  "REV-0097": [
+   "music_too_loud",
+   "price_high",
+   "wifi_slow"
+  ],
+  "REV-0098": [
+   "dj_praise",
+   "price_high",
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "REV-0099": [
+   "price_high",
+   "cozy_vibe",
+   "friendly_staff",
+   "dj_praise"
+  ],
+  "REV-0100": [
+   "great_espresso",
+   "seating_laptop",
+   "friendly_staff",
+   "music_too_loud"
+  ],
+  "REV-0101": [
+   "friendly_staff",
+   "great_espresso"
+  ],
+  "REV-0102": [
+   "long_line_opening",
+   "price_high",
+   "dj_praise",
+   "music_too_loud"
+  ],
+  "REV-0103": [
+   "music_too_loud",
+   "great_espresso",
+   "seating_laptop",
+   "price_high"
+  ],
+  "REV-0104": [
+   "sound_quality",
+   "music_too_loud"
+  ],
+  "REV-0105": [
+   "great_espresso",
+   "more_daytime_sets"
+  ],
+  "REV-0106": [
+   "more_daytime_sets",
+   "music_too_loud"
+  ],
+  "REV-0107": [
+   "cozy_vibe",
+   "music_too_loud",
+   "great_espresso"
+  ],
+  "REV-0108": [
+   "dj_praise",
+   "great_espresso"
+  ],
+  "REV-0109": [
+   "sound_quality",
+   "pastries_sold_out"
+  ],
+  "REV-0110": [
+   "great_espresso",
+   "friendly_staff"
+  ],
+  "REV-0111": [
+   "more_daytime_sets",
+   "music_too_loud",
+   "price_high",
+   "sound_quality"
+  ],
+  "REV-0112": [
+   "great_espresso",
+   "pastries_sold_out"
+  ]
+ }
+}
