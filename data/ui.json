@@ -1,0 +1,15 @@
+{
+  "_note": "Client settings for the web app (app.py). Change these, with data/events.json, to point the console at another client.",
+  "client": "MarketMind Coffee",
+  "tagline": "Coffee shop · New York · opened Jul 10, 2026",
+  "as_of": "2026-12-08",
+  "sample_briefs": [
+    "Which campaign brought the most repeat visits?",
+    "Which run club leader has the best show-up rate?",
+    "What do runners say about the Saturday Run Club?",
+    "What do guests say about the Friday DJ nights?",
+    "Draft three Instagram posts for this Saturday's run club.",
+    "What do runners say about the run club? Then draft an Instagram post for this Saturday's run that reflects it.",
+    "Write a TikTok post for Friday Night Sessions with DJ Static Bloom."
+  ]
+}

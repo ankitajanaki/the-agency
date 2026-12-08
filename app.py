@@ -1,4 +1,7 @@
-"""The web app: a chat page in front of the router.
+"""The web app: a marketing-agency console in front of the router. It shows each specialist's
+output (SQL, research themes and quotes, post drafts) and lets a person approve drafts. The client
+and its sample briefs come from data/ui.json, its campaigns and upcoming events from data/events.json,
+so the page works for any client.
 
     uv run app.py    # then open http://localhost:8000
 
@@ -6,15 +9,17 @@ Needs the marketing database and its mappings (see README), and gcloud credentia
 """
 
 import json
+import os
 import uuid
 from pathlib import Path
 
 import uvicorn
 from agents import RunHooks, Runner, SQLiteSession
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+from agency.content import approval
 from agency.router import MAX_TURNS, router_agent
 
 
@@ -80,6 +85,56 @@ async def clear(session_id: str | None = None):
     if session_id:
         await SQLiteSession(session_id, SESSIONS_DB).clear_session()
     return {"status": "ok"}
+
+
+# --- Draft approval (human in the loop) ---
+# The Content Studio saves every run; a person approves drafts here (same as agency.content.approval).
+
+
+class ApproveRequest(BaseModel):
+    run_id: str
+    draft_id: int
+    approved_by: str
+    text: str | None = None       # an edited version of the draft, rule-checked again
+    force: bool = False           # approve a needs_review draft as is
+
+
+@app.post("/approve")
+def approve(request: ApproveRequest):
+    try:
+        post = approval.approve(request.run_id, request.draft_id, request.approved_by,
+                                text=request.text, allow_needs_review=request.force)
+    except approval.ApprovalError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return post.model_dump()
+
+
+@app.get("/scheduled")
+def scheduled():
+    return [p.model_dump() for p in reversed(approval.scheduled())]
+
+
+# --- Page config: the client, its campaigns and upcoming events, sample briefs ---
+
+DATA_DIR = Path(__file__).parent / "data"
+
+
+def _read_json(path: Path) -> dict:
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+@app.get("/config")
+def ui_config():
+    ui = _read_json(DATA_DIR / "ui.json")
+    events = _read_json(DATA_DIR / "events.json")
+    return {
+        "client": ui.get("client", "Client"),
+        "tagline": ui.get("tagline", ""),
+        "as_of": os.getenv("CONTENT_AS_OF", ui.get("as_of", "")),
+        "sample_briefs": ui.get("sample_briefs", []),
+        "campaigns": events.get("campaigns", []),
+        "upcoming": [e for e in events.get("events", []) if e.get("scheduled")],
+    }
 
 
 if __name__ == "__main__":
