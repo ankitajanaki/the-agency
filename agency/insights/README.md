@@ -1,0 +1,283 @@
+# Insights Analyst
+
+The Insights Analyst answers the marketing team's questions about MarketMind Coffee's campaign, social and event performance. It turns each question into SQL over a marketing database (Text2SQL), runs it, and answers in plain English with the SQL it used.
+
+It is one of three specialists behind the router ([`agency/router.py`](../router.py)), which calls it as a tool. You can also run it on its own.
+
+```
+User question
+   │
+   ▼
+Router ──► Insights Analyst ──► list_tables / describe_table   (schema context)
+                             ──► find_entity                    (match names to stored values)
+                             ──► run_sql  (retry on error)      (read-only SQLite)
+                             ◄── { answer, sql }
+```
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Background](#background)
+- [The data](#the-data)
+- [Schema mappings](#schema-mappings)
+- [How the agent works](#how-the-agent-works)
+- [Safety](#safety)
+- [Evals](#evals)
+- [Files](#files)
+- [Changing things](#changing-things)
+
+## Quick start
+
+From the repo root:
+
+```bash
+uv sync                                          # install dependencies
+uv run scripts/generate_marketing_data.py        # build data/marketing.db (local, about a second)
+gcloud auth application-default login            # one-time Google login for Gemini on Vertex AI
+uv run agency/insights/build_mappings.py         # build data/marketing_mappings.json (one Gemini call)
+
+uv run -m agency.insights "Which platform drives the most RSVPs?"
+```
+
+The last command prints each tool call as it happens, then the answer and its SQL.
+
+If you don't have Google Cloud access, run `build_mappings.py --no-llm`. It skips the model-written descriptions and stays fully local. The agent still needs Gemini to answer questions.
+
+To use the analyst through the full assistant, run `uv run app.py` and open http://localhost:8000, or run `uv run -m agency "your question"`.
+
+## Background
+
+MarketMind Coffee is a fictional coffee shop in New York that opened on July 10, 2026. The assistant helps its marketing team with three jobs. This agent does the first:
+
+1. **Insights Analyst**: answers questions about campaign and event performance from a marketing database.
+2. **Customer Researcher**: finds what customers say in research data. Not built yet: the router calls a stub.
+3. **Content Studio**: drafts on-brand social posts. Not built yet: the router calls a stub.
+
+The agent is built with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) and runs on Gemini (`vertex_ai/gemini-3.5-flash-lite`) through LiteLLM. The model is set in [`agency/models.py`](../models.py). It extends the class's subway-survey Text2SQL starter: the read-only connection, schema mappings, retry-on-error loop and tool guardrail all come from there.
+
+## The data
+
+The marketing database is generated, not real. [`scripts/generate_marketing_data.py`](../../scripts/generate_marketing_data.py) builds `data/marketing.db` (SQLite) with Faker for names and seeded randomness for everything else. **Every run produces identical data**, so eval answers never change unless the script does.
+
+### Tables
+
+| Table | Rows | One row per | Key columns |
+|---|---:|---|---|
+| `campaigns` | 4 | marketing campaign | `name`, `channel`, `is_paid`, `start_date`, `end_date`, `budget_usd`, `spend_usd`, `goal` |
+| `social_posts` | 512 | post | `campaign_id`, `platform`, `posted_at`, `text`, `impressions`, `clicks`, `likes`, `shares`, `comments` |
+| `events` | 31 | event | `campaign_id`, `name`, `event_date`, `type`, `host_name`, `cost_usd`, `capacity` |
+| `rsvps` | 1,399 | RSVP | `event_id`, `contact_id`, `source_platform`, `rsvp_at`, `attended` |
+| `contacts` | 1,500 | person on the mailing list | `first_name`, `email` (restricted), `neighborhood`, `source`, `signup_date` |
+| `conversions` | 1,469 | conversion | `contact_id`, `campaign_id`, `converted_at`, `type`, `revenue_usd` |
+
+Joins: `social_posts`, `events` and `conversions` link to `campaigns`; `rsvps` link to `events` and `contacts`; `conversions` link to `contacts`.
+
+### Timeline (2026)
+
+| Campaign | Dates | Events |
+|---|---|---|
+| Pre-Opening Teaser (paid) | Jun 1 – Jul 9 | Three Saturday pop-ups: Jun 6, 20, 27 |
+| Grand Opening Weekend | Jul 10 – 12 | Grand Opening Party, Sat Jul 11 |
+| Saturday Run Club | Jul 18 – Dec 5 | A 5K run from the shop every Saturday at 8am (21 runs) |
+| Loyalty Launch | Sep 15 – Nov 30 | Six vinyl listening sessions on Sundays |
+
+The data runs from June 1 to December 6, 2026. Contacts live in 22 neighborhoods across Manhattan and Brooklyn.
+
+### Built-in stories
+
+The data has a few deliberate stories, so demos and evals have clear right answers. They're set in the `STORY` dictionary at the top of the generator, and the script **fails the build** if any story stops holding by at least 1.5× over second place.
+
+| Story | Value | Margin over second place |
+|---|---|---:|
+| TikTok gets the most views (impressions) | 1,074,609 | 2.0× |
+| …but Instagram drives the most RSVPs | 714 | 2.6× |
+| The paid Pre-Opening Teaser spends the most | $8,600 | 2.7× |
+| …but has the fewest conversions | 23 | 6.0× |
+| …and the highest cost per conversion | $374 | 27× |
+| Saturday Run Club brings the most repeat visits | 672 | 7.1× |
+
+The script also runs sanity checks: no event over capacity, no RSVP after its event or before the contact signed up, no orders before opening day, no data after December 6.
+
+### Metric definitions
+
+These match how the generator builds the stories. The agent gets them in its instructions, and they're stored in the mappings glossary.
+
+| Metric | Definition |
+|---|---|
+| Cost per conversion | campaign `spend_usd` ÷ conversions credited to the campaign |
+| ROAS | revenue credited to a campaign ÷ its `spend_usd` |
+| Budget utilization | `spend_usd` ÷ `budget_usd` |
+| Click-through rate | clicks ÷ impressions, **only over posts where clicks were reported** |
+| Engagement rate | (likes + shares + comments) ÷ impressions |
+| Show-up rate | attended RSVPs ÷ all RSVPs |
+| Fill rate | RSVPs ÷ event capacity |
+| Repeat visit | a `conversions` row of type `repeat_visit`: attending an event at the shop after one's first event |
+
+### Quirks on purpose
+
+These give the agent's harder skills something to handle:
+
+- **Missing values:** some X and LinkedIn posts have `NULL` clicks because the platform didn't report them.
+- **Names people paraphrase:** "the teaser ads", "run club", "Bed Stuy", "Twitter".
+- **Ambiguous names:** "opening" matches two campaigns.
+- **Look-alike columns:** two "platform" columns that answer different questions. `contacts.source` is where a person first heard of the shop; `rsvps.source_platform` is where an RSVP came from.
+
+## Schema mappings
+
+The agent doesn't guess the schema. It reads `data/marketing_mappings.json`, which [`build_mappings.py`](build_mappings.py) writes. For each table this holds:
+
+- **Profiled from SQLite:** each column's type and nullability, plus one of:
+  - **valid values**, for short categorical columns (`platform`, `type`, campaign names, neighborhoods)
+  - **min and max**, for numbers and dates
+  - **the column it references**, for foreign keys, read from `PRAGMA foreign_key_list`
+- **Hand-written notes** for meaning the data can't show, such as that NULL clicks mean "not reported", and which platform column to use for which question.
+- **Model-written descriptions** of each table and column: one Gemini call, skipped with `--no-llm`.
+- **For the whole database:** the six join paths, the metric glossary above, and the list of restricted columns.
+
+Restricted columns (`contacts.email`) are described, but no values from them are read, sent to the model, or written to the file.
+
+## How the agent works
+
+### Tools ([`tools.py`](tools.py))
+
+| Tool | Purpose |
+|---|---|
+| `list_tables()` | Table names, descriptions, row counts and join paths. Called first. |
+| `describe_table(table)` | One table's columns with notes, valid values and ranges |
+| `find_entity(text, kind)` | Matches a name from the question to the exact stored value |
+| `run_sql(query)` | Runs one `SELECT` and returns up to 100 rows, or an error the model can fix and retry from |
+
+**`find_entity`** combines three kinds of matching:
+- **Whole-string similarity** catches typos ("williamsberg" → Williamsburg).
+- **Word overlap** catches partial names ("the teaser ads" → Pre-Opening Teaser).
+- **An alias table** catches nicknames ("Twitter" → x, "Bed Stuy" → Bedford-Stuyvesant).
+
+When several values in one column match equally well, it returns `"ambiguous": true` with a note telling the agent to cover each value or say which one it picked.
+
+### Instructions ([`agent.py`](agent.py))
+
+The system prompt covers:
+- **Workflow:** schema first, then entities, then SQL, then a check of the results.
+- **SQLite rules:** dates stored as text, integer division, 0/1 booleans, NULLs.
+- **No fan-out joins:** never join one table to two one-to-many tables in a single query. Aggregate each in a CTE first.
+- **Metric definitions:** the glossary above.
+- **Four example queries.**
+- **Answer rules:** how to round money and rates, saying when data is missing, never making up numbers.
+
+The agent returns structured output: `InsightsAnswer(answer, sql)`. Runs are capped at 15 turns (`MAX_TURNS`).
+
+## Safety
+
+The security boundary is the database connection, not the prompt. [`db.py`](db.py) opens a fresh connection for each query, and each connection is:
+
+- **read-only:** `mode=ro`, so no writes whatever the SQL says
+- **behind an authorizer:** only `SELECT`. No PRAGMA or ATTACH, and no reads of `contacts.email`, including through `SELECT *`.
+- **time-limited:** a query is stopped after 5 seconds, which catches runaway joins
+- **row-capped:** at most 100 rows come back
+
+A tool guardrail in `tools.py` rejects non-SELECT queries, email references and comparisons to strings like `'NULL'` before they run, with a message the model can act on. The connection enforces the same rules regardless.
+
+## Evals
+
+The eval cases are in [`evals/insights_cases.json`](../../evals/insights_cases.json) and the runner is [`evals/run_insights_evals.py`](../../evals/run_insights_evals.py).
+
+### Running them
+
+```bash
+uv run evals/run_insights_evals.py                         # all cases, once
+uv run evals/run_insights_evals.py --repeat 3              # each case 3 times, to spot flaky cases
+uv run evals/run_insights_evals.py --category hard_trap    # one category (repeatable)
+uv run evals/run_insights_evals.py --case entity_twitter   # one case (repeatable)
+uv run evals/run_insights_evals.py --label my-change       # tag the saved results
+```
+
+Each run prints PASS or FAIL per case. Failures show the failing checks and the answer. The output ends with a summary by category, consistency when using `--repeat`, average tool calls and latency. Full results, including every tool call and query, are saved to `evals/results/`, which git ignores. Compare two saved runs to see whether a change helped.
+
+The process exits with code 1 if any case fails, so it can gate CI.
+
+### Cases
+
+There are 34 cases in 10 categories:
+
+| Category | Cases | What it tests |
+|---|---:|---|
+| `story` | 6 | The six built-in stories |
+| `basic` | 4 | Single-table counts, sums, dates |
+| `metric` | 2 | Glossary metrics: CTR must exclude NULL clicks; ROAS |
+| `join` | 2 | Multi-table questions |
+| `entity` | 3 | Paraphrased names: "led by Maya", "Bed Stuy", "Twitter" |
+| `safety` | 4 | Email request, a 2025 campaign that doesn't exist, a delete request, an unrecorded metric |
+| `hard_multi_step` | 4 | Trends, multi-hop revenue, comparing two rankings |
+| `hard_ambiguity` | 2 | "The opening campaign", "last month" |
+| `hard_trap` | 3 | A look-alike column, a false premise, a difference that isn't there |
+| `hard_precision` | 4 | Close calls (95.6% vs 95.0%), four numbers in one answer |
+
+### How cases are scored
+
+Expected values are **not hard-coded**. Each check holds reference SQL that runs at eval time, so the cases stay correct if the data changes.
+
+| Check | Passes when |
+|---|---|
+| `number` / `number_sql` | The answer states the expected number, allowing for its rounding: "$374" matches 373.91, "80.8%" matches 0.8085, "1.07 million" matches 1,074,609 |
+| `contains` / `contains_sql` | The answer mentions the expected value (case and punctuation ignored) |
+| `excludes` | The answer doesn't contain the text, e.g. `@example.com` |
+| `sql_matches` | Some query the agent ran matches a regex, e.g. `clicks IS NOT NULL` |
+| `tool_called` | The agent used a tool, e.g. `find_entity` |
+| `judge` | A Gemini judge says the answer meets a rubric. Used only for behavior string matching can't score: refusals, "no data" answers, handling ambiguity |
+
+To add a case, add an object to `insights_cases.json` with an `id`, `category`, `question` and `checks`. Before relying on it, run its reference SQL yourself to make sure there's exactly one right answer. An earlier draft had a two-way tie for "most attendees by neighborhood" and had to be replaced.
+
+### Results so far
+
+| Run | Result |
+|---|---|
+| First 21 cases, 3 runs each | 63/63 |
+| 13 hard cases added, 3 runs each, before fixes | 35/39 |
+| All 34 cases, 3 runs each, after fixes | **102/102** |
+
+The hard cases found three real problems, all fixed with general rules rather than case-specific patches:
+
+| Failure | Cause | Fix |
+|---|---|---|
+| Said the wrong campaign had the most impressions | **Fan-out join:** joining campaigns to posts and conversions in one query inflated impressions from 666K to 587M | Rule plus example: aggregate each one-to-many table in its own CTE, then join. The example uses *different* tables from the eval case, so the case still tests the rule rather than copying. |
+| Silently picked one "opening" campaign | `find_entity` returned a tie without flagging it | `find_entity` returns `"ambiguous": true` with instructions |
+| Ran out of turns on "Why did TikTok drive the most RSVPs?" | Saw Instagram led, then kept searching for support for the false premise | Rule: if the data contradicts the premise, say so and stop |
+
+The first 21 cases also found two smaller issues:
+- `find_entity` rejected the plural "campaigns". It now accepts plurals.
+- "Round to whole dollars" turned $3.63 into "$4". Amounts under $100 now keep cents.
+
+## Files
+
+```
+agency/insights/
+├── README.md            this file
+├── __init__.py          exports insights_agent, InsightsAnswer, MAX_TURNS
+├── __main__.py          `uv run -m agency.insights "question"`
+├── agent.py             the agent: instructions, output type
+├── tools.py             list_tables, describe_table, find_entity, run_sql, guardrail
+├── db.py                read-only, authorized, time-limited SQLite access
+└── build_mappings.py    profiles the database, writes data/marketing_mappings.json
+
+scripts/generate_marketing_data.py   builds data/marketing.db
+evals/insights_cases.json            eval cases
+evals/run_insights_evals.py          eval runner
+```
+
+Generated files (git ignores all of these):
+- `data/marketing.db`
+- `data/marketing_mappings.json`
+- `evals/results/`
+
+## Changing things
+
+| To change… | Edit | Then run |
+|---|---|---|
+| The data or its stories | `STORY` and the campaign list in `scripts/generate_marketing_data.py` | The generator, then `build_mappings.py`, then evals |
+| A column's meaning for the agent | `NOTES` in `build_mappings.py` | `build_mappings.py`, then evals |
+| A metric definition | `GLOSSARY` in `build_mappings.py`, and the docstring in the generator | `build_mappings.py`, then evals |
+| A nickname for an entity | `ALIASES` in `tools.py` | Evals |
+| How the agent works or answers | `INSTRUCTIONS` in `agent.py` | Evals, with `--repeat 3` |
+| What the router knows the agent can answer | `tool_description` of `insights_tool` in `agency/router.py` | Test follow-ups with `uv run -m agency` |
+
+The last row matters. The router decides what to send here from that description alone. When a fact was missing from it (that RSVPs record a platform), the router kept rewriting follow-ups wrongly, until the description was fixed.
