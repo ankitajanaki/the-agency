@@ -9,4 +9,5 @@ dependencies = [
     "openai-agents[litellm]>=0.23",
     "google-cloud-aiplatform>=1.40.0",
     "duckdb>=1.1",
+    "faker>=40.69.0",
 ]
