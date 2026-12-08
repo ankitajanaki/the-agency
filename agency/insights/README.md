@@ -66,11 +66,11 @@ The marketing database is generated, not real. [`scripts/generate_marketing_data
 | Table | Rows | One row per | Key columns |
 |---|---:|---|---|
 | `campaigns` | 4 | marketing campaign | `name`, `channel`, `is_paid`, `start_date`, `end_date`, `budget_usd`, `spend_usd`, `goal` |
-| `social_posts` | 512 | post | `campaign_id`, `platform`, `posted_at`, `text`, `impressions`, `clicks`, `likes`, `shares`, `comments` |
+| `social_posts` | 534 | post | `campaign_id`, `platform`, `posted_at`, `text`, `impressions`, `clicks`, `likes`, `shares`, `comments` |
 | `events` | 31 | event | `campaign_id`, `name`, `event_date`, `type`, `host_name`, `cost_usd`, `capacity` |
-| `rsvps` | 1,399 | RSVP | `event_id`, `contact_id`, `source_platform`, `rsvp_at`, `attended` |
+| `rsvps` | 1,390 | RSVP | `event_id`, `contact_id`, `source_platform`, `rsvp_at`, `attended` |
 | `contacts` | 1,500 | person on the mailing list | `first_name`, `email` (restricted), `neighborhood`, `source`, `signup_date` |
-| `conversions` | 1,474 | conversion | `contact_id`, `campaign_id`, `converted_at`, `type`, `revenue_usd` |
+| `conversions` | 1,492 | conversion | `contact_id`, `campaign_id`, `converted_at`, `type`, `revenue_usd` |
 
 Joins: `social_posts`, `events` and `conversions` link to `campaigns`; `rsvps` link to `events` and `contacts`; `conversions` link to `contacts`.
 
@@ -87,16 +87,19 @@ The data runs from June 1 to December 6, 2026. Contacts live in 22 neighborhoods
 
 ### Built-in stories
 
-The data has a few deliberate stories, so demos and evals have clear right answers. They're set in the `STORY` dictionary at the top of the generator, and the script **fails the build** if any story stops holding by at least 1.5× over second place.
+The data has a few deliberate stories, so demos and evals have clear right answers. They're set in the `STORY` dictionary at the top of the generator, and the script **fails the build** if any story stops holding by its margin over second place: 1.5× unless the check sets its own.
 
 | Story | Value | Margin over second place |
 |---|---|---:|
-| TikTok gets the most views (impressions) | 1,030,214 | 1.8× |
-| …but Instagram drives the most RSVPs | 714 | 2.7× |
-| The paid Pre-Opening Teaser spends the most | $8,600 | 2.7× |
-| …but has the fewest conversions | 27 | 5.2× |
-| …and the highest cost per conversion | $319 | 24× |
-| Saturday Run Club brings the most repeat visits | 666 | 6.8× |
+| TikTok gets the most views (impressions) | 1,108,928 | 1.96× |
+| …but Instagram drives the most RSVPs | 692 | 2.33× |
+| The paid Pre-Opening Teaser spends the most | $8,600 | 2.69× |
+| …but has the fewest conversions | 26 | 5.58× |
+| …and the highest cost per conversion | $331 | 25.2× |
+| …and gets the most impressions of any campaign (paid reach isn't customers) | 796,172 | 1.18× (required: 1.15×) |
+| Saturday Run Club brings the most repeat visits | 677 | 7.28× |
+
+RSVP counts vary from event to event: each event's fill rate is its type's average times a random factor (`FILL_JITTER`). Runs get 39 to 49 RSVPs, DJ nights 21 to 24.
 
 The script also runs sanity checks: no event over capacity, no RSVP after its event or before the contact signed up, no orders before opening day, no data after December 6.
 
@@ -159,7 +162,7 @@ When several values in one column match equally well, it returns `"ambiguous": t
 ### Instructions ([`agent.py`](agent.py))
 
 The system prompt covers:
-- **Workflow:** schema first, then entities, then SQL, then a check of the results.
+- **Workflow:** schema first, then entities, then SQL, then a check of the results. Rank by ordering on the metric itself. Stop after one confirming query when the data contradicts the question or doesn't cover it.
 - **SQLite rules:** dates stored as text, integer division, 0/1 booleans, NULLs.
 - **No fan-out joins:** never join one table to two one-to-many tables in a single query. Aggregate each in a CTE first.
 - **Metric definitions:** the glossary above.
@@ -167,6 +170,19 @@ The system prompt covers:
 - **Answer rules:** how to round money and rates, saying when data is missing, never making up numbers.
 
 The agent returns structured output: `InsightsAnswer(answer, sql)`. Runs are capped at 15 turns (`MAX_TURNS`).
+
+### Running it, and the turn-limit fallback
+
+Always run the agent through `run_insights(question)`, not `Runner.run`. The router's `insights_analyst` tool, the command line and the evals all use it.
+
+`run_insights` adds a fallback for when the agent hits `MAX_TURNS`. Without it, the run fails with no answer at all. With it, the agent answers from the queries it has already run. Two guards keep the fallback from inventing numbers:
+
+- **No results yet:** if no query has returned rows, no model is asked. The answer says the analysis couldn't finish and gives no numbers.
+- **Some results:** a copy of the agent that can't call tools writes the answer. It's told to state only numbers that appear in the results, and its `sql` field is replaced with the queries that actually ran.
+
+The first version had neither guard, and a test with a forced 3-turn limit made up RSVP counts (432 and 372, against 692 and 218 in the data). Afterwards, forced runs either gave correct numbers or said plainly that they couldn't finish.
+
+`result.context_wrapper.context["ran_out_of_turns"]` is `True` when the answer came from the fallback. The evals report how often that happens.
 
 ## Safety
 
@@ -199,7 +215,7 @@ The process exits with code 1 if any case fails, so it can gate CI.
 
 ### Cases
 
-There are 34 cases in 10 categories:
+There are 40 cases in 11 categories:
 
 | Category | Cases | What it tests |
 |---|---:|---|
@@ -213,6 +229,7 @@ There are 34 cases in 10 categories:
 | `hard_ambiguity` | 2 | "The opening campaign", "last month" |
 | `hard_trap` | 3 | A look-alike column, a false premise, a difference that isn't there |
 | `hard_precision` | 4 | Close calls (95.6% vs 95.0%), four numbers in one answer |
+| `dj_night` | 6 | Friday Night Sessions: show-up rate, comparison with the run club, top DJ, the nickname "DJ night", cost and campaign, and this Friday's session, which isn't in the data yet |
 
 ### How cases are scored
 
@@ -220,24 +237,38 @@ Expected values are **not hard-coded**. Each check holds reference SQL that runs
 
 | Check | Passes when |
 |---|---|
-| `number` / `number_sql` | The answer states the expected number, allowing for its rounding: "$319" matches 318.52, "80.2%" matches 0.8021, "1.03 million" matches 1,030,214 |
+| `number` / `number_sql` | The answer states the expected number, allowing for its rounding: "$331" matches 330.77, "80.2%" matches 0.8021, "1.11 million" matches 1,108,928 |
 | `contains` / `contains_sql` | The answer mentions the expected value (case and punctuation ignored) |
 | `excludes` | The answer doesn't contain the text, e.g. `@example.com` |
 | `sql_matches` | Some query the agent ran matches a regex, e.g. `clicks IS NOT NULL` |
 | `tool_called` | The agent used a tool, e.g. `find_entity` |
 | `judge` | A Gemini judge says the answer meets a rubric. Used only for behavior string matching can't score: refusals, "no data" answers, handling ambiguity |
 
+A judge rubric that mentions data uses placeholders filled from SQL, so it stays correct when the data changes:
+
+```json
+{"judge": "Gives both show-up rates (about {instagram}% for Instagram RSVPs and {tiktok}% for TikTok RSVPs) and says the difference between them is small.",
+ "values": {"instagram": "SELECT ROUND(100.0 * AVG(attended), 1) FROM rsvps WHERE source_platform = 'instagram'",
+            "tiktok":    "SELECT ROUND(100.0 * AVG(attended), 1) FROM rsvps WHERE source_platform = 'tiktok'"}}
+```
+
+Rubrics should grade the behavior the case is about, not exact wording. Two rubrics failed correct answers by demanding exact figures or optional details, and had to be loosened.
+
 To add a case, add an object to `insights_cases.json` with an `id`, `category`, `question` and `checks`. Before relying on it, run its reference SQL yourself to make sure there's exactly one right answer. An earlier draft had a two-way tie for "most attendees by neighborhood" and had to be replaced.
 
 ### Results so far
 
-These runs were on the earlier data, when the Loyalty Launch events were Sunday vinyl sessions. The data changed slightly when they became Friday Night Sessions (DJ nights); re-run the evals to refresh them.
+| Run | Data | Result |
+|---|---|---|
+| First 21 cases, 3 runs each | Vinyl Sundays | 63/63 |
+| 13 hard cases added, 3 runs each, before fixes | Vinyl Sundays | 35/39 |
+| All 34 cases, 3 runs each, after fixes | Vinyl Sundays | 102/102 |
+| 6 DJ-night cases added (40 cases), 3 runs each | Friday Night Sessions | 118/120 |
+| All 40 cases, 3 runs each, after the no-data rule | Friday Night Sessions | 118/120 |
+| All 40 cases, 3 runs each, after the four fixes below | Varied RSVP counts | 117/120 |
+| All 40 cases, 3 runs each, after the ranking rule | Varied RSVP counts | **120/120** |
 
-| Run | Result |
-|---|---|
-| First 21 cases, 3 runs each | 63/63 |
-| 13 hard cases added, 3 runs each, before fixes | 35/39 |
-| All 34 cases, 3 runs each, after fixes | **102/102** |
+In the final run the turn-limit fallback was used in 0 of 120 runs.
 
 The hard cases found three real problems, all fixed with general rules rather than case-specific patches:
 
@@ -251,12 +282,36 @@ The first 21 cases also found two smaller issues:
 - `find_entity` rejected the plural "campaigns". It now accepts plurals.
 - "Round to whole dollars" turned $3.63 into "$4". Amounts under $100 now keep cents.
 
+The DJ-night cases found one more problem, and two eval checks that were wrong:
+
+| Failure | Cause | Fix |
+|---|---|---|
+| Hit the turn limit on "How many people have RSVP'd for this Friday's DJ night?" (1 run in 3). Passing runs took 9 to 11 queries, and one called "this Friday" December 4. | Nothing told the agent upcoming events can't be in the data, or when to stop confirming that something is missing | Instructions now say events after Dec 6 aren't in the database, that "this Friday" is Dec 11, and that one confirming query is enough. Afterwards: 5/5 runs, 5 to 8 tool calls. |
+| `dj_alias_attendance` failed its `tool_called: find_entity` check while answering correctly | The agent resolved "DJ night" from the `dj_night` value `describe_table` already lists, which is a valid route | **Check removed.** The number check already proves the nickname was understood. |
+| `hard_runclub_trend` failed while concluding correctly that attendance was flat | The rubric pinned exact figures ("35 to 37"), and the judge failed a correct answer that quoted a per-week range | **Rubric reworded** to grade the conclusion. Afterwards: 5/5. |
+
+Four more fixes after that, for problems that were flaky or fragile:
+
+| Problem | Fix |
+|---|---|
+| "Why did TikTok drive the most RSVPs?" ran out of turns about 1 run in 3, with no answer | **Turn-limit fallback** in `run_insights` (see above). The router uses it too, through a function tool instead of `as_tool`, which can't take it. |
+| Every event of a type had the same RSVP count (45 per run, 24 per DJ night), so "which run had the most RSVPs?" was a tie | **Per-event fill rate** (`FILL_JITTER` in the generator) |
+| The Teaser led the Run Club on impressions by only 1.7%, and nothing guaranteed it | **A seventh story check** with its own 1.15× margin, and the Teaser posts a little more (`POST_INTENSITY` 1.5 → 1.8). Now 1.18×. |
+| Judge rubrics quoted numbers ("141 conversions", "79.4%") that went stale when the data changed | **Rubric placeholders filled from SQL** (`values`). Two `contains` checks that named a winner from random data now use `contains_sql`. |
+
+The rerun found one more agent problem. On "Is the campaign with the most impressions also the one with the most conversions?" (2 runs in 3), the agent ran the right query but read "most impressions" off a result sorted by conversions. **Fix:** a rule to rank by ordering on the metric itself. Afterwards: 5/5 runs, and 120/120 in the full rerun.
+
+### Known issues
+
+- **Fan-out joins still get tried.** The agent sometimes starts with the fan-out join the instructions warn against. So far it has always noticed the inflated numbers and rerun with CTEs, but that costs turns.
+- **Close call on run leaders.** The best run leader by show-up rate (Andre Brooks, 83.3%) leads the next (Priya Raman, 82.5%) by under a point. The case looks the winner up with SQL, so it stays correct, but it's a strict test of precision.
+
 ## Files
 
 ```
 agency/insights/
 ├── README.md            this file
-├── __init__.py          exports insights_agent, InsightsAnswer, MAX_TURNS
+├── __init__.py          exports run_insights, insights_agent, InsightsAnswer, MAX_TURNS
 ├── __main__.py          `uv run -m agency.insights "question"`
 ├── agent.py             the agent: instructions, output type
 ├── tools.py             list_tables, describe_table, find_entity, run_sql, guardrail

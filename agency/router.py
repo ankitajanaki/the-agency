@@ -5,7 +5,8 @@ takes over the conversation and the router never sees its answer. As tools, the 
 several specialists for one request, call them in sequence when one needs another's result, and
 write the combined reply itself: the "combine and reply" step is this agent's final answer.
 
-The Insights Analyst is an agent wrapped with as_tool and takes one argument, `input`. The
+The Insights Analyst is a function tool around run_insights() (not as_tool, which can't take
+the analyst's turn-limit fallback) and takes one argument, `input`. The
 Customer Researcher (agency/research) and the Content Studio (agency/content) are function tools
 with their own arguments: a self-contained question or request, plus optional event ids, filters,
 platform and, for the studio, the researcher's themes.
@@ -13,11 +14,10 @@ platform and, for the studio, the researcher's themes.
 
 import json
 
-from agents import Agent
+from agents import Agent, function_tool
 
 from .content.tool import draft_social_posts
-from .insights import MAX_TURNS as INSIGHTS_MAX_TURNS
-from .insights import InsightsAnswer, insights_agent
+from .insights import InsightsAnswer, run_insights
 from .models import GEMINI_SETTINGS, gemini
 from .research.tool import search_customer_research
 
@@ -26,27 +26,27 @@ MAX_TURNS = 10  # router turns; each specialist call runs its own loop with its 
 
 # --- Specialists ---
 
-async def _insights_output(result) -> str:
-    """Give the router the analyst's answer and the SQL behind it, as JSON."""
-    output = result.final_output
+INSIGHTS_DESCRIPTION = (
+    "Answers questions about MarketMind Coffee's marketing performance by querying the marketing "
+    "database (June to December 2026): campaigns (budget, spend), social posts (impressions, clicks, "
+    "likes, shares by platform), events (hosts, cost, capacity), RSVPs (attendance, show-up rates, "
+    "and which platform each RSVP came from), contacts (sign-ups, neighborhoods, which platform or "
+    "channel they came from) and conversions (first orders, loyalty sign-ups, repeat visits, revenue, "
+    "credited campaign). Pass one self-contained question."
+)
+
+
+@function_tool(name_override="insights_analyst", description_override=INSIGHTS_DESCRIPTION)
+async def insights_tool(input: str) -> str:
+    """
+    Args:
+        input: One self-contained question about the marketing data.
+    """
+    output = (await run_insights(input)).final_output
+    # Give the router the analyst's answer and the SQL behind it, as JSON.
     if isinstance(output, InsightsAnswer):
         return json.dumps({"answer": output.answer, "sql": output.sql})
     return str(output)
-
-
-insights_tool = insights_agent.as_tool(
-    tool_name="insights_analyst",
-    tool_description=(
-        "Answers questions about MarketMind Coffee's marketing performance by querying the marketing "
-        "database (June to December 2026): campaigns (budget, spend), social posts (impressions, clicks, "
-        "likes, shares by platform), events (hosts, cost, capacity), RSVPs (attendance, show-up rates, "
-        "and which platform each RSVP came from), contacts (sign-ups, neighborhoods, which platform or "
-        "channel they came from) and conversions (first orders, loyalty sign-ups, repeat visits, revenue, "
-        "credited campaign). Pass one self-contained question."
-    ),
-    custom_output_extractor=_insights_output,
-    max_turns=INSIGHTS_MAX_TURNS,
-)
 
 
 # The Customer Researcher and the Content Studio are function tools named customer_researcher and
