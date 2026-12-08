@@ -1,6 +1,6 @@
-"""Ask the whole assistant (router plus specialists) from the terminal, and watch the routing:
+"""Ask the whole assistant (plan, run, combine) from the terminal, and watch the routing:
 
-    uv run -m agency "Which campaign had the best ROAS? Write an Instagram post about it."
+    uv run -m agency "Which event had the best attendance? Write an Instagram post about it."
 
 Pass several messages to test a conversation: each runs as the next turn of one session.
 
@@ -8,27 +8,34 @@ Pass several messages to test a conversation: each runs as the next turn of one 
 """
 
 import asyncio
-import json
 import sys
 
-from agents import RunHooks, Runner, SQLiteSession
+from agents import SQLiteSession
 
-from .router import MAX_TURNS, router_agent
+from .router import AGENT_LABELS, handle
 
 
-class PrintRouting(RunHooks):
-    async def on_tool_end(self, context, agent, tool, result):
-        args = json.loads(getattr(context, "tool_arguments", None) or "{}")
-        print(f"  -> {tool.name}: {args.get('input', args)}")
-        print(f"     {str(result)[:250]}")
+def print_plan(plan):
+    print(f"  route: {plan.route} ({plan.reason})")
+    for i, s in enumerate(plan.steps, start=1):
+        uses = f"  [uses step {', '.join(map(str, s.uses_results_from))}]" if s.uses_results_from else ""
+        print(f"  {i}. {AGENT_LABELS[s.agent]}: {s.sub_question}{uses}")
+
+
+def print_step(r):
+    status = "" if r.ok else " FAILED"
+    print(f"  -> step {r.step} done{status}: {r.sub_question}")
+    if r.key_facts:
+        print(f"     key facts: {r.key_facts}")
+    print(f"     {r.output[:250]}")
 
 
 async def main(messages: list[str]) -> None:
     session = SQLiteSession("cli")  # in memory: the conversation lasts for this command only
     for message in messages:
         print(f"\nYou: {message}")
-        result = await Runner.run(router_agent, message, session=session, max_turns=MAX_TURNS, hooks=PrintRouting())
-        print(f"\nAssistant: {result.final_output}")
+        turn = await handle(message, session, on_plan=print_plan, on_step=print_step)
+        print(f"\nAssistant: {turn.reply}")
 
 
 if __name__ == "__main__":

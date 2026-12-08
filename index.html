@@ -157,7 +157,18 @@
                     const data = await res.json();
                     sessionId = data.session_id;
 
-                    // Show each tool the harness ran, above the assistant's answer
+                    // Show the route the planner chose, then each step the router ran,
+                    // above the assistant's answer
+                    if (data.route) {
+                        const div = document.createElement("div");
+                        div.className = "tool";
+                        const label = document.createElement("span");
+                        label.className = "label";
+                        label.textContent = "route  ";
+                        div.appendChild(label);
+                        div.appendChild(document.createTextNode(data.route + ": " + data.reason));
+                        messages.insertBefore(div, loading);
+                    }
                     for (const call of data.tool_calls || []) {
                         const div = document.createElement("div");
                         div.className = "tool";

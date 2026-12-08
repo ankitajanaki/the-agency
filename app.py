@@ -1,37 +1,20 @@
-"""The web app: a chat page in front of the router.
+"""The web app: a chat page in front of the router (plan, run, combine).
 
     uv run app.py    # then open http://localhost:8000
 
 Needs the marketing database and its mappings (see README), and gcloud credentials for Gemini.
 """
 
-import json
 import uuid
 from pathlib import Path
 
 import uvicorn
-from agents import RunHooks, Runner, SQLiteSession
+from agents import SQLiteSession
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from agency.router import MAX_TURNS, router_agent
-
-
-class RecordToolCalls(RunHooks):
-    """Records each specialist the router calls, for the page to show.
-
-    Make a new one per request: it holds this run's calls.
-    """
-
-    def __init__(self):
-        self.tool_calls = []
-
-    async def on_tool_end(self, context, agent, tool, result):
-        # For a function tool, context is a ToolContext: it carries the call's arguments.
-        args = json.loads(getattr(context, "tool_arguments", None) or "{}")
-        self.tool_calls.append({"name": tool.name, "args": args, "result": str(result)})
-
+from agency.router import AGENT_LABELS, handle
 
 # --- Session Store ---
 
@@ -50,7 +33,9 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     response: str
     session_id: str
-    tool_calls: list[dict]
+    route: str | None = None
+    reason: str | None = None
+    tool_calls: list[dict]  # one per step the router ran, for the page to show
 
 
 @app.get("/")
@@ -63,16 +48,18 @@ async def chat(request: ChatRequest):
     # Get or create the session. A new SQLiteSession on the same file sees the same history.
     session_id = request.session_id or str(uuid.uuid4())
     session = SQLiteSession(session_id, SESSIONS_DB)
-    hooks = RecordToolCalls()
 
     try:
-        result = await Runner.run(router_agent, request.message, session=session, hooks=hooks, max_turns=MAX_TURNS)
-        response, tool_calls = result.final_output, hooks.tool_calls
+        turn = await handle(request.message, session)
     except Exception as e:
         # Auth, billing, a model that is not running: show it in the chat, not as a 500.
-        response, tool_calls = f"Model call failed: {type(e).__name__}: {str(e)[:300]}", []
+        return ChatResponse(response=f"Model call failed: {type(e).__name__}: {str(e)[:300]}",
+                            session_id=session_id, tool_calls=[])
 
-    return ChatResponse(response=response, session_id=session_id, tool_calls=tool_calls)
+    steps = [{"name": AGENT_LABELS[r.agent], "args": {"sub_question": r.sub_question, **({"key_facts": r.key_facts} if r.key_facts else {})}, "result": r.output}
+             for r in turn.results]
+    return ChatResponse(response=turn.reply, session_id=session_id, route=turn.plan.route,
+                        reason=turn.plan.reason, tool_calls=steps)
 
 
 @app.post("/clear")

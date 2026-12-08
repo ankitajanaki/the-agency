@@ -55,6 +55,18 @@ def _overlap(key_point: str, text: str) -> bool:
     return bool(words) and len(words & t) >= max(1, len(words) // 2)
 
 
+NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _carried(key_point: str, text: str) -> bool:
+    """Is this key point in the post? One with numbers needs one of them, written as digits;
+    one without needs half its content words (see _overlap)."""
+    numbers = set(NUMBER_RE.findall(key_point.replace(",", "")))
+    if numbers:
+        return bool(numbers & set(NUMBER_RE.findall(text.replace(",", ""))))
+    return _overlap(key_point, text)
+
+
 def research_quotes(brief: Brief) -> list[str]:
     return [brand.norm(q.quote) for t in brief.research_themes for q in t.quotes]
 
@@ -153,6 +165,12 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
         for m in re.finditer(brand.CHANGE_CLAIM_RE, tn):
             warn("check_change", f'"{m.group(0)}": make sure this matches the brief\'s key points exactly.')
             break
+
+    # --- key points: the brief says the post must carry them ---
+    for kp in brief.key_points:
+        if not _carried(kp, text):
+            warn("key_point", f'The brief\'s key point "{kp}" is not in the post. Use it, with its numbers '
+                              "as digits, exactly as given.")
 
     # --- compliance rule 8: late-night / loud framing ---
     for p in brand.LATE_NIGHT_PHRASES:
