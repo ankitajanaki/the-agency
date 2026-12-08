@@ -38,6 +38,7 @@ AgentName = Literal["insights", "research", "content"]
 
 AGENT_LABELS = {"insights": "Insights Analyst", "research": "Customer Researcher", "content": "Content Studio"}
 HISTORY_ITEMS = 12  # how many earlier messages (user and assistant) the planner sees
+MAX_KEY_FACTS = 3  # facts handed to a later step; the headline numbers, not a whole breakdown
 
 
 # --- 1. Plan ---
@@ -187,7 +188,9 @@ key_facts: the facts from the earlier results that the next step needs, each one
 specific, with its number or name exactly as the results give it. Each fact must say what its
 number counts, and related numbers stay together in one fact so neither can be misread: "117
 people came, out of 150 who RSVP'd", not "117 attendees" and "150 RSVPs" as separate facts. Only facts that serve the sub-question: for a post celebrating the best-attended event,
-the event, its date and its attendance, not every other number. Take key_facts only from
+the event, its date and its attendance, not every other number. Give at most 3 key_facts, the
+headline totals first. Never one fact per row of a breakdown (each week, each date): a single
+social post can't carry them all. Take key_facts only from
 database results (numbers, names, dates), never from customer research: its themes and quotes are
 passed on separately. In the sub-question, name research themes in a few words.
 """
@@ -224,7 +227,8 @@ async def _fill_in(sub_question: str, earlier: list[StepResult]) -> HandOff:
         words = _words(fact)
         if words and len(words & database) > 0 and len(words & database) >= len(words & research_):
             kept.append(fact)
-    return handoff.model_copy(update={"key_facts": kept})
+    # The Content Studio flags any key point a draft leaves out, so a long list sinks every draft.
+    return handoff.model_copy(update={"key_facts": kept[:MAX_KEY_FACTS]})
 
 
 def _words(text: str) -> set[str]:
