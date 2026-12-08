@@ -32,7 +32,7 @@ class PlatformSpec:
 # Mirrors data/brand/platform_rules.md. Keep the two in sync.
 PLATFORMS = {
     "instagram": PlatformSpec("Instagram", 2200, (125, 300), (3, 5), 2, '"RSVP at the link in bio", "save a spot"'),
-    "tiktok": PlatformSpec("TikTok", 2200, (40, 150), (2, 4), 2, '"follow for Friday lineups", "see you Friday"'),
+    "tiktok": PlatformSpec("TikTok", 2200, (40, 150), (2, 4), 2, '"see you Saturday at 8", "follow for Friday lineups"'),
     "x": PlatformSpec("X", 280, (100, 240), (0, 2), 1, 'one short link or "come through"'),
     "linkedin": PlatformSpec("LinkedIn", 3000, (400, 1200), (0, 3), 0, '"learn more", "come say hi"'),
 }
@@ -45,8 +45,8 @@ PLATFORM_ALIASES = {
 }
 
 # Compliance rule 1, exactly as listed in compliance_rules.md.
-BANNED_PHRASES = ["best coffee", "best in town", "best in brooklyn", "#1", "number one", "world-class",
-                  "award-winning", "the only"]
+BANNED_PHRASES = ["best coffee", "best in town", "best in brooklyn", "best in nyc", "best in new york", "#1",
+                  "number one", "world-class", "award-winning", "the only"]
 
 # brand_voice.md "Words we avoid": phrase -> what to try instead.
 AVOID_WORDS = {
@@ -58,9 +58,12 @@ AVOID_WORDS = {
     "hurry": 'say "save a spot"', "last chance": 'say "save a spot"', "don't miss out": 'say "come through"',
     "dont miss out": 'say "come through"', "don't miss": 'say "come through"', "fomo": 'say "save a spot"',
     "artisanal": "describe the actual thing", "curated": "describe the actual thing",
+    "no excuses": 'say "all paces welcome"', "no pain no gain": 'say "all paces welcome"',
+    "no pain, no gain": 'say "all paces welcome"', "beast mode": 'say "at your own pace"',
+    "crush it": 'say "enjoy the run"', "crush your goals": 'say "enjoy the run"',
 }
 
-# Compliance rule 8: no loud / all-night framing for Friday Night Sessions.
+# Compliance rule 8: no loud / all-night framing (it matters most for Friday Night Sessions).
 LATE_NIGHT_PHRASES = ["all night", "all-night", "until 2am", "till 2am", "til 2am", "until late", "till late", "the whole night", "all evening long",
                       "til late", "into the morning", "till dawn", "until dawn", "get loud", "turn it up",
                       "loud and proud", "crank it"]
@@ -96,12 +99,16 @@ def campaign(campaign_id: str | None) -> dict | None:
     return next((c for c in events_data()["campaigns"] if c["campaign_id"] == campaign_id), None)
 
 
-def dj_names() -> list[str]:
-    return sorted({e["dj_name"] for e in events_data()["events"] if e.get("dj_name")})
+def host_names() -> list[str]:
+    """Everyone who hosts events: run leaders and DJs."""
+    return sorted({e["host_name"] for e in events_data()["events"] if e.get("host_name")})
+
+
+SERIES_BY_TYPE = {"run_club": "Saturday Run Club", "dj_night": "Friday Night Sessions"}
 
 
 def event_facts(event_id: str | None) -> dict | None:
-    """Event details a post may state: name, DJ, date, start/end time, campaign."""
+    """Event details a post may state: name, host (run leader or DJ), date, start/end time, campaign."""
     e = event(event_id)
     if not e:
         return None
@@ -111,9 +118,11 @@ def event_facts(event_id: str | None) -> dict | None:
     start, end = config.EVENT_TIMES.get(e["type"], ("", ""))
     c = campaign(e["campaign_id"]) or {}
     return {
-        "event_id": e["event_id"], "name": e["name"], "series": c.get("name", ""), "type": e["type"],
-        "dj_name": e["dj_name"], "date": e["event_date"],
-        "date_display": f"{d.strftime('%a %b')} {d.day}",  # "Fri Dec 11"
+        # The series is the recurring event (Friday Night Sessions sit inside the Loyalty Launch campaign).
+        "event_id": e["event_id"], "name": e["name"], "series": SERIES_BY_TYPE.get(e["type"], c.get("name", "")),
+        "campaign": c.get("name", ""), "type": e["type"],
+        "host_name": e.get("host_name"), "host_role": e.get("host_role") or "host", "date": e["event_date"],
+        "date_display": f"{d.strftime('%a %b')} {d.day}",  # "Sat Dec 12"
         "start": start, "end": end, "capacity": e["capacity"],
     }
 

@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 class Filters(BaseModel):
     """Optional metadata filters. Every field is optional; set ones are ANDed together."""
 
-    event_id: list[str] | None = Field(None, description="Event ids from data/events.json, e.g. ['EVT-003']")
+    event_id: list[str] | None = Field(None, description="Event ids from data/events.json, e.g. ['EVT-004']")
     campaign_id: list[str] | None = Field(None, description="Campaign ids, e.g. ['CMP-02'] for Grand Opening Weekend")
     doc_type: list[str] | None = Field(None, description="Any of 'interview', 'survey', 'review'")
     date_from: str | None = Field(None, description="ISO date, inclusive, e.g. '2026-10-01'")

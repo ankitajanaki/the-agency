@@ -7,8 +7,8 @@ from . import brand, llm
 from .prompts import brief_block
 from .schema import RUBRIC_ITEMS, Brief, ItemScore, RuleViolation
 
-SYSTEM = """You are the brand critic for Bassline Café, a Bushwick coffee shop built around house
-music. You score social post drafts against the rubric in the brand voice guide. Be strict and
+SYSTEM = """You are the brand critic for MarketMind Coffee, a New York coffee shop whose main event is
+the Saturday Run Club, with Friday Night Sessions (a DJ night) as its second. You score social post drafts against the rubric in the brand voice guide. Be strict and
 specific: a 5 is a post you would publish unchanged, a 4 is good with a small nit, 3 is a clear
 problem. Do not reward length or enthusiasm.
 
@@ -17,7 +17,8 @@ problem. Do not reward length or enthusiasm.
 Rubric items (score each 1 to 5, using the table in the brand voice guide):
 - warmth: speaks to the reader as a neighbor, inclusive; not corporate or salesy.
 - laid_back_tone: calm rhythm, at most one exclamation mark, no all caps, no hype or pressure.
-- music_literacy: accurate, specific music detail (DJ by name, genre, format); not generic "great music".
+- event_detail: accurate, specific detail (the run leader or DJ by name; for runs the 5K, the pace,
+  the coffee after; for DJ nights the genre and the room); not generic "great vibes".
 - cta_clarity: exactly one clear next step that fits the platform.
 - platform_fit: length, hashtags, emoji and format follow the platform rules for this platform.
 - grounded_in_research: reflects what guests actually said where relevant, honestly and without

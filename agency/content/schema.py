@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Platform = Literal["instagram", "tiktok", "x", "linkedin"]
-RUBRIC_ITEMS = ["warmth", "laid_back_tone", "music_literacy", "cta_clarity", "platform_fit", "grounded_in_research"]
+RUBRIC_ITEMS = ["warmth", "laid_back_tone", "event_detail", "cta_clarity", "platform_fit", "grounded_in_research"]
 
 
 class ResearchQuote(BaseModel):
@@ -26,8 +26,8 @@ class ResearchTheme(BaseModel):
 
 class Brief(BaseModel):
     platform: Platform = "instagram"
-    goal: str = Field("", description="What the post should achieve, e.g. 'RSVPs for Friday's DJ night'")
-    audience: str = "Bushwick neighbors, remote workers, students and house music fans"
+    goal: str = Field("", description="What the post should achieve, e.g. 'RSVPs for Saturday's run club'")
+    audience: str = "New York neighbors, runners of every pace, remote workers, students and music fans"
     key_points: list[str] = Field(default_factory=list, description="Facts the post must carry")
     event_id: str | None = None
     research_themes: list[ResearchTheme] = []

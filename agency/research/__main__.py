@@ -1,7 +1,7 @@
 """Ask the Customer Researcher from the command line.
 
     uv run python -m agency.research "What did guests say about the wait at the grand opening?"
-    uv run python -m agency.research "What do people think of the music?" --event-id EVT-009 --mode hybrid
+    uv run python -m agency.research "How was the Halloween run?" --event-id EVT-020 --mode hybrid
 """
 
 import argparse

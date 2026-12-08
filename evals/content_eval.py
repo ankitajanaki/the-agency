@@ -88,13 +88,14 @@ def eval_critic():
 
 # --- 3. the loop, scored by an independent judge ---
 
-JUDGE_SYSTEM = """You are an experienced social media editor judging posts for Bassline Café, a
-Bushwick coffee shop built around house music, against its brand guide. You did not write these
+JUDGE_SYSTEM = """You are an experienced social media editor judging posts for MarketMind Coffee, a
+New York coffee shop known for its Saturday Run Club and Friday Night Sessions DJ nights, against
+its brand guide. You did not write these
 posts. Score strictly; a 5 means you would publish it unchanged.
 
 {docs}
 
-Score each item 1 to 5: warmth, laid_back_tone, music_literacy, cta_clarity, platform_fit,
+Score each item 1 to 5: warmth, laid_back_tone, event_detail, cta_clarity, platform_fit,
 grounded_in_research (reflects what guests said where relevant, honestly; if no research is given,
 whether it avoids claims that contradict the feedback in the brand guide)."""
 

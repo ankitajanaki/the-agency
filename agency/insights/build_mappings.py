@@ -47,7 +47,7 @@ NOTES = {
     ("social_posts", "clicks"): "NULL when the platform didn't report clicks (some X and LinkedIn posts). "
                                 "Exclude those posts from click-through rate.",
     ("events", "event_date"): "Pre-opening pop-ups happened before the shop opened on 2026-07-10.",
-    ("events", "host_name"): "Run leader for run club, DJ for the grand opening party and vinyl sessions. "
+    ("events", "host_name"): "Run leader for run club, DJ for the grand opening party and Friday Night Sessions (dj_night). "
                              "NULL for pop-ups.",
     ("rsvps", "source_platform"): "Where the RSVP came from. Use this, not contacts.source, "
                                   "for 'which platform drives RSVPs'.",

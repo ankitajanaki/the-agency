@@ -1,6 +1,6 @@
 # Content Studio (WS4): generator / critic
 
-Drafts on-brand social posts for Bassline Café and refuses to hand over anything that breaks a brand rule.
+Drafts on-brand social posts for MarketMind Coffee (its Saturday Run Club first, Friday Night Sessions DJ nights second) and refuses to hand over anything that breaks a brand rule.
 
 ```
 brief ──> generator (N drafts) ──> for each draft:
@@ -14,8 +14,9 @@ brief ──> generator (N drafts) ──> for each draft:
 
 ```bash
 gcloud auth application-default login            # once, same as the Customer Researcher
-uv run python -m agency.content "Draft three Instagram posts for next Friday's DJ night" --with-research
-uv run python -m agency.content "Two tweets thanking people for the vinyl Sunday"
+uv run python -m agency.content "Draft three Instagram posts for this Saturday's run club" --with-research
+uv run python -m agency.content "Instagram post for Friday's DJ night" --with-research
+uv run python -m agency.content "Two tweets thanking everyone who came to the Halloween run"
 uv run python -m agency.content "..." --review    # approve drafts right after the run
 uv run python -m agency.content.approval --list
 uv run python -m agency.content.approval <run_id> 1 3 --by Noor
@@ -25,9 +26,9 @@ uv run python -m agency.content.approval --scheduled
 `--with-research` asks the Customer Researcher what guests said about the event's series first and
 passes its themes in, which is what the router does for the demo prompt.
 
-## For the router (Person A)
+## For the router
 
-Same interface as the other agents: request in, `answer`, `sources`, `confidence` out.
+The router (`agency/router.py`) already calls this as its `content_studio` tool. Same interface as the other agents: request in, `answer`, `sources`, `confidence` out.
 
 ```python
 from agency.content.tool import draft_social_posts       # OpenAI Agents SDK function tool
@@ -35,14 +36,15 @@ Agent(..., tools=[search_customer_research, draft_social_posts])
 
 # or call it directly, handing the researcher's output forward:
 from agency.content import create_posts
-r = create_posts("Draft three Instagram posts for next Friday's DJ night", research=research_response)
+r = create_posts("Draft three Instagram posts for this Saturday's run club", research=research_response)
 r.answer, r.sources, r.confidence, r.drafts
 ```
 
 `research` accepts the researcher's `AgentResponse`, its JSON, a list of themes, or plain text.
 The request is turned into a brief in code: platform ("Instagram", "tweet", ...), number of drafts
-("three posts"), and the event ("next Friday's DJ night" is EVT-015 with Selector Rue; "thank
-everyone who came Sunday" is the last Vinyl Sunday). Pass `platform`, `event_id` or `n_drafts`
+("three posts"), and the event ("this Saturday's run club" is EVT-033 with Maya Chen; "next
+Friday's DJ night" is EVT-032 with DJ Static Bloom; "thank everyone who came to the run" is the
+last Saturday run before today). Pass `platform`, `event_id` or `n_drafts`
 to override.
 
 ## Hard rules (agency/content/rules.py)
@@ -53,15 +55,15 @@ A draft with any error is never marked `passed` and can't be approved.
 | Rule id | What |
 |---|---|
 | char_limit | over the platform's hard limit (X 280, Instagram 2,200, ...) |
-| banned_phrase, avoid_word | "best coffee", "#1", "world-class"...; "epic", "guys", "hurry", "curated"... |
+| banned_phrase, avoid_word | "best coffee", "#1", "world-class"...; "epic", "guys", "hurry", "curated", "no excuses", "beast mode"... |
 | competitor | names a café or venue in data/brand/competitors.json, or compares against "other cafés" |
-| dj_credit, event_date, event_time | event posts name the DJ exactly; upcoming events give date and start time |
+| host_credit, event_date, event_time | event posts name the host exactly (run leader or DJ); upcoming events give date and start time |
 | alcohol | no alcohol words unless the brief says the event serves it; then "21+ with ID" is required |
 | unsourced_quote | anything in double quotes must be verbatim from the research quotes passed in |
 | privacy | no emails or phone numbers |
 | unbriefed_offer | no prices, % off, discounts or freebies that aren't in the brief |
 | unbacked_change | no "we turned it down", "we've added...", "now live" unless the brief's key points state that change |
-| late_night | no "all night", "the whole night", "till late", "get loud" (events end at 11pm) |
+| late_night | no "all night", "the whole night", "till late", "get loud" (DJ nights end at 11pm) |
 | hashtag_count, brand_hashtag, emoji_count, link_in_body | platform rules |
 | exclamation, all_caps | at most one "!", no shouting |
 
@@ -79,7 +81,7 @@ model for the judge if you have one.
 
 ## Files
 
-- `data/brand/example_posts.jsonl`: 10 good and 13 bad example posts, each bad one labeled with the rules it breaks
+- `data/brand/example_posts.jsonl`: 12 good and 14 bad example posts, each bad one labeled with the rules it breaks
 - `evals/content_briefs.jsonl`: 25 sample briefs across all four platforms
 - `evals/content_research_fixtures.json`: research themes with verbatim corpus quotes, used by the briefs
 - `data/content/`: runs, approvals (`scheduled.jsonl`) and the model cache; git-ignored

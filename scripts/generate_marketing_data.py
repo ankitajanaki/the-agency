@@ -12,6 +12,10 @@ and evals have known right answers. They are set in STORY below and checked at t
      (fewest conversions, highest cost per conversion).
   3. Saturday Run Club brings the most repeat visits.
 
+The shop runs two kinds of recurring event: the Saturday Run Club (the main one, every Saturday
+at 8am) and Friday Night Sessions, a DJ night on six Fridays from 8 to 11pm that members of the
+loyalty program get early RSVP to.
+
 Metric definitions (these go in the agent's glossary, so it computes them the same way):
   - cost per conversion = campaigns.spend_usd / number of conversions for that campaign
   - show-up rate        = attended RSVPs / all RSVPs
@@ -60,7 +64,7 @@ NEIGHBORHOODS = list(NEIGHBORHOOD_WEIGHTS)
 CONTACT_SOURCES = ["instagram", "tiktok", "x", "linkedin", "walk_in", "referral"]
 CONTACT_SOURCE_WEIGHTS = [40, 22, 6, 3, 17, 12]
 RUN_LEADERS = ["Maya Chen", "Andre Brooks", "Priya Raman", "Sam Okafor", "Lucia Torres"]
-VINYL_HOSTS = ["DJ Crema", "Lo-Fi Lena", "Selector Ruiz", "DJ Static Bloom"]
+DJS = ["DJ Crema", "Lo-Fi Lena", "Selector Ruiz", "DJ Static Bloom"]
 
 # --- 2. Schema ---
 
@@ -97,7 +101,7 @@ CREATE TABLE events (
     campaign_id  INTEGER NOT NULL REFERENCES campaigns (campaign_id),
     name         TEXT    NOT NULL,
     event_date   TEXT    NOT NULL,
-    type         TEXT    NOT NULL CHECK (type IN ('popup', 'grand_opening', 'run_club', 'vinyl_session')),
+    type         TEXT    NOT NULL CHECK (type IN ('popup', 'grand_opening', 'run_club', 'dj_night')),
     host_name    TEXT,                                   -- DJ, run leader, etc. NULL for pop-ups
     cost_usd     REAL    NOT NULL CHECK (cost_usd >= 0),
     capacity     INTEGER NOT NULL CHECK (capacity > 0)
@@ -156,8 +160,8 @@ STORY = {
     "contacts_acquired": {"Pre-Opening Teaser": 450, "Grand Opening Weekend": 250,
                           "Saturday Run Club": 500, "Loyalty Launch": 300},
     # Share of capacity that RSVPs, and share of RSVPs that show up, by event type.
-    "fill_rate": {"popup": 0.70, "grand_opening": 0.95, "run_club": 0.90, "vinyl_session": 0.80},
-    "show_up_rate": {"popup": 0.60, "grand_opening": 0.75, "run_club": 0.80, "vinyl_session": 0.85},
+    "fill_rate": {"popup": 0.70, "grand_opening": 0.95, "run_club": 0.90, "dj_night": 0.80},
+    "show_up_rate": {"popup": 0.60, "grand_opening": 0.75, "run_club": 0.80, "dj_night": 0.85},
 }
 
 # Posting volume and engagement rates (not part of a story, just realism).
@@ -171,7 +175,7 @@ LIKE_RATE = {"instagram": 0.050, "tiktok": 0.040, "x": 0.010, "linkedin": 0.020}
 SHARE_RATE = {"instagram": 0.004, "tiktok": 0.008, "x": 0.003, "linkedin": 0.002}
 COMMENT_RATE = {"instagram": 0.003, "tiktok": 0.004, "x": 0.001, "linkedin": 0.002}
 MISSING_CLICKS_RATE = {"x": 0.08, "linkedin": 0.08}   # some posts have no click data: NULL
-EVENT_HOUR = {"popup": 10, "grand_opening": 12, "run_club": 8, "vinyl_session": 15}
+EVENT_HOUR = {"popup": 10, "grand_opening": 12, "run_club": 8, "dj_night": 20}
 
 POST_TEMPLATES = {
     "Pre-Opening Teaser": [
@@ -194,7 +198,7 @@ POST_TEMPLATES = {
     ],
     "Loyalty Launch": [
         "Join the {shop} loyalty club: every 8th drink is on us.",
-        "Members get early RSVP to vinyl listening sessions.",
+        "Members get early RSVP to Friday Night Sessions, our DJ night with {host}.",
         "Already a regular? Make it official. Loyalty sign-up takes 30 seconds.",
         "Loyalty members, your double-points week starts now.",
     ],
@@ -258,7 +262,7 @@ def make_contacts(campaigns: list[dict]) -> tuple[list[dict], dict[int, int]]:
 
 
 def make_events(campaign_id: dict[str, int]) -> list[dict]:
-    """Pop-ups before opening, one grand opening party, a run club every Saturday, vinyl Sundays."""
+    """Pop-ups before opening, one grand opening party, a run club every Saturday, DJ nights every other Friday."""
     events = []
 
     def add(campaign, name, day, type_, host, cost, capacity):
@@ -279,11 +283,13 @@ def make_events(campaign_id: dict[str, int]) -> list[dict]:
         add("Saturday Run Club", "Saturday Run Club", day, "run_club", rng.choice(RUN_LEADERS), 120, 50)
         day += timedelta(days=7)
 
-    vinyl_sundays = [date(2026, 9, 20), date(2026, 10, 4), date(2026, 10, 18),
-                     date(2026, 11, 1), date(2026, 11, 15), date(2026, 11, 29)]
-    for day in vinyl_sundays:
-        assert day.weekday() == 6, f"{day} is not a Sunday"
-        add("Loyalty Launch", "Vinyl Listening Session", day, "vinyl_session", rng.choice(VINYL_HOSTS), 120, 30)
+    # Friday Night Sessions: six DJ nights, 8 to 11pm, promoted to loyalty members.
+    # The dates are chosen so the insights eval cases' close calls still hold; re-run the evals if you move them.
+    dj_fridays = [date(2026, 9, 18), date(2026, 10, 2), date(2026, 10, 9),
+                  date(2026, 10, 30), date(2026, 11, 6), date(2026, 11, 13)]
+    for day in dj_fridays:
+        assert day.weekday() == 4, f"{day} is not a Friday"
+        add("Loyalty Launch", "Friday Night Sessions", day, "dj_night", rng.choice(DJS), 120, 30)
 
     return events
 

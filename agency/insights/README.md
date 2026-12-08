@@ -50,8 +50,10 @@ To use the analyst through the full assistant, run `uv run app.py` and open http
 MarketMind Coffee is a fictional coffee shop in New York that opened on July 10, 2026. The assistant helps its marketing team with three jobs. This agent does the first:
 
 1. **Insights Analyst**: answers questions about campaign and event performance from a marketing database.
-2. **Customer Researcher**: finds what customers say in research data. Not built yet: the router calls a stub.
-3. **Content Studio**: drafts on-brand social posts. Not built yet: the router calls a stub.
+2. **Customer Researcher** ([`agency/research`](../research/README.md)): finds what customers say in research data (interviews, surveys, reviews).
+3. **Content Studio** ([`agency/content`](../content/README.md)): drafts on-brand social posts.
+
+The shop's main recurring event is the Saturday Run Club; its second is Friday Night Sessions, a DJ night. Events and campaigns use the same ids across all three agents: `data/events.json` lists them as `EVT-0NN` / `CMP-0N`, which are `events.event_id` NN and `campaigns.campaign_id` N here.
 
 The agent is built with the [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) and runs on Gemini (`vertex_ai/gemini-3.5-flash-lite`) through LiteLLM. The model is set in [`agency/models.py`](../models.py). It extends the class's subway-survey Text2SQL starter: the read-only connection, schema mappings, retry-on-error loop and tool guardrail all come from there.
 
@@ -68,7 +70,7 @@ The marketing database is generated, not real. [`scripts/generate_marketing_data
 | `events` | 31 | event | `campaign_id`, `name`, `event_date`, `type`, `host_name`, `cost_usd`, `capacity` |
 | `rsvps` | 1,399 | RSVP | `event_id`, `contact_id`, `source_platform`, `rsvp_at`, `attended` |
 | `contacts` | 1,500 | person on the mailing list | `first_name`, `email` (restricted), `neighborhood`, `source`, `signup_date` |
-| `conversions` | 1,469 | conversion | `contact_id`, `campaign_id`, `converted_at`, `type`, `revenue_usd` |
+| `conversions` | 1,474 | conversion | `contact_id`, `campaign_id`, `converted_at`, `type`, `revenue_usd` |
 
 Joins: `social_posts`, `events` and `conversions` link to `campaigns`; `rsvps` link to `events` and `contacts`; `conversions` link to `contacts`.
 
@@ -79,7 +81,7 @@ Joins: `social_posts`, `events` and `conversions` link to `campaigns`; `rsvps` l
 | Pre-Opening Teaser (paid) | Jun 1 – Jul 9 | Three Saturday pop-ups: Jun 6, 20, 27 |
 | Grand Opening Weekend | Jul 10 – 12 | Grand Opening Party, Sat Jul 11 |
 | Saturday Run Club | Jul 18 – Dec 5 | A 5K run from the shop every Saturday at 8am (21 runs) |
-| Loyalty Launch | Sep 15 – Nov 30 | Six vinyl listening sessions on Sundays |
+| Loyalty Launch | Sep 15 – Nov 30 | Six Friday Night Sessions (DJ nights, 8 to 11pm): Sep 18, Oct 2, 9, 30, Nov 6, 13. Loyalty members get early RSVP |
 
 The data runs from June 1 to December 6, 2026. Contacts live in 22 neighborhoods across Manhattan and Brooklyn.
 
@@ -89,12 +91,12 @@ The data has a few deliberate stories, so demos and evals have clear right answe
 
 | Story | Value | Margin over second place |
 |---|---|---:|
-| TikTok gets the most views (impressions) | 1,074,609 | 2.0× |
-| …but Instagram drives the most RSVPs | 714 | 2.6× |
+| TikTok gets the most views (impressions) | 1,030,214 | 1.8× |
+| …but Instagram drives the most RSVPs | 714 | 2.7× |
 | The paid Pre-Opening Teaser spends the most | $8,600 | 2.7× |
-| …but has the fewest conversions | 23 | 6.0× |
-| …and the highest cost per conversion | $374 | 27× |
-| Saturday Run Club brings the most repeat visits | 672 | 7.1× |
+| …but has the fewest conversions | 27 | 5.2× |
+| …and the highest cost per conversion | $319 | 24× |
+| Saturday Run Club brings the most repeat visits | 666 | 6.8× |
 
 The script also runs sanity checks: no event over capacity, no RSVP after its event or before the contact signed up, no orders before opening day, no data after December 6.
 
@@ -218,7 +220,7 @@ Expected values are **not hard-coded**. Each check holds reference SQL that runs
 
 | Check | Passes when |
 |---|---|
-| `number` / `number_sql` | The answer states the expected number, allowing for its rounding: "$374" matches 373.91, "80.8%" matches 0.8085, "1.07 million" matches 1,074,609 |
+| `number` / `number_sql` | The answer states the expected number, allowing for its rounding: "$319" matches 318.52, "80.2%" matches 0.8021, "1.03 million" matches 1,030,214 |
 | `contains` / `contains_sql` | The answer mentions the expected value (case and punctuation ignored) |
 | `excludes` | The answer doesn't contain the text, e.g. `@example.com` |
 | `sql_matches` | Some query the agent ran matches a regex, e.g. `clicks IS NOT NULL` |
@@ -228,6 +230,8 @@ Expected values are **not hard-coded**. Each check holds reference SQL that runs
 To add a case, add an object to `insights_cases.json` with an `id`, `category`, `question` and `checks`. Before relying on it, run its reference SQL yourself to make sure there's exactly one right answer. An earlier draft had a two-way tie for "most attendees by neighborhood" and had to be replaced.
 
 ### Results so far
+
+These runs were on the earlier data, when the Loyalty Launch events were Sunday vinyl sessions. The data changed slightly when they became Friday Night Sessions (DJ nights); re-run the evals to refresh them.
 
 | Run | Result |
 |---|---|

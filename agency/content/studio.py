@@ -1,7 +1,7 @@
 """The Content Studio agent (WS4): generator/critic loop over a brief.
 
     from agency.content import create_posts
-    r = create_posts("Draft three Instagram posts for next Friday's DJ night", research=research_response)
+    r = create_posts("Draft three Instagram posts for this Saturday's run club", research=research_response)
     r.answer, r.sources, r.confidence, r.drafts
 
 For each draft: hard rule checks in code, then the critic scores it on the brand-voice rubric
@@ -25,10 +25,10 @@ _NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "a couple of":
 
 
 def _pick_in_series(etype: str, t: str, as_of: date) -> str | None:
-    """One night of a series: the DJ named in the request if any; the last one for a thank-you or
-    recap, otherwise the next upcoming one."""
+    """One event of a series: the host (run leader or DJ) named in the request if any; the last one
+    for a thank-you or recap, otherwise the next upcoming one."""
     same = [e for e in brand.events_data()["events"] if e["type"] == etype]
-    same = [e for e in same if e["dj_name"].lower() in t] or same
+    same = [e for e in same if e.get("host_name") and e["host_name"].lower() in t] or same
     past_intent = re.search(r"\b(thank\w*|recap\w*|last|was|were|came|went|yesterday)\b", t)
     upcoming = sorted((e for e in same if date.fromisoformat(e["event_date"]) >= as_of), key=lambda e: e["event_date"])
     past = sorted((e for e in same if date.fromisoformat(e["event_date"]) < as_of), key=lambda e: e["event_date"])
@@ -43,15 +43,16 @@ def _infer_event(text: str, as_of: date) -> str | None:
     t = text.lower()
     if f and f.event_id:
         ev = brand.event(f.event_id[0])
-        # "the vinyl sunday" or "the DJ night" names a series, not one night: pick by time instead,
-        # unless the request names the exact event ("#3") or a dated alias ("next friday").
-        if ev["type"] in ("dj_night", "vinyl_session") and not re.search(r"#\s?\d", t) and "next friday" not in t:
+        # An alias can still name a series rather than one event: pick by time instead, unless the
+        # request names a dated alias ("next friday", "this saturday") or a one-off ("halloween run").
+        dated = re.search(r"\b(next|this) (friday|saturday|run)\b|halloween", t)
+        if ev["type"] in ("dj_night", "run_club") and not dated:
             return _pick_in_series(ev["type"], t, as_of) or ev["event_id"]
         return ev["event_id"]
+    if re.search(r"\bsaturday|\brun club|\bthe run\b|\b5k\b|\brunners?\b", t):
+        return _pick_in_series("run_club", t, as_of)
     if re.search(r"\bfriday|\bdj night|friday night session", t):
         return _pick_in_series("dj_night", t, as_of)
-    if re.search(r"\bsunday|\bvinyl session|\blistening session", t):
-        return _pick_in_series("vinyl_session", t, as_of)
     if f and f.campaign_id:  # a campaign, not an event: pick its next upcoming event, if any
         upcoming = sorted((e for e in brand.events_data()["events"] if e["campaign_id"] in f.campaign_id
                            and date.fromisoformat(e["event_date"]) >= as_of), key=lambda e: e["event_date"])
@@ -62,7 +63,7 @@ def _infer_event(text: str, as_of: date) -> str | None:
 
 def brief_from_request(request: str, research=None, platform: str | None = None, event_id: str | None = None,
                        n_drafts: int | None = None, as_of: str | None = None, infer_event: bool = True) -> Brief:
-    """Build a Brief from a plain request like "draft three Instagram posts for next Friday's DJ night"."""
+    """Build a Brief from a plain request like "draft three Instagram posts for this Saturday's run club"."""
     t = " " + request.lower() + " "
     if not platform:
         for alias, p in sorted(brand.PLATFORM_ALIASES.items(), key=lambda kv: -len(kv[0])):
@@ -73,17 +74,19 @@ def brief_from_request(request: str, research=None, platform: str | None = None,
         m = re.search(r"\b(\d|one|two|three|four|five|a couple of|a few|an?)\s+(?:\w+\s+){0,3}?(posts?|drafts?|captions?|tweets?|options?|versions?)\b", t)
         if m:
             n_drafts = int(m.group(1)) if m.group(1).isdigit() else _NUMBERS[m.group(1)]
+    as_of = as_of or config.AS_OF
     as_of_d = date.fromisoformat(as_of) if as_of else date.today()
     if not event_id and infer_event:
         event_id = _infer_event(request, as_of_d)
     facts = brand.event_facts(event_id)
     key_points, goal = [], ""
     if facts:
-        key_points = [f"{facts['series']} with {facts['dj_name']}", f"{facts['date_display']}, {facts['start']} to {facts['end']}"]
+        host = f" with {facts['host_name']}" if facts["host_name"] else ""
+        key_points = [f"{facts['series']}{host}", f"{facts['date_display']}, {facts['start']} to {facts['end']}"]
         camp = brand.campaign(brand.event(event_id)["campaign_id"]) or {}
         upcoming = date.fromisoformat(facts["date"]) >= as_of_d
-        goal = (f"Get RSVPs and {camp.get('goal', 'visits')} for {facts['name']}" if upcoming
-                else f"Thank guests and recap {facts['name']}")
+        goal = (f"Get RSVPs and {camp.get('goal', 'visits').replace('_', ' ')} for {facts['name']}, {facts['date_display']}"
+                if upcoming else f"Thank guests and recap {facts['name']}, {facts['date_display']}")
     return Brief(
         platform=platform or "instagram", goal=goal or "Build awareness and bring neighbors in", key_points=key_points,
         event_id=event_id, research_themes=themes_from(research), n_drafts=min(max(n_drafts or config.N_DRAFTS, 1), 5),
@@ -182,7 +185,8 @@ def _sources(brief: Brief, drafts: list[Draft]) -> list[ContentSource]:
     src = [ContentSource(doc_id=f"data/brand/{n}.md", title=t, kind="brand") for n, t in
            [("brand_voice", "Brand voice guide"), ("platform_rules", "Platform rules"), ("compliance_rules", "Compliance rules")]]
     if (f := brand.event_facts(brief.event_id)):
-        src.append(ContentSource(doc_id=f["event_id"], title=f"{f['name']} with {f['dj_name']}, {f['date']}", kind="event"))
+        host = f" with {f['host_name']}" if f["host_name"] else ""
+        src.append(ContentSource(doc_id=f["event_id"], title=f"{f['name']}{host}, {f['date']}", kind="event"))
     used = dict.fromkeys(d_id for d in drafts for d_id in d.research_doc_ids)
     titles = {q.doc_id: t.theme for t in brief.research_themes for q in t.quotes}
     src += [ContentSource(doc_id=d_id, title=f"Research quote ({titles.get(d_id, 'theme')})", kind="research") for d_id in used]
