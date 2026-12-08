@@ -1,0 +1,36 @@
+"""Ask the Insights Analyst one question from the terminal, and watch its tool calls:
+
+    uv run -m agency.insights "Which platform drives the most RSVPs?"
+"""
+
+import asyncio
+import json
+import sys
+
+from agents import RunHooks, Runner
+
+from . import MAX_TURNS, insights_agent
+
+
+class PrintToolCalls(RunHooks):
+    async def on_tool_end(self, context, agent, tool, result):
+        args = json.loads(getattr(context, "tool_arguments", None) or "{}")
+        shown = args.get("query") or ", ".join(f"{k}={v!r}" for k, v in args.items())
+        print(f"  -> {tool.name}({shown})")
+        if '"error"' in str(result) or str(result).startswith("Rejected"):
+            print(f"     {str(result)[:300]}")
+
+
+async def main(question: str) -> None:
+    print(f"Q: {question}\n")
+    result = await Runner.run(insights_agent, question, max_turns=MAX_TURNS, hooks=PrintToolCalls())
+    output = result.final_output
+    print(f"\nA: {output.answer}\n")
+    for query in output.sql:
+        print(f"SQL: {query}\n")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit('Usage: uv run -m agency.insights "your question"')
+    asyncio.run(main(" ".join(sys.argv[1:])))

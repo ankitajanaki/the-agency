@@ -18,3 +18,12 @@ conversations.db*
 # Built by build_mappings.py
 data/survey.duckdb
 data/survey_mappings.json
+
+# Built by scripts/generate_marketing_data.py
+data/marketing.db
+
+# Built by agency/insights/build_mappings.py
+data/marketing_mappings.json
+
+# Written by evals/run_insights_evals.py on every run
+evals/results/
