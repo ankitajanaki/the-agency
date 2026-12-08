@@ -21,3 +21,6 @@ data/survey_mappings.json
 
 # Built by scripts/generate_marketing_data.py
 data/marketing.db
+
+# Built by agency/insights/build_mappings.py
+data/marketing_mappings.json
