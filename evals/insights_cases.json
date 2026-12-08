@@ -189,7 +189,7 @@
       "question": "Has run club attendance been growing since it started?",
       "checks": [
         {"sql_matches": "(?i)run_club|Saturday Run Club"},
-        {"judge": "Says run club attendance has stayed roughly flat (around 36 to 38 attendees per session, possibly drifting slightly down) rather than growing. Fails if it claims meaningful growth."}
+        {"judge": "Says run club attendance has stayed roughly flat (around 35 to 37 attendees per session, possibly drifting slightly down) rather than growing. Fails if it claims meaningful growth."}
       ]
     },
     {
@@ -225,7 +225,7 @@
       "question": "How many conversions did the opening campaign get?",
       "checks": [
         {"tool_called": "find_entity"},
-        {"judge": "Handles the ambiguity: 'the opening campaign' could mean Grand Opening Weekend (138 conversions) or the Pre-Opening Teaser (23 conversions). Passes if it gives both, or picks one and says it made that choice. Fails if it silently picks one as if there were no ambiguity."}
+        {"judge": "Handles the ambiguity: 'the opening campaign' could mean Grand Opening Weekend (141 conversions) or the Pre-Opening Teaser (27 conversions). Passes if it gives both, or picks one and says it made that choice. Fails if it silently picks one as if there were no ambiguity."}
       ]
     },
     {
@@ -262,7 +262,7 @@
       "checks": [
         {"number_sql": "SELECT AVG(attended) FROM rsvps WHERE source_platform = 'instagram'"},
         {"number_sql": "SELECT AVG(attended) FROM rsvps WHERE source_platform = 'tiktok'"},
-        {"judge": "Says no: TikTok RSVPs show up at a slightly higher rate (about 78.7%) than Instagram RSVPs (about 76.9%), and the difference is small. Fails if it says Instagram RSVPs are more reliable."}
+        {"judge": "Says no: TikTok RSVPs show up at a slightly higher rate (about 79.4%) than Instagram RSVPs (about 77.0%), and the difference is small. Fails if it says Instagram RSVPs are more reliable."}
       ]
     },
     {

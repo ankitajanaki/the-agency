@@ -22,15 +22,20 @@ LLM_LOCATION = os.getenv("CONTENT_LLM_LOCATION", "global")
 JUDGE_MODEL = os.getenv("CONTENT_JUDGE_MODEL", LLM_MODEL)  # eval only; set a stronger model if you have one
 GENERATOR_TEMPERATURE = float(os.getenv("CONTENT_GENERATOR_TEMPERATURE", "0.9"))
 USE_CACHE = os.getenv("CONTENT_CACHE", "1") != "0"
+# "Today" for the demo, so "this Saturday" and "next Friday" always mean the same events (EVT-033, EVT-032)
+# whatever day it is. Matches the router's instructions. Set CONTENT_AS_OF=today to use the real date.
+_as_of = os.getenv("CONTENT_AS_OF", "2026-12-08")
+AS_OF = None if _as_of.lower() == "today" else _as_of
 
 N_DRAFTS = int(os.getenv("CONTENT_N_DRAFTS", "3"))
 MAX_REVISIONS = int(os.getenv("CONTENT_MAX_REVISIONS", "3"))  # critic/revise rounds after the first draft
 PASS_SCORE = int(os.getenv("CONTENT_PASS_SCORE", "4"))        # every rubric item must reach this
 
-# Start/end times by event type. events.json has dates only; compliance rule 8 says events end at 11pm.
+# Start/end times by event type. events.json has dates only. The start hours match the marketing
+# database (EVENT_HOUR in scripts/generate_marketing_data.py); compliance rule 8 says DJ nights end at 11pm.
 EVENT_TIMES = {
-    "dj_night": ("8pm", "11pm"),
-    "vinyl_session": ("2pm", "5pm"),
-    "opening_party": ("12pm", "11pm"),
-    "pop_up": ("11am", "4pm"),
+    "run_club": ("8am", "9:30am"),      # the 5K, then coffee at the shop
+    "dj_night": ("8pm", "11pm"),        # Friday Night Sessions
+    "grand_opening": ("12pm", "6pm"),
+    "popup": ("10am", "2pm"),
 }

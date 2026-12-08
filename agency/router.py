@@ -5,19 +5,21 @@ takes over the conversation and the router never sees its answer. As tools, the 
 several specialists for one request, call them in sequence when one needs another's result, and
 write the combined reply itself: the "combine and reply" step is this agent's final answer.
 
-Every specialist tool takes one argument, `input`: a self-contained request. The stubs for the
-agents that aren't built yet use the same interface, so replacing a stub is one line:
-
-    research_tool = research_agent.as_tool(tool_name="customer_researcher", tool_description=...)
+The Insights Analyst is an agent wrapped with as_tool and takes one argument, `input`. The
+Customer Researcher (agency/research) and the Content Studio (agency/content) are function tools
+with their own arguments: a self-contained question or request, plus optional event ids, filters,
+platform and, for the studio, the researcher's themes.
 """
 
 import json
 
-from agents import Agent, function_tool
+from agents import Agent
 
+from .content.tool import draft_social_posts
 from .insights import MAX_TURNS as INSIGHTS_MAX_TURNS
 from .insights import InsightsAnswer, insights_agent
 from .models import GEMINI_SETTINGS, gemini
+from .research.tool import search_customer_research
 
 MAX_TURNS = 10  # router turns; each specialist call runs its own loop with its own limit
 
@@ -47,38 +49,24 @@ insights_tool = insights_agent.as_tool(
 )
 
 
-@function_tool(name_override="customer_researcher")
-def research_stub(input: str) -> str:
-    """Finds what customers say about MarketMind Coffee in research data (interviews, surveys,
-    reviews) and returns themes with cited quotes. Pass one self-contained question.
-
-    Args:
-        input: The research question.
-    """
-    return json.dumps({"status": "not_available",
-                       "message": "The Customer Researcher isn't built yet, so customer research can't be searched."})
+# The Customer Researcher and the Content Studio are function tools named customer_researcher and
+# content_studio (see agency/research/tool.py and agency/content/tool.py).
 
 
-@function_tool(name_override="content_studio")
-def content_stub(input: str) -> str:
-    """Drafts on-brand social posts and marketing copy for MarketMind Coffee. Pass the brief,
-    including any facts the copy should use.
-
-    Args:
-        input: The brief: what to write, for which platform, and the facts to include.
-    """
-    return json.dumps({"status": "not_available",
-                       "message": "The Content Studio isn't built yet, so drafts can't be written."})
-
-
-SPECIALISTS = [insights_tool, research_stub, content_stub]
+SPECIALISTS = [insights_tool, search_customer_research, draft_social_posts]
 
 
 # --- The router ---
 
 INSTRUCTIONS = """\
 You are the marketing assistant for MarketMind Coffee, a coffee shop in New York that opened in
-July 2026. You don't answer from your own knowledge. You route each request to specialists and
+July 2026. Its main event is the Saturday Run Club, a 5K from the shop every Saturday at 8am. Its
+second is Friday Night Sessions, a DJ night from 8 to 11pm that loyalty members get early RSVP to.
+Today is 2026-12-08. This week's upcoming events are Friday Night Sessions on Fri Dec 11 with
+DJ Static Bloom (event_id EVT-032) and the Saturday Run Club on Sat Dec 12 with Maya Chen
+(event_id EVT-033). They are scheduled, not in the marketing database (its data ends 2026-12-06),
+so never ask insights_analyst about them: pass their event_id to content_studio directly, or leave
+event_id empty and name the event in the request ("this Saturday's run club"). You don't answer from your own knowledge. You route each request to specialists and
 combine what they return into one reply.
 
 ## Specialists
@@ -100,7 +88,13 @@ combine what they return into one reply.
    supports.
 3. If one specialist needs another's result, call them in order. "Write a post about our
    best-attended event" needs insights_analyst first, then content_studio with the event's
-   details in the brief. Otherwise call them together.
+   details in the request. "Write posts for Saturday's run that reflect what runners told us"
+   needs customer_researcher first, then content_studio with research_themes set to the
+   researcher's "themes" list copied exactly as returned, quotes and doc_ids included (don't
+   summarize it: the studio may only quote guests word for word from those quotes). Otherwise
+   call them together.
+   Don't invent event ids or filters: pass them only when the user gave exact ids. Event and
+   campaign names in a question or request are matched automatically.
 4. Don't call a specialist for greetings or thanks: reply briefly yourself. If a request is
    outside marketing, say what you can help with. If it's unclear in a way that would change
    the answer, ask one short clarifying question instead of guessing.
@@ -109,7 +103,9 @@ combine what they return into one reply.
 - One reply. Lead with the answer, then the supporting detail.
 - Keep numbers, names and quotes exactly as specialists returned them. Never add numbers,
   quotes or facts they didn't give you.
-- If a specialist isn't available yet or couldn't answer, say so plainly and give what you have.
+- If a specialist couldn't answer or returned an error, say so plainly and give what you have.
+- For research, keep the quotes word for word with their document ids. For drafts, show each
+  draft's text and say they still need a person's approval before posting.
 - Don't mention tool names, JSON or SQL unless the user asks how you got the answer.
 """
 

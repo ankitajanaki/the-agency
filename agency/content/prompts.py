@@ -9,7 +9,7 @@ def brief_block(brief: Brief) -> str:
     lines = [
         f"Platform: {spec.name}. Hard limit {spec.hard_limit} characters; target {spec.target[0]} to {spec.target[1]}. "
         f"Hashtags: {spec.hashtags[0]} to {spec.hashtags[1]}"
-        + (", including #BasslineCafe, all at the end" if brief.platform in ("instagram", "tiktok") else "")
+        + (", including #MarketMindCoffee, all at the end" if brief.platform in ("instagram", "tiktok") else "")
         + f". Emoji: at most {spec.max_emoji}. CTA style: {spec.cta_examples}.",
         f"Goal: {brief.goal or 'not given'}",
         f"Audience: {brief.audience}",
@@ -19,8 +19,11 @@ def brief_block(brief: Brief) -> str:
     facts = brand.event_facts(brief.event_id)
     if facts:
         lines.append(
-            f"Event: {facts['name']} ({facts['series']}), {facts['date_display']}, {facts['start']} to {facts['end']}. "
-            f"DJ: {facts['dj_name']} (credit by name, spelled exactly like this). Capacity {facts['capacity']}. "
+            f"Event: {facts['name']}" + (f" ({facts['series']})" if facts["series"] != facts["name"] else "")
+            + f", {facts['date_display']}, {facts['start']} to {facts['end']}. "
+            + (f"{facts['host_role'].capitalize()}: {facts['host_name']} (credit by name, spelled exactly like this). "
+               if facts["host_name"] else "")
+            + f"Capacity {facts['capacity']}. "
             + ("Serves alcohol: posts must say \"21+ with ID\"." if brief.serves_alcohol else "No alcohol is served.")
         )
     if brief.as_of:

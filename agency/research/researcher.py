@@ -35,8 +35,14 @@ def _aliases():
     for c in data["campaigns"]:
         for a in [c["name"], *c["aliases"]]:
             out.append((a.lower(), "campaign_id", c["campaign_id"]))
+    # A series name shared by many events ("Saturday Run Club") names the campaign, not one event:
+    # only unique event names and the aliases map to a single event.
+    name_counts = {}
     for e in data["events"]:
-        for a in [e["name"], *e["aliases"]]:
+        name_counts[e["name"].lower()] = name_counts.get(e["name"].lower(), 0) + 1
+    for e in data["events"]:
+        names = [e["name"]] if name_counts[e["name"].lower()] == 1 else []
+        for a in [*names, *e["aliases"]]:
             out.append((a.lower(), "event_id", e["event_id"]))
     return sorted(out, key=lambda x: -len(x[0]))
 
@@ -77,8 +83,9 @@ class _Synthesis(BaseModel):
     enough_evidence: bool
 
 
-SYSTEM = """You are the Customer Researcher for Bassline Café, a Brooklyn coffee shop built around
-house music. You answer questions using ONLY the customer research excerpts provided (interviews,
+SYSTEM = """You are the Customer Researcher for MarketMind Coffee, a New York coffee shop whose main
+event is the Saturday Run Club (a 5K from the shop at 8am), with Friday Night Sessions (a DJ night,
+8 to 11pm) as its second. You answer questions using ONLY the customer research excerpts provided (interviews,
 post-event surveys and public reviews).
 
 Rules:

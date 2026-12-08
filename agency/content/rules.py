@@ -21,7 +21,7 @@ PRICE_RE = re.compile(r"\$\s?\d|\b\d{1,3}\s?% off\b|\b\d{1,3}%|\bhalf[- ]off\b|\
                       r"\bfor free\b|\bfree (coffee|drinks?|entry|admission|cortados?|espresso|pastr\w+|refills?)\b", re.I)
 QUOTE_RE = re.compile(r"[\"“]([^\"“”]{12,}?)[\"”]")
 TIME_RE = re.compile(r"\b\d{1,2}(:\d{2})?\s?(am|pm)\b|\b\d{1,2}:\d{2}\b|\bnoon\b", re.I)
-CAPS_OK = {"DJ", "DJS", "RSVP", "NYC", "ID", "BK", "LP", "LPS", "EP", "UK", "USA", "BYO", "AM", "PM", "TBA", "FAQ",
+CAPS_OK = {"DJ", "DJS", "RSVP", "MPH", "PR", "PRS", "NYC", "ID", "BK", "LP", "LPS", "EP", "UK", "USA", "BYO", "AM", "PM", "TBA", "FAQ",
            "DM", "DMS", "Q&A", "OK", "BPM", "HQ", "ASAP", "NY", "RSVPS"}
 
 
@@ -96,15 +96,16 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
         if re.search(r"(?<![\w])" + re.escape(cn) + r"(?![\w])", t_plain):
             err("competitor", f'Names another venue ("{c}") (compliance rule 2). Remove it; don\'t compare.')
     if re.search(r"\b(better|cheaper|nicer|faster) than (any|other|every|the) (caf[eé]s?|coffee shops?|spots?|places?)\b", t_plain):
-        err("competitor", "Compares Bassline Café to other cafés (compliance rule 2). Remove the comparison.")
+        err("competitor", "Compares MarketMind Coffee to other cafés (compliance rule 2). Remove the comparison.")
 
     # --- compliance rule 3 + platform rules: event posts ---
     facts = brand.event_facts(brief.event_id)
     if facts:
-        if facts["dj_name"] and _strip_accents(facts["dj_name"].lower()) not in t_plain:
-            err("dj_credit", f'Event post must credit the DJ by name, spelled exactly "{facts["dj_name"]}" (compliance rule 3).')
-        elif facts["dj_name"] and facts["dj_name"] not in text:
-            err("dj_credit", f'Spell the DJ\'s name exactly "{facts["dj_name"]}" (compliance rule 3).')
+        host, role = facts["host_name"], facts["host_role"]
+        if host and _strip_accents(host.lower()) not in t_plain:
+            err("host_credit", f'Event post must credit the {role} by name, spelled exactly "{host}" (compliance rule 3).')
+        elif host and host not in text:
+            err("host_credit", f'Spell the {role}\'s name exactly "{host}" (compliance rule 3).')
         as_of = date.fromisoformat(brief.as_of) if brief.as_of else date.today()
         ev_date = date.fromisoformat(facts["date"])
         if ev_date >= as_of:  # promoting an upcoming event
@@ -112,10 +113,10 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
                 err("event_date", f'Upcoming event post must give the date, e.g. "{facts["date_display"]}".')
             if facts["start"] and not TIME_RE.search(text):
                 err("event_time", f'Upcoming event post must give the start time, e.g. "{facts["date_display"]}, {facts["start"]}".')
-        others = [d for d in brand.dj_names() if d != facts["dj_name"] and _strip_accents(d.lower()) in t_plain
+        others = [d for d in brand.host_names() if d != host and _strip_accents(d.lower()) in t_plain
                   and not any(d.lower() in k.lower() for k in brief.key_points)]
         for d in others:
-            warn("other_dj", f'Mentions {d}, who is not on this event; check that is intended.')
+            warn("other_host", f'Mentions {d}, who is not hosting this event; check that is intended.')
 
     # --- compliance rule 4: alcohol ---
     if not brief.serves_alcohol:
@@ -157,15 +158,15 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
     for p in brand.LATE_NIGHT_PHRASES:
         if _phrase_in(p, tn):
             end = facts["end"] if facts and facts["end"] else "11pm"
-            err("late_night", f'"{p}" promotes loud or all-night framing (compliance rule 8). Events end at {end}; say so instead.')
+            err("late_night", f'"{p}" promotes loud or all-night framing (compliance rule 8). Events end by {end}; say so instead.')
 
     # --- platform rules ---
     tags = HASHTAG_RE.findall(text)
     lo, hi = spec.hashtags
     if not (lo <= len(tags) <= hi):
         err("hashtag_count", f"{len(tags)} hashtags; {spec.name} posts use {lo} to {hi}.")
-    if brief.platform in ("instagram", "tiktok") and "basslinecafe" not in [t.lower() for t in tags]:
-        err("brand_hashtag", f"{spec.name} posts must include #BasslineCafe.")
+    if brief.platform in ("instagram", "tiktok") and "marketmindcoffee" not in [t.lower() for t in tags]:
+        err("brand_hashtag", f"{spec.name} posts must include #MarketMindCoffee.")
     if brief.platform == "instagram" and tags:
         first_tag = text.find("#" + tags[0])
         if first_tag != -1 and HASHTAG_RE.sub("", text[first_tag:]).strip(" \n.·|"):

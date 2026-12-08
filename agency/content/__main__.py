@@ -1,7 +1,8 @@
 """Ask the Content Studio from the command line.
 
-    uv run python -m agency.content "Draft three Instagram posts for next Friday's DJ night" --with-research
-    uv run python -m agency.content "Two tweets thanking people for the vinyl Sunday" --event-id EVT-018
+    uv run python -m agency.content "Draft three Instagram posts for this Saturday's run club" --with-research
+    uv run python -m agency.content "Instagram post for Friday's DJ night" --with-research
+    uv run python -m agency.content "Two tweets thanking everyone who came to the Halloween run" --event-id EVT-020
     uv run python -m agency.content "..." --review      # approve drafts right after, human in the loop
 
 --with-research first asks the Customer Researcher what guests said about the event's series,
@@ -13,6 +14,11 @@ import argparse
 from . import brand
 from .approval import ApprovalError, approve
 from .studio import brief_from_request, run
+
+RESEARCH_QUESTIONS = {
+    "run_club": "What did runners say about the Saturday Run Club: the pace, the run leaders, the route and the coffee after?",
+    "dj_night": "What did guests say about Friday Night Sessions: the music, the DJs, the volume and the room?",
+}
 
 
 def main():
@@ -35,9 +41,11 @@ def main():
 
         f = brand.event_facts(brief.event_id)
         ev = brand.event(brief.event_id) if f else None
-        q = a.research_question or (f"What did guests say about {f['series']}: the music, the DJs, the volume and the room?"
-                                    if f else "What do guests say about Bassline Café?")
-        filters = Filters(campaign_id=[ev["campaign_id"]]) if ev else None
+        q = a.research_question or (RESEARCH_QUESTIONS.get(f["type"], f"What did guests say about {f['name']}?")
+                                    if f else "What do guests say about MarketMind Coffee?")
+        # Every past night of the same series (all run club Saturdays, or all DJ nights), not just this one.
+        series = [e["event_id"] for e in brand.events_data()["events"] if ev and e["type"] == ev["type"]]
+        filters = Filters(event_id=series) if ev else None
         r = research(q, filters)
         print(f"Research: {r.answer}\n")
         brief = brief.model_copy(update={"research_themes": brief_from_request("", research=r).research_themes})
