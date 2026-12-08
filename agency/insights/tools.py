@@ -101,6 +101,8 @@ def find_entity(text: str, kind: str) -> str:
         text: The name as the user wrote it.
         kind: One of 'campaign', 'event', 'host', 'neighborhood', 'platform', or 'any'.
     """
+    kind = kind.strip().lower()
+    kind = kind[:-1] if kind.endswith("s") and kind[:-1] in ENTITY_COLUMNS else kind  # 'campaigns' -> 'campaign'
     kinds = list(ENTITY_COLUMNS) if kind == "any" else [kind]
     if any(k not in ENTITY_COLUMNS for k in kinds):
         return json.dumps({"error": f"Unknown kind '{kind}'. Use one of: {', '.join(ENTITY_COLUMNS)}, any"})
@@ -115,6 +117,20 @@ def find_entity(text: str, kind: str) -> str:
     matches.sort(key=lambda m: -m["score"])
     if not matches:
         return json.dumps({"matches": [], "note": f"Nothing matches '{text}'. It may not be in the data."})
+
+    # Several different values matching equally well means the name is ambiguous. Say so
+    # explicitly: the model reliably acts on a flag, less reliably on noticing a tie itself.
+    best = matches[0]["score"]
+    # Ties only count within one column: 'run club' matching both events.type 'run_club' and
+    # events.name 'Saturday Run Club' is one thing stored twice, not two candidates.
+    tied = list(dict.fromkeys(m["value"] for m in matches if m["score"] == best and m["column"] == matches[0]["column"]))
+    if len(tied) > 1:
+        return json.dumps({
+            "matches": matches[:6],
+            "ambiguous": True,
+            "note": f"'{text}' matches {len(tied)} {matches[0]['kind']}s equally well: {', '.join(map(str, tied))}. "
+                    "Answer for each of them, or pick one and say in the answer that you did.",
+        })
     return json.dumps({"matches": matches[:6]})
 
 
