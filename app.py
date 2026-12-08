@@ -37,6 +37,19 @@ class ChatRequest(BaseModel):
     session_id: str | None = None
 
 
+def _step_result(r) -> str:
+    """What the page gets for one step. The router drops each draft's revision history (the
+    combiner doesn't need it); the page keeps the final version, for its rubric scores and rule
+    warnings."""
+    if r.agent != "content" or r.data is None:
+        return r.output
+    data = r.data.model_dump(mode="json")
+    for d in data.get("drafts", []):
+        final = next((v for v in reversed(d.get("history", [])) if v["text"] == d["text"]), None)
+        d["history"] = [final] if final else []
+    return json.dumps(data)
+
+
 class ChatResponse(BaseModel):
     response: str
     session_id: str
@@ -66,7 +79,7 @@ async def chat(request: ChatRequest):
     # One entry per step: agent is the key the page uses to pick a card (insights, research, content).
     steps = [{"agent": r.agent, "name": AGENT_LABELS[r.agent], "ok": r.ok,
               "args": {"sub_question": r.sub_question, **({"key_facts": r.key_facts} if r.key_facts else {})},
-              "result": r.output}
+              "result": _step_result(r)}
              for r in turn.results]
     return ChatResponse(response=turn.reply, session_id=session_id, route=turn.plan.route,
                         reason=turn.plan.reason, tool_calls=steps)

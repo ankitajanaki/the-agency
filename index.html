@@ -544,7 +544,7 @@ function draftsBody(r) {
 
 function draftCard(run, d) {
     const card = el("div", "draft");
-    const last = (d.history || []).at?.(-1) || null;  // history is excluded by the tool, but show scores if present
+    const last = (d.history || []).at?.(-1) || null;  // the final version: its rubric scores and rule warnings
     card.innerHTML = `
         <div class="draft-top"><span class="plat">${esc(run.brief?.platform || "post")}</span>
             <b style="font-size:.8rem">Draft ${d.draft_id}</b>
@@ -557,6 +557,10 @@ function draftCard(run, d) {
     if (last && last.scores?.length) {
         card.insertAdjacentHTML("beforeend", `<div class="scores">` + last.scores.map((s) =>
             `<span class="score ${s.score < 4 ? "low" : ""}" title="${esc(s.reason)}">${esc(s.item)} ${s.score}</span>`).join("") + `</div>`);
+    }
+    const warnings = (last?.violations || []).filter((v) => v.severity === "warning" || d.status !== "passed");
+    if (warnings.length) {
+        card.insertAdjacentHTML("beforeend", `<div class="warn">${warnings.map((v) => esc(v.message)).join("<br>")}</div>`);
     }
     if ((d.research_doc_ids || []).length) {
         card.insertAdjacentHTML("beforeend", `<div class="alt">Grounded in ${d.research_doc_ids.map((x) => `<span class="doc">${esc(x)}</span>`).join("")}</div>`);

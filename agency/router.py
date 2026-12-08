@@ -276,6 +276,17 @@ async def run_plan(plan: RoutePlan, on_step=None) -> list[StepResult]:
             uses |= {r.step for r in results if r.agent == "research"}
         earlier = [r for r in results if r.step in uses and r.ok]
         question, key_facts = step.sub_question, []
+        # A step that needs an earlier step's answer can't run without it: its sub-question still
+        # says "our best-attended event" or "{result_1}". Report it as skipped instead.
+        failed = [n for n in step.uses_results_from if any(r.step == n and not r.ok for r in results)]
+        if failed:
+            message = (f"The {AGENT_LABELS[step.agent]} step was skipped: it needs step "
+                       f"{', '.join(map(str, failed))}, which failed.")
+            result = StepResult(i, step.agent, question, json.dumps({"status": "error", "message": message}), ok=False)
+            results.append(result)
+            if on_step:
+                on_step(result)
+            continue
         try:
             # Earlier answers are written into the sub-question, and their key facts picked out.
             # Research also reaches the studio as structured themes, quotes included (below).

@@ -28,13 +28,12 @@ passes its themes in, which is what the router does for the demo prompt.
 
 ## For the router
 
-The router (`agency/router.py`) already calls this as its `content_studio` tool. Same interface as the other agents: request in, `answer`, `sources`, `confidence` out.
+The router (`agency/router.py`) calls `create_posts` directly as the Content Studio step of a
+plan, handing forward the Customer Researcher's themes (quotes intact) and the Insights Analyst's
+numbers as `key_points`. Same interface as the other agents: request in, `answer`, `sources`,
+`confidence` out.
 
 ```python
-from agency.content.tool import draft_social_posts       # OpenAI Agents SDK function tool
-Agent(..., tools=[search_customer_research, draft_social_posts])
-
-# or call it directly, handing the researcher's output forward:
 from agency.content import create_posts
 r = create_posts("Draft three Instagram posts for this Saturday's run club", research=research_response)
 r.answer, r.sources, r.confidence, r.drafts

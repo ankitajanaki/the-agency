@@ -2,7 +2,7 @@
 
 The Insights Analyst answers the marketing team's questions about MarketMind Coffee's campaign, social and event performance. It turns each question into SQL over a marketing database (Text2SQL), runs it, and answers in plain English with the SQL it used.
 
-It is one of three specialists behind the router ([`agency/router.py`](../router.py)), which calls it as a tool. You can also run it on its own.
+It is one of three specialists behind the router ([`agency/router.py`](../router.py)), which runs it as one step of a plan. You can also run it on its own.
 
 ```
 User question
@@ -294,7 +294,7 @@ Four more fixes after that, for problems that were flaky or fragile:
 
 | Problem | Fix |
 |---|---|
-| "Why did TikTok drive the most RSVPs?" ran out of turns about 1 run in 3, with no answer | **Turn-limit fallback** in `run_insights` (see above). The router uses it too, through a function tool instead of `as_tool`, which can't take it. |
+| "Why did TikTok drive the most RSVPs?" ran out of turns about 1 run in 3, with no answer | **Turn-limit fallback** in `run_insights` (see above). The router calls `run_insights` too, so it gets the fallback, and the web page flags answers that came from it. |
 | Every event of a type had the same RSVP count (45 per run, 24 per DJ night), so "which run had the most RSVPs?" was a tie | **Per-event fill rate** (`FILL_JITTER` in the generator) |
 | The Teaser led the Run Club on impressions by only 1.7%, and nothing guaranteed it | **A seventh story check** with its own 1.15× margin, and the Teaser posts a little more (`POST_INTENSITY` 1.5 → 1.8). Now 1.18×. |
 | Judge rubrics quoted numbers ("141 conversions", "79.4%") that went stale when the data changed | **Rubric placeholders filled from SQL** (`values`). Two `contains` checks that named a winner from random data now use `contains_sql`. |
@@ -337,6 +337,6 @@ Generated files (git ignores all of these):
 | A metric definition | `GLOSSARY` in `build_mappings.py`, and the docstring in the generator | `build_mappings.py`, then evals |
 | A nickname for an entity | `ALIASES` in `tools.py` | Evals |
 | How the agent works or answers | `INSTRUCTIONS` in `agent.py` | Evals, with `--repeat 3` |
-| What the router knows the agent can answer | `tool_description` of `insights_tool` in `agency/router.py` | Test follow-ups with `uv run -m agency` |
+| What the router knows the agent can answer | The `insights` entry under "Specialists" in `PLANNER_INSTRUCTIONS` in `agency/router.py` | `uv run evals/run_router_evals.py`, and test follow-ups with `uv run -m agency` |
 
-The last row matters. The router decides what to send here from that description alone. When a fact was missing from it (that RSVPs record a platform), the router kept rewriting follow-ups wrongly, until the description was fixed.
+The last row matters. The planner decides what to send here from that description alone. When a fact was missing from it (that RSVPs record a platform), the router kept rewriting follow-ups wrongly, until the description was fixed.
