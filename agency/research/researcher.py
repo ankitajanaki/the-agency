@@ -146,9 +146,15 @@ def research(sub_question: str, filters: Filters | dict | None = None, *, mode: 
         text_by_doc[h.chunk.doc_id] = text_by_doc.get(h.chunk.doc_id, "") + " " + _norm(h.chunk.text)
     themes = []
     for t in syn.themes:
-        quotes = [Quote(quote=q.quote.strip().strip('"“”'), doc_id=q.doc_id) for q in t.quotes
-                  if q.doc_id in text_by_doc and _norm(q.quote) and _norm(q.quote) in text_by_doc[q.doc_id]]
-        docs = {d for d in t.doc_ids if d in text_by_doc} | {q.doc_id for q in quotes}
+        verified = [Quote(quote=q.quote.strip().strip('"“”'), doc_id=q.doc_id) for q in t.quotes
+                    if q.doc_id in text_by_doc and _norm(q.quote) and _norm(q.quote) in text_by_doc[q.doc_id]]
+        docs = {d for d in t.doc_ids if d in text_by_doc} | {q.doc_id for q in verified}
+        # The corpus repeats stock phrases across documents: show each quote text once, at most 3 per theme.
+        quotes, seen = [], set()
+        for q in verified:
+            if _norm(q.quote) not in seen and len(quotes) < 3:
+                seen.add(_norm(q.quote))
+                quotes.append(q)
         themes.append(Theme(theme=t.theme, summary=t.summary, mentions=len(docs), quotes=quotes))
 
     lines = [syn.summary.strip()]

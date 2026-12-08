@@ -36,15 +36,17 @@ neighbors, drop by, pull up, spin, selector, records, wax, set, groove, deep, wa
 
 ## Responding to what guests told us
 
-The research says guests love the espresso and the sound system, found the music too loud to talk at times, waited a long time at the opening, and want more daytime sets. Posts may acknowledge these honestly ("we turned it down a notch", "earlier sets are coming") but must not promise anything the team hasn't confirmed.
+The research says guests love the espresso and the sound system, found the music too loud to talk at times, waited a long time at the opening, and want more daytime sets. Posts may acknowledge these honestly ("we hear you on the volume", "thank you for your patience at the opening"). Only mention a change, such as a lower volume, a quieter corner or new daytime sets, when the brief lists it as a fact. Never claim or promise anything the team hasn't confirmed.
 
 ## Example posts
 
 **Instagram, Friday Night Sessions**
-> Friday's selector is Kofi Lane, bringing deep, warm house from 8 till late. Espresso bar stays open all night, and the back corner stays a little quieter for catching up. RSVP at the link in bio. 🎧
+> Friday's selector is Kofi Lane, bringing deep, warm house from 8 to 11pm. The espresso bar stays open for the whole set, and the back corner stays a little quieter for catching up. RSVP at the link in bio. 🎧
+> #BasslineCafe #FridayNightSessions #HouseMusic #Bushwick
 
 **Instagram, Vinyl Sunday**
 > Slow Sunday, records on. Tomás Ibarra is pulling B-sides from his crates for our listening session, 2 to 5pm. Bring a friend, grab a cortado, stay as long as you like.
+> #BasslineCafe #VinylSunday #Bushwick
 
 **TikTok caption, behind the scenes**
 > Dialing in the sound system before Friday. Low end clean, volume kind 🔊 #BasslineCafe #HouseMusic
