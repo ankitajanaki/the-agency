@@ -12,4 +12,6 @@ def gemini() -> LitellmModel:
     return LitellmModel(model=MODEL_NAME, api_key="unused")
 
 
-GEMINI_SETTINGS = ModelSettings(extra_args={"vertex_location": "global"})
+# num_retries: LiteLLM retries a failed call (Vertex sometimes returns a 500 or 429 for a moment)
+# with backoff, instead of failing the whole run.
+GEMINI_SETTINGS = ModelSettings(extra_args={"vertex_location": "global", "num_retries": 3})
