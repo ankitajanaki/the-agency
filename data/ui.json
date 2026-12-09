@@ -2,6 +2,19 @@
   "_note": "Client settings for the web app (app.py). Change these, with data/events.json, to point the console at another client.",
   "client": "MarketMind Coffee",
   "tagline": "Coffee shop · New York · opened Jul 10, 2026",
+  "brand": {
+    "_note": "The client's look: colors for the console and the post previews, a handle and an icon. industry 'coffee' adds cups, a coffee bar and a stamp card to the illustrations.",
+    "industry": "coffee",
+    "short_name": "MarketMind",
+    "handle": "marketmindcoffee",
+    "icon": "☕",
+    "colors": {
+      "primary": "#7b4a2d",
+      "accent": "#d9a066",
+      "cream": "#f6ece1",
+      "dark": "#3b2418"
+    }
+  },
   "as_of": "2026-12-08",
   "sample_briefs": [
     "Which campaign brought the most repeat visits?",

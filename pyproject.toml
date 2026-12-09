@@ -10,3 +10,13 @@ dependencies = [
     "google-cloud-aiplatform>=1.40.0",
     "faker>=40.69.0",
 ]
+
+# Only `agency` is a Python package. Without this, anything that builds the project
+# (pip install ., Cloud Build buildpacks) fails with "Multiple top-level packages
+# discovered in a flat-layout" because data/, evals/ and scripts/ sit beside it.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agency*"]
