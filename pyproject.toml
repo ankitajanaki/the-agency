@@ -2,7 +2,7 @@
 name = "the-agency"
 version = "0.1.0"
 description = "MarketMind Coffee marketing assistant: a router over an Insights Analyst (Text2SQL), a Customer Researcher and a Content Studio"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <3.14"
 dependencies = [
     "fastapi>=0.109.0",
     "uvicorn>=0.27.0",
