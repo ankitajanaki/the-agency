@@ -17,8 +17,6 @@ conversations.db*
 
 
 
-# Written by evals/run_insights_evals.py on every run
-evals/results/
 
 # Written by uv/pip when they install the project in editable mode
 *.egg-info/

@@ -89,7 +89,7 @@ You can also draft straight from the Content Studio page, for example `Draft thr
 |---|---|---|
 | Router | `uv run evals/run_router_evals.py --repeat 3` | 50 cases with expected routes |
 | Hand-offs | `uv run evals/check_handoff.py` | 8/8 |
-| Insights Analyst | `uv run evals/run_insights_evals.py` | 33/34 (Dec 8) |
+| Insights Analyst | `uv run evals/run_insights_evals.py` | 40/40 cases, 72/72 checks, in two separate runs (Dec 8 and Dec 9); about 16 to 17k tokens and 5 to 7 seconds per question |
 | Customer Researcher | `uv run evals/research_eval.py` | hybrid + rerank: recall@5 0.861, MRR 1.000 on 51 questions |
 | Content Studio | `uv run evals/content_eval.py` | 46/50 drafts pass the loop; judge score 4.83 -> 4.89 first to final draft |
 
