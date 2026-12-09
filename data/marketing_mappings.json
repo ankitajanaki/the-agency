@@ -1,0 +1,574 @@
+{
+  "database": "marketing.db",
+  "dialect": "sqlite",
+  "tables": [
+    {
+      "name": "campaigns",
+      "description": "Holds marketing campaigns with their channel, budget, actual spend, dates, and goals.",
+      "row_count": 4,
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each marketing campaign."
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "Grand Opening Weekend",
+            "Loyalty Launch",
+            "Pre-Opening Teaser",
+            "Saturday Run Club"
+          ],
+          "description": "Name of the marketing campaign."
+        },
+        {
+          "name": "channel",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "email",
+            "events",
+            "organic_social",
+            "paid_social"
+          ],
+          "description": "Marketing channel used for the campaign (e.g., email, events, paid_social)."
+        },
+        {
+          "name": "is_paid",
+          "type": "INTEGER",
+          "nullable": false,
+          "enum_values": [
+            0,
+            1
+          ],
+          "description": "Indicator where 1 represents paid advertising campaigns and 0 otherwise.",
+          "notes": "1 for paid advertising campaigns, 0 otherwise."
+        },
+        {
+          "name": "start_date",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD",
+          "range": [
+            "2026-06-01",
+            "2026-09-15"
+          ],
+          "description": "Start date of the campaign in YYYY-MM-DD format."
+        },
+        {
+          "name": "end_date",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD",
+          "range": [
+            "2026-07-09",
+            "2026-12-05"
+          ],
+          "description": "End date of the campaign in YYYY-MM-DD format."
+        },
+        {
+          "name": "budget_usd",
+          "type": "REAL",
+          "nullable": false,
+          "range": [
+            1200.0,
+            9000.0
+          ],
+          "description": "Planned budget for the campaign in USD."
+        },
+        {
+          "name": "spend_usd",
+          "type": "REAL",
+          "nullable": false,
+          "range": [
+            1100.0,
+            8600.0
+          ],
+          "description": "Actual amount spent on the campaign in USD, used for cost metrics.",
+          "notes": "Actual amount spent. budget_usd is the plan; use spend_usd for cost metrics."
+        },
+        {
+          "name": "goal",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "awareness",
+            "foot_traffic",
+            "loyalty_signups",
+            "repeat_visits"
+          ],
+          "description": "Primary strategic goal of the campaign."
+        }
+      ]
+    },
+    {
+      "name": "social_posts",
+      "description": "Contains social media posts associated with marketing campaigns, tracking engagement metrics like impressions and likes.",
+      "row_count": 534,
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each social media post."
+        },
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "campaigns.campaign_id",
+          "description": "Foreign key referencing the associated campaign."
+        },
+        {
+          "name": "platform",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "instagram",
+            "linkedin",
+            "tiktok",
+            "x"
+          ],
+          "description": "Social media platform where the post was published."
+        },
+        {
+          "name": "posted_at",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD HH:MM:SS",
+          "range": [
+            "2026-06-02 07:01:00",
+            "2026-12-03 13:46:00"
+          ],
+          "description": "Timestamp when the post was published."
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Text content of the social media post."
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": false,
+          "range": [
+            119,
+            34930
+          ],
+          "description": "Number of views or reach the post received.",
+          "notes": "Views. 'Views' or 'reach' in a question means impressions."
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true,
+          "null_count": 12,
+          "range": [
+            1,
+            185
+          ],
+          "description": "Number of clicks the post received, or NULL if not reported by the platform.",
+          "notes": "NULL when the platform didn't report clicks (some X and LinkedIn posts). Exclude those posts from click-through rate."
+        },
+        {
+          "name": "likes",
+          "type": "INTEGER",
+          "nullable": false,
+          "range": [
+            1,
+            1138
+          ],
+          "description": "Number of likes the post received."
+        },
+        {
+          "name": "shares",
+          "type": "INTEGER",
+          "nullable": false,
+          "range": [
+            0,
+            223
+          ],
+          "description": "Number of shares the post received."
+        },
+        {
+          "name": "comments",
+          "type": "INTEGER",
+          "nullable": false,
+          "range": [
+            0,
+            103
+          ],
+          "description": "Number of comments the post received."
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "description": "Stores marketing and community events hosted by the coffee shop, including pre-opening pop-ups and club sessions.",
+      "row_count": 31,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each event."
+        },
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "campaigns.campaign_id",
+          "description": "Foreign key referencing the associated campaign."
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "Friday Night Sessions",
+            "Grand Opening Party",
+            "Pre-Opening Pop-Up #1",
+            "Pre-Opening Pop-Up #2",
+            "Pre-Opening Pop-Up #3",
+            "Saturday Run Club"
+          ],
+          "description": "Name or title of the event."
+        },
+        {
+          "name": "event_date",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD",
+          "range": [
+            "2026-06-06",
+            "2026-12-05"
+          ],
+          "description": "Date when the event takes place in YYYY-MM-DD format.",
+          "notes": "Pre-opening pop-ups happened before the shop opened on 2026-07-10."
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "dj_night",
+            "grand_opening",
+            "popup",
+            "run_club"
+          ],
+          "description": "Category or type of the event (e.g., dj_night, popup)."
+        },
+        {
+          "name": "host_name",
+          "type": "TEXT",
+          "nullable": true,
+          "null_count": 3,
+          "enum_values": [
+            "Andre Brooks",
+            "DJ Crema",
+            "Lo-Fi Lena",
+            "Lucia Torres",
+            "Maya Chen",
+            "Priya Raman",
+            "Sam Okafor",
+            "Selector Ruiz"
+          ],
+          "description": "Name of the run leader, DJ, or host, and NULL for pop-ups.",
+          "notes": "Run leader for run club, DJ for the grand opening party and Friday Night Sessions (dj_night). NULL for pop-ups."
+        },
+        {
+          "name": "cost_usd",
+          "type": "REAL",
+          "nullable": false,
+          "range": [
+            120.0,
+            1200.0
+          ],
+          "description": "Cost incurred to host the event in USD."
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "nullable": false,
+          "range": [
+            30,
+            150
+          ],
+          "description": "Maximum attendee capacity for the event."
+        }
+      ]
+    },
+    {
+      "name": "contacts",
+      "description": "Holds information about customer contacts, their neighborhoods, acquisition source, and signup date.",
+      "row_count": 1500,
+      "columns": [
+        {
+          "name": "contact_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each contact."
+        },
+        {
+          "name": "first_name",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "First name of the contact."
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "nullable": false,
+          "restricted": true,
+          "description": "Restricted personal email address which the analyst cannot read.",
+          "notes": "Restricted personal data. The analyst cannot read this column."
+        },
+        {
+          "name": "neighborhood",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "Bedford-Stuyvesant",
+            "Brooklyn Heights",
+            "Bushwick",
+            "Chelsea",
+            "Crown Heights",
+            "DUMBO",
+            "East Village",
+            "Financial District",
+            "Fort Greene",
+            "Greenpoint",
+            "Greenwich Village",
+            "Harlem",
+            "Lower East Side",
+            "Midtown",
+            "Morningside Heights",
+            "Park Slope",
+            "Prospect Heights",
+            "SoHo",
+            "Tribeca",
+            "Upper East Side",
+            "Upper West Side",
+            "Williamsburg"
+          ],
+          "description": "New York neighborhood where the contact is located."
+        },
+        {
+          "name": "source",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "instagram",
+            "linkedin",
+            "referral",
+            "tiktok",
+            "walk_in",
+            "x"
+          ],
+          "description": "Channel or method through which the contact first heard about the shop.",
+          "notes": "How the contact first heard about the shop."
+        },
+        {
+          "name": "signup_date",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD",
+          "range": [
+            "2026-06-01",
+            "2026-12-05"
+          ],
+          "description": "Date when the contact signed up in YYYY-MM-DD format."
+        }
+      ]
+    },
+    {
+      "name": "rsvps",
+      "description": "Records event reservations made by contacts, tracking the sourcing platform and attendance status.",
+      "row_count": 1390,
+      "columns": [
+        {
+          "name": "rsvp_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each RSVP record."
+        },
+        {
+          "name": "event_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "events.event_id",
+          "description": "Foreign key referencing the event being reserved."
+        },
+        {
+          "name": "contact_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "contacts.contact_id",
+          "description": "Foreign key referencing the contact making the RSVP."
+        },
+        {
+          "name": "source_platform",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "email",
+            "instagram",
+            "linkedin",
+            "tiktok",
+            "x"
+          ],
+          "description": "Platform where the RSVP originated, used for attribution analysis.",
+          "notes": "Where the RSVP came from. Use this, not contacts.source, for 'which platform drives RSVPs'."
+        },
+        {
+          "name": "rsvp_at",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD HH:MM:SS",
+          "range": [
+            "2026-06-02 09:02:00",
+            "2026-12-04 22:37:00"
+          ],
+          "description": "Timestamp when the RSVP was submitted."
+        },
+        {
+          "name": "attended",
+          "type": "INTEGER",
+          "nullable": false,
+          "enum_values": [
+            0,
+            1
+          ],
+          "description": "Indicator where 1 means the person showed up and 0 means they did not attend.",
+          "notes": "1 if the person showed up, 0 if they RSVP'd but didn't come."
+        }
+      ]
+    },
+    {
+      "name": "conversions",
+      "description": "Tracks customer conversions such as first orders, loyalty signups, and repeat visits attributed to campaigns.",
+      "row_count": 1492,
+      "columns": [
+        {
+          "name": "conversion_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key": true,
+          "description": "Unique identifier for each conversion event."
+        },
+        {
+          "name": "contact_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "contacts.contact_id",
+          "description": "Foreign key referencing the contact who converted."
+        },
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "references": "campaigns.campaign_id",
+          "description": "Foreign key referencing the campaign credited with the conversion.",
+          "notes": "The campaign credited with the conversion."
+        },
+        {
+          "name": "converted_at",
+          "type": "TEXT",
+          "nullable": false,
+          "format": "YYYY-MM-DD HH:MM:SS",
+          "range": [
+            "2026-07-10 07:35:00",
+            "2026-12-06 19:34:00"
+          ],
+          "description": "Timestamp when the conversion occurred."
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "nullable": false,
+          "enum_values": [
+            "first_order",
+            "loyalty_signup",
+            "repeat_visit"
+          ],
+          "description": "Type of conversion (first_order, loyalty_signup, or repeat_visit).",
+          "notes": "first_order = first purchase; loyalty_signup = joined the loyalty program; repeat_visit = attended an event at the shop after their first event."
+        },
+        {
+          "name": "revenue_usd",
+          "type": "REAL",
+          "nullable": false,
+          "range": [
+            0.0,
+            27.98
+          ],
+          "description": "Revenue generated from the conversion in USD, with 0 for loyalty sign-ups.",
+          "notes": "0 for loyalty sign-ups."
+        }
+      ]
+    }
+  ],
+  "joins": [
+    "social_posts.campaign_id = campaigns.campaign_id",
+    "events.campaign_id = campaigns.campaign_id",
+    "rsvps.event_id = events.event_id",
+    "rsvps.contact_id = contacts.contact_id",
+    "conversions.contact_id = contacts.contact_id",
+    "conversions.campaign_id = campaigns.campaign_id"
+  ],
+  "glossary": [
+    {
+      "term": "cost per conversion",
+      "definition": "A campaign's spend divided by the number of conversions credited to it.",
+      "sql": "SELECT c.name, c.spend_usd * 1.0 / COUNT(v.conversion_id) FROM campaigns c JOIN conversions v ON v.campaign_id = c.campaign_id GROUP BY c.campaign_id"
+    },
+    {
+      "term": "ROAS (return on ad spend)",
+      "definition": "Revenue credited to a campaign divided by its spend.",
+      "sql": "SELECT c.name, SUM(v.revenue_usd) / c.spend_usd FROM campaigns c JOIN conversions v ON v.campaign_id = c.campaign_id GROUP BY c.campaign_id"
+    },
+    {
+      "term": "budget utilization",
+      "definition": "spend_usd divided by budget_usd.",
+      "sql": "SELECT name, spend_usd / budget_usd FROM campaigns"
+    },
+    {
+      "term": "click-through rate (CTR)",
+      "definition": "Clicks divided by impressions, only over posts where clicks were reported.",
+      "sql": "SELECT platform, SUM(clicks) * 1.0 / SUM(impressions) FROM social_posts WHERE clicks IS NOT NULL GROUP BY platform"
+    },
+    {
+      "term": "engagement rate",
+      "definition": "(likes + shares + comments) divided by impressions.",
+      "sql": "SELECT platform, SUM(likes + shares + comments) * 1.0 / SUM(impressions) FROM social_posts GROUP BY platform"
+    },
+    {
+      "term": "show-up rate",
+      "definition": "Attended RSVPs divided by all RSVPs.",
+      "sql": "SELECT e.type, AVG(r.attended) FROM rsvps r JOIN events e ON e.event_id = r.event_id GROUP BY e.type"
+    },
+    {
+      "term": "fill rate",
+      "definition": "RSVPs for an event divided by its capacity.",
+      "sql": "SELECT e.name, e.event_date, COUNT(r.rsvp_id) * 1.0 / e.capacity FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id GROUP BY e.event_id"
+    },
+    {
+      "term": "repeat visit",
+      "definition": "A conversion of type 'repeat_visit': a contact attending an event at the shop after the first event they attended.",
+      "sql": "SELECT c.name, COUNT(*) FROM conversions v JOIN campaigns c ON c.campaign_id = v.campaign_id WHERE v.type = 'repeat_visit' GROUP BY c.name"
+    }
+  ],
+  "restricted_columns": [
+    "contacts.email"
+  ]
+}
