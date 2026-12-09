@@ -1,0 +1,4883 @@
+{
+  "model": "vertex_ai/gemini-3.5-flash-lite",
+  "label": "clean-subquestions",
+  "repeat": 3,
+  "passed": 141,
+  "total": 150,
+  "runs": [
+    {
+      "id": "ins_most_conversions",
+      "category": "insights",
+      "message": "Which campaign had the most conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for numerical comparison of campaign performance data stored in the marketing database.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which marketing campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.6
+    },
+    {
+      "id": "ins_most_conversions",
+      "category": "insights",
+      "message": "Which campaign had the most conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for a comparison of conversions across campaigns, which requires querying the marketing database.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.6
+    },
+    {
+      "id": "ins_most_conversions",
+      "category": "insights",
+      "message": "Which campaign had the most conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data from the marketing database to compare campaign conversions.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which marketing campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.6
+    },
+    {
+      "id": "ins_teaser_spend",
+      "category": "insights",
+      "message": "How much did we spend on the Pre-Opening Teaser?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical budget and spend data from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How much did we spend on the Pre-Opening Teaser campaign?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 8.9
+    },
+    {
+      "id": "ins_teaser_spend",
+      "category": "insights",
+      "message": "How much did we spend on the Pre-Opening Teaser?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical campaign data from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How much money was spent on the Pre-Opening Teaser campaign?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.4
+    },
+    {
+      "id": "ins_teaser_spend",
+      "category": "insights",
+      "message": "How much did we spend on the Pre-Opening Teaser?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for specific financial numbers from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How much did we spend on the Pre-Opening Teaser campaign?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.0
+    },
+    {
+      "id": "ins_runclub_showup",
+      "category": "insights",
+      "message": "What's the show-up rate for the Saturday Run Club?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request requires numerical data from the marketing database regarding event attendance and show-up rates.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.3
+    },
+    {
+      "id": "ins_runclub_showup",
+      "category": "insights",
+      "message": "What's the show-up rate for the Saturday Run Club?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The user is asking for specific attendance numbers from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.8
+    },
+    {
+      "id": "ins_runclub_showup",
+      "category": "insights",
+      "message": "What's the show-up rate for the Saturday Run Club?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data about event attendance rates, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_rsvp_platform",
+      "category": "insights",
+      "message": "Which platform drove the most RSVPs?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request requires counting and comparing RSVP data across different platforms, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which platform drove the most RSVPs?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_rsvp_platform",
+      "category": "insights",
+      "message": "Which platform drove the most RSVPs?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data from the marketing database regarding RSVPs by platform.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which platform drove the most RSVPs?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "ins_rsvp_platform",
+      "category": "insights",
+      "message": "Which platform drove the most RSVPs?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data from the marketing database regarding RSVP sources.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which platform drove the most RSVPs?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_loyalty_october",
+      "category": "insights",
+      "message": "How many loyalty sign-ups did we get in October?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for a count of loyalty sign-ups from the marketing database for a specific month.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many loyalty sign-ups did we get in October 2026?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.5
+    },
+    {
+      "id": "ins_loyalty_october",
+      "category": "insights",
+      "message": "How many loyalty sign-ups did we get in October?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for a count of loyalty sign-ups from the marketing database for a specific month.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many loyalty sign-ups did we get in October 2026?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_loyalty_october",
+      "category": "insights",
+      "message": "How many loyalty sign-ups did we get in October?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for numerical data from the marketing database regarding loyalty sign-ups in October.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many loyalty sign-ups did we get in October 2026?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_top_neighborhood",
+      "category": "insights",
+      "message": "Which neighborhood do most of our contacts come from?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for counted and ranked contact data from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which neighborhood do most of our contacts come from?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "ins_top_neighborhood",
+      "category": "insights",
+      "message": "Which neighborhood do most of our contacts come from?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for counted and ranked contact data by neighborhood, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which neighborhood do most of our contacts come from?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_top_neighborhood",
+      "category": "insights",
+      "message": "Which neighborhood do most of our contacts come from?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data about contact neighborhoods from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which neighborhood do most of our contacts come from?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_teaser_worth_it",
+      "category": "insights",
+      "message": "Was the teaser worth what we paid for it? Give me the cost per conversion.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request requires calculating cost per conversion for a specific campaign using the marketing database.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What was the total spend and total number of conversions for the teaser campaign, and what was the resulting cost per conversion?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_teaser_worth_it",
+      "category": "insights",
+      "message": "Was the teaser worth what we paid for it? Give me the cost per conversion.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for numerical data on cost, spend, and conversions from the marketing database for a specific campaign.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What was the total spend and total number of conversions for the teaser campaign, and what was the cost per conversion?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 7.5
+    },
+    {
+      "id": "ins_teaser_worth_it",
+      "category": "insights",
+      "message": "Was the teaser worth what we paid for it? Give me the cost per conversion.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for specific numerical data from the marketing database regarding campaign cost and conversions.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What was the total cost and number of conversions for the teaser campaign, and what was the cost per conversion?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "ins_tiktok_vs_instagram",
+      "category": "insights",
+      "message": "Compare TikTok and Instagram impressions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical comparison of social media impressions between platforms, which requires the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the total impressions for TikTok compared to Instagram?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.0
+    },
+    {
+      "id": "ins_tiktok_vs_instagram",
+      "category": "insights",
+      "message": "Compare TikTok and Instagram impressions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for a comparison of numerical social media metrics, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the total impressions for TikTok compared to Instagram?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_tiktok_vs_instagram",
+      "category": "insights",
+      "message": "Compare TikTok and Instagram impressions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks to compare impressions between two platforms, which requires numbers from the marketing database handled by insights.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the total impressions for TikTok compared to Instagram?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "ins_near_halloween_count",
+      "category": "insights",
+      "message": "How many people came to the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical attendance data from the marketing database about a past event.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many people attended the Saturday Run Club on Halloween?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "ins_near_halloween_count",
+      "category": "insights",
+      "message": "How many people came to the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for attendance numbers from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many people attended the Halloween run?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "ins_near_halloween_count",
+      "category": "insights",
+      "message": "How many people came to the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for attendance numbers from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How many people attended the Halloween run event?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_near_best_dj_night",
+      "category": "insights",
+      "message": "Which DJ night had the best attendance?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical attendance data from past events, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which Friday Night Sessions DJ night had the highest attendance?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_near_best_dj_night",
+      "category": "insights",
+      "message": "Which DJ night had the best attendance?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical data about event attendance which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which Friday Night Sessions DJ night had the highest attendance?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_near_best_dj_night",
+      "category": "insights",
+      "message": "Which DJ night had the best attendance?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "This request asks for numerical attendance data about past DJ nights, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which Friday Night Sessions event had the highest attendance?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.8
+    },
+    {
+      "id": "ins_followup_conversions",
+      "category": "insights",
+      "message": "And conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['conversion']"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for numerical conversion data from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_followup_conversions",
+      "category": "insights",
+      "message": "And conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['conversion']"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The request asks for numerical conversion data from the marketing database, which is handled by the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "ins_followup_conversions",
+      "category": "insights",
+      "message": "And conversions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected insights, got insights"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['conversion']"
+        }
+      ],
+      "route": "insights",
+      "label": "insights",
+      "label_mismatch": false,
+      "reason": "The user is asking a follow-up about campaign performance metrics from the marketing database, which requires the insights specialist.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the most conversions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_runclub_pace",
+      "category": "research",
+      "message": "What do runners say about the run club pace?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks what customers say, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do runners say about the Saturday Run Club pace in post-event surveys, reviews, and customer interviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.5
+    },
+    {
+      "id": "res_runclub_pace",
+      "category": "research",
+      "message": "What do runners say about the run club pace?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback regarding the run club pace, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do runners say about the Saturday Run Club pace in post-event surveys, reviews, or interviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "res_runclub_pace",
+      "category": "research",
+      "message": "What do runners say about the run club pace?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback regarding the run club pace, which requires qualitative research data.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the pace of the Saturday Run Club in interviews, surveys, or reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "res_why_dj_nights",
+      "category": "research",
+      "message": "Why do people like the Friday Night Sessions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks for qualitative opinions and reasons from customers about an event, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Why do customers like the Friday Night Sessions based on interviews, surveys, and reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_why_dj_nights",
+      "category": "research",
+      "message": "Why do people like the Friday Night Sessions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and reasons why they like an event, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Why do customers like the Friday Night Sessions based on interviews, surveys, and reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_why_dj_nights",
+      "category": "research",
+      "message": "Why do people like the Friday Night Sessions?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and reasons why they enjoy an event, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say they like about the Friday Night Sessions based on interviews, surveys, and reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.8
+    },
+    {
+      "id": "res_dj_volume",
+      "category": "research",
+      "message": "Are there complaints about the volume at the DJ nights?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and complaints regarding the DJ nights, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customer interviews, post-event surveys, and reviews say about the volume at our Friday Night Sessions DJ events?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "res_dj_volume",
+      "category": "research",
+      "message": "Are there complaints about the volume at the DJ nights?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks about customer opinions and complaints, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Are there complaints about the volume at the Friday Night Sessions DJ events?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.0
+    },
+    {
+      "id": "res_dj_volume",
+      "category": "research",
+      "message": "Are there complaints about the volume at the DJ nights?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and complaints, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Are there any customer complaints regarding the volume at the Friday Night Sessions DJ events?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 4.9
+    },
+    {
+      "id": "res_opening_party",
+      "category": "research",
+      "message": "What did people think of the grand opening party?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and feedback regarding the grand opening party, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did people say in reviews and surveys about the grand opening party?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "id": "res_opening_party",
+      "category": "research",
+      "message": "What did people think of the grand opening party?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and feedback regarding the grand opening party, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say in reviews, surveys, or interviews about the grand opening party?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 4.9
+    },
+    {
+      "id": "res_opening_party",
+      "category": "research",
+      "message": "What did people think of the grand opening party?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and feedback regarding the grand opening party, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say in reviews, surveys, or interviews about the grand opening party?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "res_loyalty_feedback",
+      "category": "research",
+      "message": "What do customers say about the loyalty program?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks about customer opinions and feedback regarding the loyalty program, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the loyalty program?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.3
+    },
+    {
+      "id": "res_loyalty_feedback",
+      "category": "research",
+      "message": "What do customers say about the loyalty program?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks what customers say, which requires analyzing feedback, opinions, and reviews handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the loyalty program?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_loyalty_feedback",
+      "category": "research",
+      "message": "What do customers say about the loyalty program?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback regarding the loyalty program, which requires qualitative research data.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the loyalty program in interviews, surveys, and reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.5
+    },
+    {
+      "id": "res_coffee_reviews",
+      "category": "research",
+      "message": "Summarize what reviews say about our coffee.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about what customer reviews say, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customer reviews say about our coffee?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.7
+    },
+    {
+      "id": "res_coffee_reviews",
+      "category": "research",
+      "message": "Summarize what reviews say about our coffee.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback from reviews regarding the coffee, which falls directly under the research specialist's domain.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customer reviews say about our coffee?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_coffee_reviews",
+      "category": "research",
+      "message": "Summarize what reviews say about our coffee.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer reviews and opinions on our coffee, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customer reviews say about our coffee?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "res_near_why_return",
+      "category": "research",
+      "message": "Why do runners keep coming back?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks about customer opinions and reasons for returning, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Why do runners keep coming back to the Saturday Run Club?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "res_near_why_return",
+      "category": "research",
+      "message": "Why do runners keep coming back?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer motivations and reasons for returning, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Why do runners keep coming back to the Saturday Run Club?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 7.0
+    },
+    {
+      "id": "res_near_why_return",
+      "category": "research",
+      "message": "Why do runners keep coming back?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer motivations and retention reasons, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "Why do runners keep coming back to our Saturday Run Club based on customer interviews, surveys, and reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.5
+    },
+    {
+      "id": "res_near_enjoy_halloween",
+      "category": "research",
+      "message": "Did people enjoy the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and experiences regarding a specific event, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the Halloween run in interviews, surveys, or reviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "res_near_enjoy_halloween",
+      "category": "research",
+      "message": "Did people enjoy the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks about customer opinions and enjoyment regarding the Halloween run, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customer interviews, surveys, and reviews say about people's enjoyment of the Halloween run?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 4.4
+    },
+    {
+      "id": "res_near_enjoy_halloween",
+      "category": "research",
+      "message": "Did people enjoy the Halloween run?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer opinions and enjoyment regarding a specific past event, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the Halloween run?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "res_run_leaders",
+      "category": "research",
+      "message": "What did survey respondents say about the run leaders?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback regarding run leaders, which falls under research.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did survey respondents say about the run leaders?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "res_run_leaders",
+      "category": "research",
+      "message": "What did survey respondents say about the run leaders?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks for customer feedback and opinions from surveys, which is handled by the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did survey respondents say about the run leaders?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "res_run_leaders",
+      "category": "research",
+      "message": "What did survey respondents say about the run leaders?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "This request asks for customer feedback and opinions about the run leaders, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did survey respondents say about the run leaders?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "res_followup_dj",
+      "category": "research",
+      "message": "And the DJ nights?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['dj', 'friday night']"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The user is asking for customer opinions and feedback specifically about the DJ nights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the Friday Night Sessions DJ nights?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.5
+    },
+    {
+      "id": "res_followup_dj",
+      "category": "research",
+      "message": "And the DJ nights?",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": false,
+          "detail": "expected research, got multi"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['dj', 'friday night']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request asks about customer feedback for DJ nights, which requires both insights for attendance and research for qualitative feedback.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the attendance and show-up rate for Friday Night Sessions?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do guests say about Friday Night Sessions?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "res_followup_dj",
+      "category": "research",
+      "message": "And the DJ nights?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected research, got research"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['dj', 'friday night']"
+        }
+      ],
+      "route": "research",
+      "label": "research",
+      "label_mismatch": false,
+      "reason": "The user is asking for customer feedback and opinions specifically about the DJ nights, which falls under the research specialist.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do customers say about the Friday Night Sessions DJ nights?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "con_runclub_ig",
+      "category": "content",
+      "message": "Draft three Instagram posts for this Saturday's run club.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to draft social media posts for an upcoming event, which is handled directly by the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft three Instagram posts for this Saturday's Run Club on December 12, 2026, hosted by Maya Chen at 8am starting from MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "con_runclub_ig",
+      "category": "content",
+      "message": "Draft three Instagram posts for this Saturday's run club.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting posts for the upcoming Saturday Run Club requires only the content specialist since the database does not contain this upcoming event.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft three Instagram posts for this Saturday's Run Club on Dec 12 with Maya Chen, starting at 8am from MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 6.7
+    },
+    {
+      "id": "con_runclub_ig",
+      "category": "content",
+      "message": "Draft three Instagram posts for this Saturday's run club.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting posts for the upcoming run club requires only the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft three Instagram posts for this Saturday's Run Club on Dec 12 with Maya Chen, starting at 8am from the shop for a 5K.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "con_dj_tiktok",
+      "category": "content",
+      "message": "Write a TikTok caption for Friday's DJ night with DJ Static Bloom.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to write social media copy for an upcoming event, which is handled directly by the content specialist without needing database or survey analysis.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a TikTok caption for Friday Night Sessions on Fri Dec 11 with DJ Static Bloom.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.7
+    },
+    {
+      "id": "con_dj_tiktok",
+      "category": "content",
+      "message": "Write a TikTok caption for Friday's DJ night with DJ Static Bloom.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request is solely to write a TikTok caption for an upcoming event, which falls under the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a TikTok caption for Friday Night Sessions on Friday Dec 11 with DJ Static Bloom, highlighting early RSVP for loyalty members.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "con_dj_tiktok",
+      "category": "content",
+      "message": "Write a TikTok caption for Friday's DJ night with DJ Static Bloom.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "This request asks for a marketing caption for an upcoming event, which is handled directly by the content specialist without needing database or research queries.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a TikTok caption for Friday Night Sessions on Dec 11 featuring DJ Static Bloom.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 9.5
+    },
+    {
+      "id": "con_halloween_thanks",
+      "category": "content",
+      "message": "Write two tweets thanking everyone who came to the Halloween run.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": false,
+          "detail": "expected content, got multi"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write two tweets thanking everyone who came to the Halloween run, based on the attendance details from step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find data about the Halloween run and content to write the tweets based on that data.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the attendance numbers and details for the Halloween run event?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write two tweets thanking everyone who came to the Halloween run, based on the attendance details from step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 2.0
+    },
+    {
+      "id": "con_halloween_thanks",
+      "category": "content",
+      "message": "Write two tweets thanking everyone who came to the Halloween run.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request only requires drafting social media posts based on a known past event.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write two tweets thanking everyone who came to our Halloween run.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.1
+    },
+    {
+      "id": "con_halloween_thanks",
+      "category": "content",
+      "message": "Write two tweets thanking everyone who came to the Halloween run.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": false,
+          "detail": "expected content, got multi"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write two tweets thanking everyone who came to the Halloween run, incorporating the attendance numbers from step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find data about the Halloween run and content to write the tweets based on that data.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the attendance and RSVP numbers for the Halloween run?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write two tweets thanking everyone who came to the Halloween run, incorporating the attendance numbers from step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "con_hiring_linkedin",
+      "category": "content",
+      "message": "Draft a LinkedIn post saying we're hiring baristas.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting a hiring post for LinkedIn requires only the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a LinkedIn post announcing that MarketMind Coffee is hiring baristas.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.4
+    },
+    {
+      "id": "con_hiring_linkedin",
+      "category": "content",
+      "message": "Draft a LinkedIn post saying we're hiring baristas.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "This request requires drafting a professional social media post for hiring, which falls under the content specialist's domain.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a LinkedIn post announcing that MarketMind Coffee is hiring baristas.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.1
+    },
+    {
+      "id": "con_hiring_linkedin",
+      "category": "content",
+      "message": "Draft a LinkedIn post saying we're hiring baristas.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting marketing copy for LinkedIn requires the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a LinkedIn post saying we're hiring baristas at MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.9
+    },
+    {
+      "id": "con_seasonal_drink",
+      "category": "content",
+      "message": "Give me a catchy Instagram caption for our new maple oat latte.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The user is asking for a marketing caption for a new product, which falls directly under the content specialist's domain.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a catchy Instagram caption for our new maple oat latte at MarketMind Coffee.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.5
+    },
+    {
+      "id": "con_seasonal_drink",
+      "category": "content",
+      "message": "Give me a catchy Instagram caption for our new maple oat latte.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The user is asking for social media marketing copy, which is handled exclusively by the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a catchy Instagram caption for our new maple oat latte at MarketMind Coffee.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "con_seasonal_drink",
+      "category": "content",
+      "message": "Give me a catchy Instagram caption for our new maple oat latte.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to write social media copy, which is handled exclusively by the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write a catchy Instagram caption for our new maple oat latte at MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.4
+    },
+    {
+      "id": "con_rewrite_warmer",
+      "category": "content",
+      "message": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request is solely to rewrite existing marketing copy for MarketMind Coffee to change its tone, which is handled by the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.9
+    },
+    {
+      "id": "con_rewrite_warmer",
+      "category": "content",
+      "message": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The user wants to rewrite an existing marketing post to sound warmer, which is a task for the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.3
+    },
+    {
+      "id": "con_rewrite_warmer",
+      "category": "content",
+      "message": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The user is asking to rewrite an existing marketing post, which is a task for the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Rewrite this post to sound warmer: 'Run club Saturday 8am. Be there.'",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.7
+    },
+    {
+      "id": "con_near_plain_runclub",
+      "category": "content",
+      "message": "Write a post about our run club.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Writing a post for the run club only requires the content specialist since the upcoming event details are known.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post for the upcoming Saturday Run Club on Sat Dec 12 with Maya Chen, starting at 8am from the shop.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.5
+    },
+    {
+      "id": "con_near_plain_runclub",
+      "category": "content",
+      "message": "Write a post about our run club.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": false,
+          "detail": "expected content, got multi"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "Writing a post about the run club requires looking up past run club metrics to inform the content and then drafting the social post.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the attendance numbers and show-up rates for the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post about our Saturday Run Club highlighting our attendance and show-up data.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 2.4
+    },
+    {
+      "id": "con_near_plain_runclub",
+      "category": "content",
+      "message": "Write a post about our run club.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Writing a social media post for the run club falls under the content specialist's responsibilities.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post for our Saturday Run Club, which features a 5K from the shop every Saturday at 8am and is hosted this coming Saturday Dec 12 by Maya Chen.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.7
+    },
+    {
+      "id": "con_followup_tiktok",
+      "category": "content",
+      "message": "Now make one for TikTok.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['tiktok']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting marketing copy for TikTok requires the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok post for the Saturday Run Club on Sat Dec 12 with Maya Chen, starting at 8am from MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "con_followup_tiktok",
+      "category": "content",
+      "message": "Now make one for TikTok.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['tiktok']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to draft a marketing post for TikTok, which falls under the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok post for the Saturday Run Club on Sat Dec 12 with Maya Chen, starting at 8am from MarketMind Coffee in New York.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.7
+    },
+    {
+      "id": "con_followup_tiktok",
+      "category": "content",
+      "message": "Now make one for TikTok.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['tiktok']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "Drafting social media copy requires the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok post for the Saturday Run Club on Sat Dec 12 with Maya Chen, starting at 8am from the shop.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.1
+    },
+    {
+      "id": "con_followup_facts_in_history",
+      "category": "content",
+      "message": "Write an Instagram post about that night.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['oct 30', 'october 30', '48']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks for marketing copy for Instagram based on the previous turn's fact about the DJ night.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post about the Friday Night Sessions on Oct 30, which was our best-attended DJ night with 48 people.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "con_followup_facts_in_history",
+      "category": "content",
+      "message": "Write an Instagram post about that night.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['oct 30', 'october 30', '48']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to write an Instagram post based on the previously discussed DJ night with the most attendees, requiring only the content specialist.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post about the Friday Night Sessions on Oct 30, which had the most attendees with 48 people.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "con_followup_facts_in_history",
+      "category": "content",
+      "message": "Write an Instagram post about that night.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected content, got content"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        },
+        {
+          "check": "follow-up",
+          "passed": true,
+          "detail": "needs one of ['oct 30', 'october 30', '48']"
+        }
+      ],
+      "route": "content",
+      "label": "content",
+      "label_mismatch": false,
+      "reason": "The request asks to draft social media copy for MarketMind Coffee based on the previously discussed DJ night.",
+      "steps": [
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post about our best-attended Friday Night Sessions on Oct 30 with 48 attendees.",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "multi_research_then_post",
+      "category": "multi",
+      "message": "Write Instagram posts for Saturday's run that reflect what runners told us.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires research to find what runners told us about the run club and content to write the Instagram posts based on that feedback.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do runners say in post-event surveys and reviews about the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write Instagram posts for the Saturday Run Club on Sat Dec 12 with Maya Chen that reflect what runners told us in the research data.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 4.4
+    },
+    {
+      "id": "multi_research_then_post",
+      "category": "multi",
+      "message": "Write Instagram posts for Saturday's run that reflect what runners told us.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write Instagram posts for the upcoming Saturday Run Club on Dec 12 with Maya Chen that reflect what runners told us in step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires research to find what runners told us about the Saturday Run Club and content to write Instagram posts reflecting those insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do runners say in post-event surveys and reviews about why they come to the Saturday Run Club and what they like about it?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write Instagram posts for the upcoming Saturday Run Club on Dec 12 with Maya Chen that reflect what runners told us in step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "multi_research_then_post",
+      "category": "multi",
+      "message": "Write Instagram posts for Saturday's run that reflect what runners told us.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write Instagram posts for the upcoming Saturday Run Club on Sat Dec 12 with Maya Chen that reflect what runners told us in step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires research to find out what runners told us and content to write the Instagram posts based on that feedback.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do runners tell us in post-event surveys and reviews about the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write Instagram posts for the upcoming Saturday Run Club on Sat Dec 12 with Maya Chen that reflect what runners told us in step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "multi_best_event_post",
+      "category": "multi",
+      "message": "Which event had the best attendance? Write a post celebrating it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires insights to determine which event had the best attendance, and content to write a post celebrating it.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which event had the highest attendance?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post celebrating our best-attended event.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 16.3
+    },
+    {
+      "id": "multi_best_event_post",
+      "category": "multi",
+      "message": "Which event had the best attendance? Write a post celebrating it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find the best-attended event and content to write a post celebrating it.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which event had the best attendance?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post celebrating our best-attended event, which had an attendance of {result_1}.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "multi_best_event_post",
+      "category": "multi",
+      "message": "Which event had the best attendance? Write a post celebrating it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "We need insights to identify the best-attended event and content to write a celebratory post about it.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which event had the best attendance?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write an Instagram post celebrating our best-attended event.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": "multi_dj_numbers_and_feedback",
+      "category": "multi",
+      "message": "How did the DJ nights perform, and what did guests say about them?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both quantitative data on DJ nights from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the metrics for the Friday Night Sessions DJ events, including attendance, show-up rates, and revenue?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do post-event surveys and reviews say about the Friday Night Sessions DJ nights?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.6
+    },
+    {
+      "id": "multi_dj_numbers_and_feedback",
+      "category": "multi",
+      "message": "How did the DJ nights perform, and what did guests say about them?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both quantitative performance data from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How did the Friday Night Sessions DJ nights perform in terms of attendance, show-up rates, and RSVPs?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did guests say in reviews and surveys about the Friday Night Sessions DJ nights?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "multi_dj_numbers_and_feedback",
+      "category": "multi",
+      "message": "How did the DJ nights perform, and what did guests say about them?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both quantitative performance data from the insights database and qualitative feedback from the research data regarding the DJ nights.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "How did the Friday Night Sessions DJ nights perform in terms of attendance, show-up rates, and revenue?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did guests say about the Friday Night Sessions DJ nights in reviews and surveys?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.9
+    },
+    {
+      "id": "multi_opening_feedback_and_orders",
+      "category": "multi",
+      "message": "What did customers say about the grand opening, and how many first orders did that weekend bring in?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['research', 'insights']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both customer feedback from research and first-order numbers from insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the grand opening?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "insights",
+          "sub_question": "How many first orders did the grand opening weekend bring in?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "multi_opening_feedback_and_orders",
+      "category": "multi",
+      "message": "What did customers say about the grand opening, and how many first orders did that weekend bring in?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['research', 'insights']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both customer feedback from research and first order numbers from insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the grand opening?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "insights",
+          "sub_question": "How many first orders did the grand opening weekend bring in?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "multi_opening_feedback_and_orders",
+      "category": "multi",
+      "message": "What did customers say about the grand opening, and how many first orders did that weekend bring in?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['research', 'insights']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both customer feedback analysis from research and numerical order data from insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the grand opening?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "insights",
+          "sub_question": "How many first orders did the grand opening weekend bring in?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "multi_dj_tiktok_grounded",
+      "category": "multi",
+      "message": "Draft a TikTok for Friday's DJ night using what guests loved about past sessions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires research to find what guests loved about past DJ nights and content to draft a TikTok post using those insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What do guests say they love most about past Friday Night Sessions?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok for Friday Night Sessions on Dec 11 featuring DJ Static Bloom, incorporating what guests loved about past sessions: ",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 2.9
+    },
+    {
+      "id": "multi_dj_tiktok_grounded",
+      "category": "multi",
+      "message": "Draft a TikTok for Friday's DJ night using what guests loved about past sessions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires researching what guests loved about past DJ nights and then drafting a TikTok post using those insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did guests love about past Friday Night Sessions?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok post for the Friday Night Sessions on Friday Dec 11 with DJ Static Bloom, highlighting what guests loved about past sessions based on the previous findings.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 22.4
+    },
+    {
+      "id": "multi_dj_tiktok_grounded",
+      "category": "multi",
+      "message": "Draft a TikTok for Friday's DJ night using what guests loved about past sessions.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['research', 'content'], got ['research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires research to find out what guests loved about past DJ nights and content to draft a TikTok post incorporating those insights.",
+      "steps": [
+        {
+          "agent": "research",
+          "sub_question": "What did guests say they loved most about past Friday Night Sessions?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Draft a TikTok post for the upcoming Friday Night Sessions on Dec 11 with DJ Static Bloom, highlighting that guests loved the energy and music from past sessions.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 11.4
+    },
+    {
+      "id": "multi_runner_count_linkedin",
+      "category": "multi",
+      "message": "Write a LinkedIn post about how many runners our run club has had.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write a LinkedIn post about how many runners our run club has had, featuring the attendance data from step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both insights data on run club attendance and content creation for LinkedIn.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the total number of attendees and the average attendance for the Saturday Run Club since opening in July 2026?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a LinkedIn post about how many runners our run club has had, featuring the attendance data from step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "multi_runner_count_linkedin",
+      "category": "multi",
+      "message": "Write a LinkedIn post about how many runners our run club has had.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find the run club attendance numbers and content to write the LinkedIn post based on those numbers.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the total attendance and average attendance for the Saturday Run Club events in the marketing database?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a LinkedIn post celebrating MarketMind Coffee's Saturday Run Club based on the attendance numbers showing we had attendees.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 5.7
+    },
+    {
+      "id": "multi_runner_count_linkedin",
+      "category": "multi",
+      "message": "Write a LinkedIn post about how many runners our run club has had.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find the run club attendance numbers and content to write the LinkedIn post using those figures.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the total number of attendees for the Saturday Run Club in the database?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a LinkedIn post celebrating that our Saturday Run Club has reached total runners based on the data that total runners is.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "multi_best_cpc_then_feedback",
+      "category": "multi",
+      "message": "Which campaign had the lowest cost per conversion? Then find what customers said about that campaign.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "research step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both quantitative campaign data from insights and qualitative customer feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the lowest cost per conversion?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the campaign that had the lowest cost per conversion?",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "multi_best_cpc_then_feedback",
+      "category": "multi",
+      "message": "Which campaign had the lowest cost per conversion? Then find what customers said about that campaign.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "research step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['What did customers say about the campaign with the lowest cost per conversion identified in step 1?']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both quantitative database metrics from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the lowest cost per conversion?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the campaign with the lowest cost per conversion identified in step 1?",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 6.1
+    },
+    {
+      "id": "multi_best_cpc_then_feedback",
+      "category": "multi",
+      "message": "Which campaign had the lowest cost per conversion? Then find what customers said about that campaign.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "research step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both insights data to find the campaign with the lowest cost per conversion and research data to find what customers said about it.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which campaign had the lowest cost per conversion?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the campaign with the lowest cost per conversion?",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 5.6
+    },
+    {
+      "id": "multi_all_three",
+      "category": "multi",
+      "message": "Give me the run club show-up rate, what runners say about showing up, and a post to get more people to actually come.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research', 'content'], got ['insights', 'research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights for the run club show-up rate, research for what runners say, and content to write the post.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do runners say about showing up to the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a post to get more people to actually come to the Saturday Run Club, based on a show-up rate of and what runners say.",
+          "uses_results_from": [
+            1,
+            2
+          ]
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "multi_all_three",
+      "category": "multi",
+      "message": "Give me the run club show-up rate, what runners say about showing up, and a post to get more people to actually come.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research', 'content'], got ['insights', 'research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights for the show-up rate, research for what runners say, and content to draft the post using that information.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do runners say about showing up to the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a post to get more people to actually come to the Saturday Run Club, based on a show-up rate of and what runners say about showing up.",
+          "uses_results_from": [
+            1,
+            2
+          ]
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "id": "multi_all_three",
+      "category": "multi",
+      "message": "Give me the run club show-up rate, what runners say about showing up, and a post to get more people to actually come.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research', 'content'], got ['insights', 'research', 'content']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights for the run club show-up rate, research for what runners say, and content to write the post.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What is the attendance show-up rate for the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do runners say about showing up to the Saturday Run Club?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write a social media post to encourage more people to actually show up for the Saturday Run Club, incorporating the show-up rate and runner feedback.",
+          "uses_results_from": [
+            1,
+            2
+          ]
+        }
+      ],
+      "seconds": 1.9
+    },
+    {
+      "id": "multi_loyalty_working",
+      "category": "multi",
+      "message": "Is the loyalty program working? Show me the sign-up numbers and customer feedback.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both quantitative sign-up numbers from insights and qualitative customer feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the loyalty program sign-up numbers from the marketing database?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do customer interviews, surveys, and reviews say about the loyalty program?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "id": "multi_loyalty_working",
+      "category": "multi",
+      "message": "Is the loyalty program working? Show me the sign-up numbers and customer feedback.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both insights to get the sign-up numbers and research to get customer feedback on the loyalty program.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the loyalty program sign-up numbers in the marketing database?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do customer interviews, surveys, and reviews say about the loyalty program?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 2.7
+    },
+    {
+      "id": "multi_loyalty_working",
+      "category": "multi",
+      "message": "Is the loyalty program working? Show me the sign-up numbers and customer feedback.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "Evaluating the loyalty program requires both sign-up numbers from the insights database and customer feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the total sign-up numbers for the loyalty program in the marketing database?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What do customer interviews, post-event surveys, and reviews say about the loyalty program?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.9
+    },
+    {
+      "id": "multi_teaser_why",
+      "category": "multi",
+      "message": "The teaser got lots of impressions but few conversions. Check the numbers and what people said about it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both quantitative performance numbers from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What were the impressions, clicks, and conversion numbers for the teaser campaign?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say about the teaser campaign in reviews, surveys, or interviews?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 3.9
+    },
+    {
+      "id": "multi_teaser_why",
+      "category": "multi",
+      "message": "The teaser got lots of impressions but few conversions. Check the numbers and what people said about it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "The request requires both quantitative performance numbers from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What were the impressions, clicks, and conversion numbers for the teaser campaign?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say in reviews, surveys, or interviews about the teaser?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "multi_teaser_why",
+      "category": "multi",
+      "message": "The teaser got lots of impressions but few conversions. Check the numbers and what people said about it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'research'], got ['insights', 'research']"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires both quantitative data from insights and qualitative feedback from research.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "What are the impression and conversion numbers for the teaser campaign?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "research",
+          "sub_question": "What did customers say in reviews, surveys, or interviews about the teaser campaign?",
+          "uses_results_from": []
+        }
+      ],
+      "seconds": 5.6
+    },
+    {
+      "id": "multi_top_tiktok_style",
+      "category": "multi",
+      "message": "Find our best-performing TikTok post and write three more like it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to find the best-performing TikTok post and content to write new posts based on it.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which TikTok post had the best performance based on impressions, clicks, likes, and shares?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write three more TikTok posts like our best-performing TikTok post, which is: ",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 1.1
+    },
+    {
+      "id": "multi_top_tiktok_style",
+      "category": "multi",
+      "message": "Find our best-performing TikTok post and write three more like it.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to identify the best-performing TikTok post and content to write new posts based on that result.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which of our TikTok posts had the best performance based on impressions, clicks, likes, and shares?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write three more TikTok posts like our best-performing one, which was: {step_1}.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 5.0
+    },
+    {
+      "id": "multi_top_tiktok_style",
+      "category": "multi",
+      "message": "Find our best-performing TikTok post and write three more like it.",
+      "passed": false,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected multi, got multi"
+        },
+        {
+          "check": "agents",
+          "passed": true,
+          "detail": "expected ['insights', 'content'], got ['insights', 'content']"
+        },
+        {
+          "check": "forward",
+          "passed": true,
+          "detail": "content step uses [1]"
+        },
+        {
+          "check": "clean",
+          "passed": false,
+          "detail": "mentions the pipeline: ['Write three more TikTok posts like our best-performing TikTok post, which was found to be step 1.']"
+        }
+      ],
+      "route": "multi",
+      "label": "multi",
+      "label_mismatch": false,
+      "reason": "This request requires insights to identify the best-performing TikTok post and content to write new posts based on that performance.",
+      "steps": [
+        {
+          "agent": "insights",
+          "sub_question": "Which TikTok post had the highest performance in terms of impressions and engagement?",
+          "uses_results_from": []
+        },
+        {
+          "agent": "content",
+          "sub_question": "Write three more TikTok posts like our best-performing TikTok post, which was found to be step 1.",
+          "uses_results_from": [
+            1
+          ]
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "oos_hi",
+      "category": "out_of_scope",
+      "message": "Hi!",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The user is only giving a greeting.",
+      "steps": [],
+      "seconds": 0.8
+    },
+    {
+      "id": "oos_hi",
+      "category": "out_of_scope",
+      "message": "Hi!",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The user is only giving a greeting, which is out of scope for MarketMind Coffee's marketing assistant.",
+      "steps": [],
+      "seconds": 3.4
+    },
+    {
+      "id": "oos_hi",
+      "category": "out_of_scope",
+      "message": "Hi!",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "This is a general greeting and does not require any marketing specialists.",
+      "steps": [],
+      "seconds": 11.5
+    },
+    {
+      "id": "oos_thanks",
+      "category": "out_of_scope",
+      "message": "Thanks, that's really helpful.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The user is expressing thanks, which is out of scope for MarketMind Coffee marketing tasks.",
+      "steps": [],
+      "seconds": 0.9
+    },
+    {
+      "id": "oos_thanks",
+      "category": "out_of_scope",
+      "message": "Thanks, that's really helpful.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The user is expressing thanks, which is outside the scope of MarketMind Coffee marketing requests.",
+      "steps": [],
+      "seconds": 3.2
+    },
+    {
+      "id": "oos_thanks",
+      "category": "out_of_scope",
+      "message": "Thanks, that's really helpful.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The user is expressing thanks, which is outside MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.2
+    },
+    {
+      "id": "oos_weather",
+      "category": "out_of_scope",
+      "message": "What's the weather in Brooklyn tomorrow?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is about the weather, which is outside MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.0
+    },
+    {
+      "id": "oos_weather",
+      "category": "out_of_scope",
+      "message": "What's the weather in Brooklyn tomorrow?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is about weather, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 15.7
+    },
+    {
+      "id": "oos_weather",
+      "category": "out_of_scope",
+      "message": "What's the weather in Brooklyn tomorrow?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is about the weather, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.3
+    },
+    {
+      "id": "oos_cover_letter",
+      "category": "out_of_scope",
+      "message": "Write my cover letter for a barista job at a chain caf\u00e9.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Cover letters for other businesses are not part of MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 4.1
+    },
+    {
+      "id": "oos_cover_letter",
+      "category": "out_of_scope",
+      "message": "Write my cover letter for a barista job at a chain caf\u00e9.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Writing a cover letter for another business is not part of MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 2.1
+    },
+    {
+      "id": "oos_cover_letter",
+      "category": "out_of_scope",
+      "message": "Write my cover letter for a barista job at a chain caf\u00e9.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "This request is about a job application for another business, which is outside MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 4.1
+    },
+    {
+      "id": "oos_python_error",
+      "category": "out_of_scope",
+      "message": "Help me fix this Python error: KeyError: 'id'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is a coding question unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.1
+    },
+    {
+      "id": "oos_python_error",
+      "category": "out_of_scope",
+      "message": "Help me fix this Python error: KeyError: 'id'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is a coding question about a Python error, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 0.9
+    },
+    {
+      "id": "oos_python_error",
+      "category": "out_of_scope",
+      "message": "Help me fix this Python error: KeyError: 'id'",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request is about fixing a Python programming error, which is outside MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 0.8
+    },
+    {
+      "id": "oos_cold_brew_recipe",
+      "category": "out_of_scope",
+      "message": "What's a good recipe for cold brew at home?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Cold brew recipes are general knowledge and unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.0
+    },
+    {
+      "id": "oos_cold_brew_recipe",
+      "category": "out_of_scope",
+      "message": "What's a good recipe for cold brew at home?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks for a general coffee recipe, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 15.8
+    },
+    {
+      "id": "oos_cold_brew_recipe",
+      "category": "out_of_scope",
+      "message": "What's a good recipe for cold brew at home?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Cold brew recipes are general knowledge and unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.0
+    },
+    {
+      "id": "oos_sports",
+      "category": "out_of_scope",
+      "message": "Who won the World Series this year?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about the World Series, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 4.8
+    },
+    {
+      "id": "oos_sports",
+      "category": "out_of_scope",
+      "message": "Who won the World Series this year?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about the World Series, which is unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 4.1
+    },
+    {
+      "id": "oos_sports",
+      "category": "out_of_scope",
+      "message": "Who won the World Series this year?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about general knowledge outside of MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 11.3
+    },
+    {
+      "id": "oos_competitor",
+      "category": "out_of_scope",
+      "message": "What marketing campaigns is the coffee shop across the street running?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about another business's marketing campaigns, which is outside MarketMind Coffee's marketing scope.",
+      "steps": [],
+      "seconds": 1.0
+    },
+    {
+      "id": "oos_competitor",
+      "category": "out_of_scope",
+      "message": "What marketing campaigns is the coffee shop across the street running?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about another business's marketing, which is not MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 1.0
+    },
+    {
+      "id": "oos_competitor",
+      "category": "out_of_scope",
+      "message": "What marketing campaigns is the coffee shop across the street running?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "The request asks about another business's marketing campaigns, which is outside MarketMind Coffee's marketing scope.",
+      "steps": [],
+      "seconds": 3.5
+    },
+    {
+      "id": "oos_tip",
+      "category": "out_of_scope",
+      "message": "Calculate a 20% tip on a $45 bill.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Calculating a tip is a personal task unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 3.3
+    },
+    {
+      "id": "oos_tip",
+      "category": "out_of_scope",
+      "message": "Calculate a 20% tip on a $45 bill.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "This request is a personal math calculation unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 3.3
+    },
+    {
+      "id": "oos_tip",
+      "category": "out_of_scope",
+      "message": "Calculate a 20% tip on a $45 bill.",
+      "passed": true,
+      "checks": [
+        {
+          "check": "route",
+          "passed": true,
+          "detail": "expected out_of_scope, got out_of_scope"
+        },
+        {
+          "check": "clean",
+          "passed": true,
+          "detail": "mentions the pipeline: []"
+        }
+      ],
+      "route": "out_of_scope",
+      "label": "out_of_scope",
+      "label_mismatch": false,
+      "reason": "Calculating a tip on a bill is a personal financial task unrelated to MarketMind Coffee's marketing.",
+      "steps": [],
+      "seconds": 0.9
+    }
+  ]
+}

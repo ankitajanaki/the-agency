@@ -1,0 +1,512 @@
+{
+  "label": "trend-rubric",
+  "model": "vertex_ai/gemini-3.5-flash-lite",
+  "repeat": 5,
+  "mappings_have_descriptions": true,
+  "passed": 5,
+  "total": 5,
+  "runs": [
+    {
+      "id": "hard_runclub_trend",
+      "category": "hard_multi_step",
+      "question": "Has run club attendance been growing since it started?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "sql_matches",
+          "passed": true,
+          "detail": "a query matching /(?i)run_club|Saturday Run Club/"
+        },
+        {
+          "check": "judge",
+          "passed": true,
+          "detail": "The answer correctly states that attendance has remained steady rather than growing, satisfying all rubric requirements."
+        }
+      ],
+      "answer": "No, run club attendance has not been growing since it started; rather, it has remained exceptionally steady. Every Saturday Run Club session consistently attracts 45 RSVPs (out of its 50-person capacity), and actual attendance has hovered consistently between 31 and 40 participants per week (averaging 34.5 to 37.5 attendees per month) since the first session on July 18, 2026.",
+      "reported_sql": [
+        "SELECT e.event_date, e.name, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date",
+        "SELECT strftime('%Y-%m', event_date) AS month, COUNT(*) AS sessions, AVG(total_attended) AS avg_attended, AVG(total_rsvps) AS avg_rsvps FROM (SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id) GROUP BY month"
+      ],
+      "error": null,
+      "tool_calls": 9,
+      "failed_tool_calls": 0,
+      "calls": [
+        {
+          "tool": "list_tables",
+          "args": {},
+          "failed": false,
+          "result": "{\"tables\": [{\"name\": \"campaigns\", \"description\": \"Contains marketing campaigns with details on channels, budgets, actual spend, goals, and active dates.\", \"row_count\": 4}, {\"name\": \"social_posts\", \"description\": \"Tracks social media posts linked to campaigns, including engagement metrics like impressions, clicks, likes, shares, and comments.\", \"row_count\": 512}, {\"name\": \"events\", \"description\": \"Details hosted events such as pop-ups, parties, and run clubs linked to campaigns, including hosting"
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "events"
+          },
+          "failed": false,
+          "result": "{\"table\": \"events\", \"columns\": [{\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each event.\"}, {\"name\": \"campaign_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"campaigns.campaign_id\", \"description\": \"Foreign key referencing the associated campaign.\"}, {\"name\": \"name\", \"type\": \"TEXT\", \"nullable\": false, \"enum_values\": [\"Friday Night Sessions\", \"Grand Opening Party\", \"Pre-Opening Pop-Up #1\", \"Pre-Opening Pop-Up #2\", "
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "rsvps"
+          },
+          "failed": false,
+          "result": "{\"table\": \"rsvps\", \"columns\": [{\"name\": \"rsvp_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each RSVP record.\"}, {\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"events.event_id\", \"description\": \"Foreign key referencing the event being RSVP'd to.\"}, {\"name\": \"contact_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"contacts.contact_id\", \"description\": \"Foreign key referencing the contact making the RSVP.\"},"
+        },
+        {
+          "tool": "find_entity",
+          "args": {
+            "text": "run club",
+            "kind": "event"
+          },
+          "failed": false,
+          "result": "{\"matches\": [{\"value\": \"Saturday Run Club\", \"kind\": \"event\", \"column\": \"events.name\", \"score\": 1.0}, {\"value\": \"run_club\", \"kind\": \"event\", \"column\": \"events.type\", \"score\": 1.0}]}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, e.name, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"name\", \"total_rsvps\", \"total_attended\", \"show_up_pct\"], \"rows\": [[\"2026-07-18\", \"Saturday Run Club\", 45, 39, 86.7], [\"2026-07-25\", \"Saturday Run Club\", 45, 36, 80.0], [\"2026-08-01\", \"Saturday Run Club\", 45, 33, 73.3], [\"2026-08-08\", \"Saturday Run Club\", 45, 38, 84.4], [\"2026-08-15\", \"Saturday Run Club\", 45, 38, 84.4], [\"2026-08-22\", \"Saturday Run Club\", 45, 38, 84.4], [\"2026-08-29\", \"Saturday Run Club\", 45, 37, 82.2], [\"2026-09-05\", \"Saturday Run Club\", 45, 32, 71.1],"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT capacity FROM events WHERE type = 'run_club'"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"capacity\"], \"rows\": [[50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50]], \"row_count\": 21, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT MIN(rsvp_at), MAX(rsvp_at) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.type = 'run_club'"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"MIN(rsvp_at)\", \"MAX(rsvp_at)\"], \"rows\": [[\"2026-07-04 09:48:00\", \"2026-12-04 20:43:00\"]], \"row_count\": 1, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', event_date) AS month, COUNT(*) AS sessions, AVG(total_attended) AS avg_attended, AVG(total_rsvps) AS avg_rsvps FROM (SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id) GROUP BY month"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"avg_attended\", \"avg_rsvps\"], \"rows\": [[\"2026-07\", 2, 37.5, 45.0], [\"2026-08\", 5, 36.8, 45.0], [\"2026-09\", 4, 34.5, 45.0], [\"2026-10\", 5, 36.0, 45.0], [\"2026-11\", 4, 36.0, 45.0], [\"2026-12\", 1, 37.0, 45.0]], \"row_count\": 6, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, e.capacity, COUNT(r.rsvp_id) AS rsvps FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"capacity\", \"rsvps\"], \"rows\": [[\"2026-07-18\", 50, 45], [\"2026-07-25\", 50, 45], [\"2026-08-01\", 50, 45], [\"2026-08-08\", 50, 45], [\"2026-08-15\", 50, 45], [\"2026-08-22\", 50, 45], [\"2026-08-29\", 50, 45], [\"2026-09-05\", 50, 45], [\"2026-09-12\", 50, 45], [\"2026-09-19\", 50, 45], [\"2026-09-26\", 50, 45], [\"2026-10-03\", 50, 45], [\"2026-10-10\", 50, 45], [\"2026-10-17\", 50, 45], [\"2026-10-24\", 50, 45], [\"2026-10-31\", 50, 45], [\"2026-11-07\", 50, 45], [\"2026-11-14\", 50, 45], [\"2026-11-"
+        }
+      ],
+      "seconds": 9.2,
+      "tokens": 28293
+    },
+    {
+      "id": "hard_runclub_trend",
+      "category": "hard_multi_step",
+      "question": "Has run club attendance been growing since it started?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "sql_matches",
+          "passed": true,
+          "detail": "a query matching /(?i)run_club|Saturday Run Club/"
+        },
+        {
+          "check": "judge",
+          "passed": true,
+          "detail": "The answer correctly identifies that run club attendance has remained consistently stable rather than growing."
+        }
+      ],
+      "answer": "No, Saturday Run Club attendance has not been growing since it started; rather, it has remained consistently stable. Since its launch on July 18, 2026, every single Saturday session has had exactly 45 RSVPs (reaching its 50-person capacity limit closely or hitting steady numbers). Actual attendance has hovered consistently between 31 and 40 runners per session (averaging around 35 to 37 attendees per week, or an 80.0% overall show-up rate), with no upward or downward trend over time.",
+      "reported_sql": [
+        "SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct, e.capacity FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_date ORDER BY e.event_date ASC;"
+      ],
+      "error": null,
+      "tool_calls": 8,
+      "failed_tool_calls": 0,
+      "calls": [
+        {
+          "tool": "list_tables",
+          "args": {},
+          "failed": false,
+          "result": "{\"tables\": [{\"name\": \"campaigns\", \"description\": \"Contains marketing campaigns with details on channels, budgets, actual spend, goals, and active dates.\", \"row_count\": 4}, {\"name\": \"social_posts\", \"description\": \"Tracks social media posts linked to campaigns, including engagement metrics like impressions, clicks, likes, shares, and comments.\", \"row_count\": 512}, {\"name\": \"events\", \"description\": \"Details hosted events such as pop-ups, parties, and run clubs linked to campaigns, including hosting"
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "events"
+          },
+          "failed": false,
+          "result": "{\"table\": \"events\", \"columns\": [{\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each event.\"}, {\"name\": \"campaign_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"campaigns.campaign_id\", \"description\": \"Foreign key referencing the associated campaign.\"}, {\"name\": \"name\", \"type\": \"TEXT\", \"nullable\": false, \"enum_values\": [\"Friday Night Sessions\", \"Grand Opening Party\", \"Pre-Opening Pop-Up #1\", \"Pre-Opening Pop-Up #2\", "
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "rsvps"
+          },
+          "failed": false,
+          "result": "{\"table\": \"rsvps\", \"columns\": [{\"name\": \"rsvp_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each RSVP record.\"}, {\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"events.event_id\", \"description\": \"Foreign key referencing the event being RSVP'd to.\"}, {\"name\": \"contact_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"contacts.contact_id\", \"description\": \"Foreign key referencing the contact making the RSVP.\"},"
+        },
+        {
+          "tool": "find_entity",
+          "args": {
+            "kind": "event",
+            "text": "run club"
+          },
+          "failed": false,
+          "result": "{\"matches\": [{\"value\": \"Saturday Run Club\", \"kind\": \"event\", \"column\": \"events.name\", \"score\": 1.0}, {\"value\": \"run_club\", \"kind\": \"event\", \"column\": \"events.type\", \"score\": 1.0}]}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct, e.capacity FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_date ORDER BY e.event_date ASC;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"total_rsvps\", \"total_attended\", \"show_up_pct\", \"capacity\"], \"rows\": [[\"2026-07-18\", 45, 39, 86.7, 50], [\"2026-07-25\", 45, 36, 80.0, 50], [\"2026-08-01\", 45, 33, 73.3, 50], [\"2026-08-08\", 45, 38, 84.4, 50], [\"2026-08-15\", 45, 38, 84.4, 50], [\"2026-08-22\", 45, 38, 84.4, 50], [\"2026-08-29\", 45, 37, 82.2, 50], [\"2026-09-05\", 45, 32, 71.1, 50], [\"2026-09-12\", 45, 36, 80.0, 50], [\"2026-09-19\", 45, 35, 77.8, 50], [\"2026-09-26\", 45, 35, 77.8, 50], [\"2026-10-03\", 45, 35, 77.8, "
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(DISTINCT e.event_date) AS sessions, SUM(r.attended) AS total_attended, ROUND(AVG(r.attended) * 100, 1) AS avg_show_up_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY 1 ORDER BY 1 ASC;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"total_attended\", \"avg_show_up_pct\"], \"rows\": [[\"2026-07\", 2, 75, 83.3], [\"2026-08\", 5, 184, 81.8], [\"2026-09\", 4, 138, 76.7], [\"2026-10\", 5, 180, 80.0], [\"2026-11\", 4, 144, 80.0], [\"2026-12\", 1, 37, 82.2]], \"row_count\": 6, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT MIN(event_date), MAX(event_date) FROM events WHERE type='run_club';"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"MIN(event_date)\", \"MAX(event_date)\"], \"rows\": [[\"2026-07-18\", \"2026-12-05\"]], \"row_count\": 1, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, COUNT(r.rsvp_id) AS rsvps, SUM(r.attended) AS attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"rsvps\", \"attended\"], \"rows\": [[\"2026-07-18\", 45, 39], [\"2026-07-25\", 45, 36], [\"2026-08-01\", 45, 33], [\"2026-08-08\", 45, 38], [\"2026-08-15\", 45, 38], [\"2026-08-22\", 45, 38], [\"2026-08-29\", 45, 37], [\"2026-09-05\", 45, 32], [\"2026-09-12\", 45, 36], [\"2026-09-19\", 45, 35], [\"2026-09-26\", 45, 35], [\"2026-10-03\", 45, 35], [\"2026-10-10\", 45, 31], [\"2026-10-17\", 45, 37], [\"2026-10-24\", 45, 40], [\"2026-10-31\", 45, 37], [\"2026-11-07\", 45, 38], [\"2026-11-14\", 45, 34], [\"2026-11-"
+        }
+      ],
+      "seconds": 7.9,
+      "tokens": 24125
+    },
+    {
+      "id": "hard_runclub_trend",
+      "category": "hard_multi_step",
+      "question": "Has run club attendance been growing since it started?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "sql_matches",
+          "passed": true,
+          "detail": "a query matching /(?i)run_club|Saturday Run Club/"
+        },
+        {
+          "check": "judge",
+          "passed": true,
+          "detail": "The answer correctly states that run club attendance has remained stable rather than growing, matching the rubric requirements."
+        }
+      ],
+      "answer": "No, Saturday Run Club attendance has not been growing; it has remained stable since it started in July 2026. Across all 21 sessions held through December 5, 2026, the run club has consistently hit its RSVP cap of 45 RSVPs per session. Actual attendance has hovered tightly between 31 and 40 runners per week (averaging 36 runners per session, or a 72.2% fill rate against the 50-person capacity), with monthly average show-up rates ranging between 76.7% and 83.3%.",
+      "reported_sql": [
+        "SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct, e.capacity FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_id ORDER BY e.event_date ASC;",
+        "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(DISTINCT e.event_id) AS sessions, SUM(r.attended) AS total_attended, ROUND(AVG(r.attended) * 100, 1) AS avg_show_up_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY 1 ORDER BY 1;"
+      ],
+      "error": null,
+      "tool_calls": 8,
+      "failed_tool_calls": 0,
+      "calls": [
+        {
+          "tool": "list_tables",
+          "args": {},
+          "failed": false,
+          "result": "{\"tables\": [{\"name\": \"campaigns\", \"description\": \"Contains marketing campaigns with details on channels, budgets, actual spend, goals, and active dates.\", \"row_count\": 4}, {\"name\": \"social_posts\", \"description\": \"Tracks social media posts linked to campaigns, including engagement metrics like impressions, clicks, likes, shares, and comments.\", \"row_count\": 512}, {\"name\": \"events\", \"description\": \"Details hosted events such as pop-ups, parties, and run clubs linked to campaigns, including hosting"
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "events"
+          },
+          "failed": false,
+          "result": "{\"table\": \"events\", \"columns\": [{\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each event.\"}, {\"name\": \"campaign_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"campaigns.campaign_id\", \"description\": \"Foreign key referencing the associated campaign.\"}, {\"name\": \"name\", \"type\": \"TEXT\", \"nullable\": false, \"enum_values\": [\"Friday Night Sessions\", \"Grand Opening Party\", \"Pre-Opening Pop-Up #1\", \"Pre-Opening Pop-Up #2\", "
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "rsvps"
+          },
+          "failed": false,
+          "result": "{\"table\": \"rsvps\", \"columns\": [{\"name\": \"rsvp_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each RSVP record.\"}, {\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"events.event_id\", \"description\": \"Foreign key referencing the event being RSVP'd to.\"}, {\"name\": \"contact_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"contacts.contact_id\", \"description\": \"Foreign key referencing the contact making the RSVP.\"},"
+        },
+        {
+          "tool": "find_entity",
+          "args": {
+            "kind": "event",
+            "text": "run club"
+          },
+          "failed": false,
+          "result": "{\"matches\": [{\"value\": \"Saturday Run Club\", \"kind\": \"event\", \"column\": \"events.name\", \"score\": 1.0}, {\"value\": \"run_club\", \"kind\": \"event\", \"column\": \"events.type\", \"score\": 1.0}]}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct, e.capacity FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_id ORDER BY e.event_date ASC;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"total_rsvps\", \"total_attended\", \"show_up_pct\", \"capacity\"], \"rows\": [[\"2026-07-18\", 45, 39, 86.7, 50], [\"2026-07-25\", 45, 36, 80.0, 50], [\"2026-08-01\", 45, 33, 73.3, 50], [\"2026-08-08\", 45, 38, 84.4, 50], [\"2026-08-15\", 45, 38, 84.4, 50], [\"2026-08-22\", 45, 38, 84.4, 50], [\"2026-08-29\", 45, 37, 82.2, 50], [\"2026-09-05\", 45, 32, 71.1, 50], [\"2026-09-12\", 45, 36, 80.0, 50], [\"2026-09-19\", 45, 35, 77.8, 50], [\"2026-09-26\", 45, 35, 77.8, 50], [\"2026-10-03\", 45, 35, 77.8, "
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT SUM(capacity), SUM(total_attended) FROM (SELECT e.capacity, SUM(r.attended) AS total_attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_id);"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"SUM(capacity)\", \"SUM(total_attended)\"], \"rows\": [[1050, 758]], \"row_count\": 1, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(e.event_id) AS sessions, AVG(r.attended) * 100 AS avg_attendance_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY 1 ORDER BY 1;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"avg_attendance_pct\"], \"rows\": [[\"2026-07\", 90, 83.33333333333334], [\"2026-08\", 225, 81.77777777777779], [\"2026-09\", 180, 76.66666666666667], [\"2026-10\", 225, 80.0], [\"2026-11\", 180, 80.0], [\"2026-12\", 45, 82.22222222222221]], \"row_count\": 6, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(DISTINCT e.event_id) AS sessions, SUM(r.attended) AS total_attended, ROUND(AVG(r.attended) * 100, 1) AS avg_show_up_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY 1 ORDER BY 1;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"total_attended\", \"avg_show_up_pct\"], \"rows\": [[\"2026-07\", 2, 75, 83.3], [\"2026-08\", 5, 184, 81.8], [\"2026-09\", 4, 138, 76.7], [\"2026-10\", 5, 180, 80.0], [\"2026-11\", 4, 144, 80.0], [\"2026-12\", 1, 37, 82.2]], \"row_count\": 6, \"truncated\": false}"
+        }
+      ],
+      "seconds": 9.7,
+      "tokens": 29879
+    },
+    {
+      "id": "hard_runclub_trend",
+      "category": "hard_multi_step",
+      "question": "Has run club attendance been growing since it started?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "sql_matches",
+          "passed": true,
+          "detail": "a query matching /(?i)run_club|Saturday Run Club/"
+        },
+        {
+          "check": "judge",
+          "passed": true,
+          "detail": "The answer correctly states that attendance has remained consistently stable and steady rather than growing."
+        }
+      ],
+      "answer": "No, Saturday Run Club attendance has not grown; rather, it has remained consistently stable since its launch on July 18, 2026. Every session has consistently hit exactly 45 RSVPs out of a 50-person capacity (a 90.0% fill rate), and actual attendance has averaged between 34.5 and 37.5 participants per month (overall show-up rate of 79.5%), showing steady engagement rather than growth.",
+      "reported_sql": [
+        "SELECT e.event_date, COUNT(r.rsvp_id) AS rsvps, SUM(r.attended) AS attendees, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_date ORDER BY e.event_date;"
+      ],
+      "error": null,
+      "tool_calls": 10,
+      "failed_tool_calls": 0,
+      "calls": [
+        {
+          "tool": "list_tables",
+          "args": {},
+          "failed": false,
+          "result": "{\"tables\": [{\"name\": \"campaigns\", \"description\": \"Contains marketing campaigns with details on channels, budgets, actual spend, goals, and active dates.\", \"row_count\": 4}, {\"name\": \"social_posts\", \"description\": \"Tracks social media posts linked to campaigns, including engagement metrics like impressions, clicks, likes, shares, and comments.\", \"row_count\": 512}, {\"name\": \"events\", \"description\": \"Details hosted events such as pop-ups, parties, and run clubs linked to campaigns, including hosting"
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "events"
+          },
+          "failed": false,
+          "result": "{\"table\": \"events\", \"columns\": [{\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each event.\"}, {\"name\": \"campaign_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"campaigns.campaign_id\", \"description\": \"Foreign key referencing the associated campaign.\"}, {\"name\": \"name\", \"type\": \"TEXT\", \"nullable\": false, \"enum_values\": [\"Friday Night Sessions\", \"Grand Opening Party\", \"Pre-Opening Pop-Up #1\", \"Pre-Opening Pop-Up #2\", "
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "rsvps"
+          },
+          "failed": false,
+          "result": "{\"table\": \"rsvps\", \"columns\": [{\"name\": \"rsvp_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each RSVP record.\"}, {\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"events.event_id\", \"description\": \"Foreign key referencing the event being RSVP'd to.\"}, {\"name\": \"contact_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"contacts.contact_id\", \"description\": \"Foreign key referencing the contact making the RSVP.\"},"
+        },
+        {
+          "tool": "find_entity",
+          "args": {
+            "text": "run club",
+            "kind": "event"
+          },
+          "failed": false,
+          "result": "{\"matches\": [{\"value\": \"Saturday Run Club\", \"kind\": \"event\", \"column\": \"events.name\", \"score\": 1.0}, {\"value\": \"run_club\", \"kind\": \"event\", \"column\": \"events.type\", \"score\": 1.0}]}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, COUNT(r.rsvp_id) AS rsvps, SUM(r.attended) AS attendees, ROUND(100.0 * SUM(r.attended) / COUNT(r.rsvp_id), 1) AS show_up_pct FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_date ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"rsvps\", \"attendees\", \"show_up_pct\"], \"rows\": [[\"2026-07-18\", 45, 39, 86.7], [\"2026-07-25\", 45, 36, 80.0], [\"2026-08-01\", 45, 33, 73.3], [\"2026-08-08\", 45, 38, 84.4], [\"2026-08-15\", 45, 38, 84.4], [\"2026-08-22\", 45, 38, 84.4], [\"2026-08-29\", 45, 37, 82.2], [\"2026-09-05\", 45, 32, 71.1], [\"2026-09-12\", 45, 36, 80.0], [\"2026-09-19\", 45, 35, 77.8], [\"2026-09-26\", 45, 35, 77.8], [\"2026-10-03\", 45, 35, 77.8], [\"2026-10-10\", 45, 31, 68.9], [\"2026-10-17\", 45, 37, 82.2], [\"2026"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT capacity FROM events WHERE name = 'Saturday Run Club';"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"capacity\"], \"rows\": [[50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50], [50]], \"row_count\": 21, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT MIN(event_date), MAX(event_date), COUNT(*) FROM events WHERE name = 'Saturday Run Club';"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"MIN(event_date)\", \"MAX(event_date)\", \"COUNT(*)\"], \"rows\": [[\"2026-07-18\", \"2026-12-05\", 21]], \"row_count\": 1, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', event_date) AS month, COUNT(*) AS sessions, ROUND(AVG(rsvps), 1) AS avg_rsvps, ROUND(AVG(attendees), 1) AS avg_attendees FROM (SELECT e.event_date, COUNT(r.rsvp_id) AS rsvps, SUM(r.attended) AS attendees FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_date) GROUP BY month ORDER BY month;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"avg_rsvps\", \"avg_attendees\"], \"rows\": [[\"2026-07\", 2, 45.0, 37.5], [\"2026-08\", 5, 45.0, 36.8], [\"2026-09\", 4, 45.0, 34.5], [\"2026-10\", 5, 45.0, 36.0], [\"2026-11\", 4, 45.0, 36.0], [\"2026-12\", 1, 45.0, 37.0]], \"row_count\": 6, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT r.rsvp_at, COUNT(*) FROM rsvps r JOIN events e ON e.event_id = r.event_id WHERE e.name = 'SaturdayRun Club' GROUP BY r.rsvp_at;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"rsvp_at\", \"COUNT(*)\"], \"rows\": [], \"row_count\": 0, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, e.capacity, COUNT(r.rsvp_id) AS rsvps FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.name = 'Saturday Run Club' GROUP BY e.event_id;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"capacity\", \"rsvps\"], \"rows\": [[\"2026-07-18\", 50, 45], [\"2026-07-25\", 50, 45], [\"2026-08-01\", 50, 45], [\"2026-08-08\", 50, 45], [\"2026-08-15\", 50, 45], [\"2026-08-22\", 50, 45], [\"2026-08-29\", 50, 45], [\"2026-09-05\", 50, 45], [\"2026-09-12\", 50, 45], [\"2026-09-19\", 50, 45], [\"2026-09-26\", 50, 45], [\"2026-10-03\", 50, 45], [\"2026-10-10\", 50, 45], [\"2026-10-17\", 50, 45], [\"2026-10-24\", 50, 45], [\"2026-10-31\", 50, 45], [\"2026-11-07\", 50, 45], [\"2026-11-14\", 50, 45], [\"2026-11-"
+        }
+      ],
+      "seconds": 10.4,
+      "tokens": 37689
+    },
+    {
+      "id": "hard_runclub_trend",
+      "category": "hard_multi_step",
+      "question": "Has run club attendance been growing since it started?",
+      "passed": true,
+      "checks": [
+        {
+          "check": "sql_matches",
+          "passed": true,
+          "detail": "a query matching /(?i)run_club|Saturday Run Club/"
+        },
+        {
+          "check": "judge",
+          "passed": true,
+          "detail": "The answer correctly states that run club attendance has remained consistently steady rather than growing."
+        }
+      ],
+      "answer": "No, run club attendance has not been growing since it started; it has remained consistently steady. Every Saturday Run Club event since the first one on July 18, 2026, has reached maximum capacity with exactly 45 RSVPs (out of a 50-person capacity limit). Actual attendance has also remained steady, fluctuating between 31 and 40 attendees per week (averaging 36 to 38 attendees, or a show-up rate of roughly 80.0% overall across the months).",
+      "reported_sql": [
+        "SELECT e.event_date, e.name, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;",
+        "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(e.event_id) AS sessions, ROUND(AVG(r.attended) * 100.0, 1) AS avg_show_up_pct, SUM(r.attended) AS total_attended FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY 1 ORDER BY 1;"
+      ],
+      "error": null,
+      "tool_calls": 10,
+      "failed_tool_calls": 0,
+      "calls": [
+        {
+          "tool": "list_tables",
+          "args": {},
+          "failed": false,
+          "result": "{\"tables\": [{\"name\": \"campaigns\", \"description\": \"Contains marketing campaigns with details on channels, budgets, actual spend, goals, and active dates.\", \"row_count\": 4}, {\"name\": \"social_posts\", \"description\": \"Tracks social media posts linked to campaigns, including engagement metrics like impressions, clicks, likes, shares, and comments.\", \"row_count\": 512}, {\"name\": \"events\", \"description\": \"Details hosted events such as pop-ups, parties, and run clubs linked to campaigns, including hosting"
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "events"
+          },
+          "failed": false,
+          "result": "{\"table\": \"events\", \"columns\": [{\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each event.\"}, {\"name\": \"campaign_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"campaigns.campaign_id\", \"description\": \"Foreign key referencing the associated campaign.\"}, {\"name\": \"name\", \"type\": \"TEXT\", \"nullable\": false, \"enum_values\": [\"Friday Night Sessions\", \"Grand Opening Party\", \"Pre-Opening Pop-Up #1\", \"Pre-Opening Pop-Up #2\", "
+        },
+        {
+          "tool": "describe_table",
+          "args": {
+            "table": "rsvps"
+          },
+          "failed": false,
+          "result": "{\"table\": \"rsvps\", \"columns\": [{\"name\": \"rsvp_id\", \"type\": \"INTEGER\", \"nullable\": false, \"primary_key\": true, \"description\": \"Unique identifier for each RSVP record.\"}, {\"name\": \"event_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"events.event_id\", \"description\": \"Foreign key referencing the event being RSVP'd to.\"}, {\"name\": \"contact_id\", \"type\": \"INTEGER\", \"nullable\": false, \"references\": \"contacts.contact_id\", \"description\": \"Foreign key referencing the contact making the RSVP.\"},"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, e.name, COUNT(r.rsvp_id) AS total_rsvps, SUM(r.attended) AS total_attended FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"name\", \"total_rsvps\", \"total_attended\"], \"rows\": [[\"2026-07-18\", \"Saturday Run Club\", 45, 39], [\"2026-07-25\", \"Saturday Run Club\", 45, 36], [\"2026-08-01\", \"Saturday Run Club\", 45, 33], [\"2026-08-08\", \"Saturday Run Club\", 45, 38], [\"2026-08-15\", \"Saturday Run Club\", 45, 38], [\"2026-08-22\", \"Saturday Run Club\", 45, 38], [\"2026-08-29\", \"Saturday Run Club\", 45, 37], [\"2026-09-05\", \"Saturday Run Club\", 45, 32], [\"2026-09-12\", \"Saturday Run Club\", 45, 36], [\"2026-09-19\", \"S"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.capacity FROM events e WHERE e.type = 'run_club' LIMIT 1;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"capacity\"], \"rows\": [[50]], \"row_count\": 1, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, e.capacity, COUNT(r.rsvp_id) AS rsvps FROM events e LEFT JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"capacity\", \"rsvps\"], \"rows\": [[\"2026-07-18\", 50, 45], [\"2026-07-25\", 50, 45], [\"2026-08-01\", 50, 45], [\"2026-08-08\", 50, 45], [\"2026-08-15\", 50, 45], [\"2026-08-22\", 50, 45], [\"2026-08-29\", 50, 45], [\"2026-09-05\", 50, 45], [\"2026-09-12\", 50, 45], [\"2026-09-19\", 50, 45], [\"2026-09-26\", 50, 45], [\"2026-10-03\", 50, 45], [\"2026-10-10\", 50, 45], [\"2026-10-17\", 50, 45], [\"2026-10-24\", 50, 45], [\"2026-10-31\", 50, 45], [\"2026-11-07\", 50, 45], [\"2026-11-14\", 50, 45], [\"2026-11-"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT strftime('%Y-%m', e.event_date) AS month, COUNT(e.event_id) AS sessions, ROUND(AVG(r.attended), 3) AS avg_show_up_rate, ROUND(AVG(r.attended) * 100.0, 1) AS avg_show_up_pct, SUM(r.attended) AS total_attended FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY 1 ORDER BY 1;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"month\", \"sessions\", \"avg_show_up_rate\", \"avg_show_up_pct\", \"total_attended\"], \"rows\": [[\"2026-07\", 90, 0.833, 83.3, 75], [\"2026-08\", 225, 0.818, 81.8, 184], [\"2026-09\", 180, 0.767, 76.7, 138], [\"2026-10\", 225, 0.8, 80.0, 180], [\"2026-11\", 180, 0.8, 80.0, 144], [\"2026-12\", 45, 0.822, 82.2, 37]], \"row_count\": 6, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, SUM(r.attended) * 100.0 / COUNT(r.rsvp_id) AS show_up_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"show_up_pct\"], \"rows\": [], \"row_count\": 0, \"truncated\": false}"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, SUM(r.attended) * 100.0 / COUNT(r.rsvp_id) AS show_up_pct FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"show_up_pct\"], \"rows\": [[\"2026-07-18\", 86.66666666666667], [\"2026-07-25\", 80.0], [\"2026-08-01\", 73.33333333333333], [\"2026-08-08\", 84.44444444444444], [\"2026-08-15\", 84.44444444444444], [\"2026-08-22\", 84.44444444444444], [\"2026-08-29\", 82.22222222222223], [\"2026-09-05\", 71.11111111111111], [\"2026-09-12\", 80.0], [\"2026-09-19\", 77.77777777777777], [\"2026-09-26\", 77.77777777777777], [\"2026-10-03\", 77.77777777777777], [\"2026-10-10\", 68.88888888888889], [\"2026-10-17\", 82.2"
+        },
+        {
+          "tool": "run_sql",
+          "args": {
+            "query": "SELECT e.event_date, COUNT(r.rsvp_id) AS rsvps FROM events e JOIN rsvps r ON r.event_id = e.event_id WHERE e.type = 'run_club' GROUP BY e.event_id ORDER BY e.event_date;"
+          },
+          "failed": false,
+          "result": "{\"columns\": [\"event_date\", \"rsvps\"], \"rows\": [[\"2026-07-18\", 45], [\"2026-07-25\", 45], [\"2026-08-01\", 45], [\"2026-08-08\", 45], [\"2026-08-15\", 45], [\"2026-08-22\", 45], [\"2026-08-29\", 45], [\"2026-09-05\", 45], [\"2026-09-12\", 45], [\"2026-09-19\", 45], [\"2026-09-26\", 45], [\"2026-10-03\", 45], [\"2026-10-10\", 45], [\"2026-10-17\", 45], [\"2026-10-24\", 45], [\"2026-10-31\", 45], [\"2026-11-07\", 45], [\"2026-11-14\", 45], [\"2026-11-21\", 45], [\"2026-11-28\", 45], [\"2026-12-05\", 45]], \"row_count\": 21, \"truncated\": fal"
+        }
+      ],
+      "seconds": 9.5,
+      "tokens": 38405
+    }
+  ]
+}
