@@ -40,6 +40,28 @@ There is a small hand-off agent that takes previous answers from an agent for th
 
 
 ## Token cost
+We estimate token costs by running each of the different tasks in Vertex AI with caching turned off. We use Gemini 3.5 Flash-Lite global endpoints pricing rates (https://cloud.google.com/model-garden/pricing) of $0.30 per million input tokens and $2.50 per million output tokens.
+
+The following table contains averages over 10 runs each. 
+
+| Request | Agents involved | Tokens | Time | Cost |
+|---|---|---|---|---|
+| Data question | Insights Analyst | ~16k | ~6 s | ~0.5–0.8¢ |
+| Research question | Customer Researcher | ~6k | ~6 s | ~0.5¢ |
+| Post request | Content Studio (writer + critic) | ~13k | ~5 s | ~0.7¢ |
+| Research + post | Router, Customer Researcher, Content Studio | ~20k | ~13 s | ~1.2¢ |
+| Data + post | Router, Insights Analyst, Content Studio | ~25k | ~11 s | ~1.0¢ |
+| Data + research + post | Router, Insights Analyst, Customer Researcher, Content Studio | ~35k | ~21 s | ~1.6¢ |
+
+### What drives up the cost:
+- Difficult data questions can take many tool calls
+- Drafts that need extra writing and critic rounds
+- Long research answers with several quotes
+
+### Cost controls that are in place:
+- Turn limits: Insights stops after 15 turns and tries to answer from results gathered so far. The router gets two turns to plan, and one each to hand off results and combine the answer.
+- Drafts: Content Studio creates three post drafts by default; this can be set to one to five to reduce costs
+- Caching: Exact Content Studio calls and research embeddings and reranking results are cached to prevent repeat charges for the same calls.
 
 
 ## Metrics
