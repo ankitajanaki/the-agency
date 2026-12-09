@@ -1,10 +1,12 @@
 # The Agency
 
+### *An agentic marketing platform*
+
 **Live app: https://the-agency-git-629884666121.europe-west1.run.app/**
 
-The Agency is a small marketing team made of agents, built for the owner of a local business who doesn't have a marketing person. You ask it a question or give it a brief, and it works out who on the team should handle it: an analyst who queries your marketing data, a researcher who reads what customers have said, or a content studio that writes social posts. Nothing gets posted until a person approves it.
+The Agency is a small marketing team made of agents, built for owners of local businesses or small startups who don't have an in-house or external marketing team. As a user, you can ask it a question or give it a brief, and it works out who on the "team" should handle it: an analyst who queries your marketing data, a researcher who reads what customers have said, or a content studio (specialist) that drafts social media posts. However, nothing gets posted until a person approves it. As in-person events and pop-ups gain more traction, we wanted a way for businesses to feature and curate such experiences.
 
-The demo client is MarketMind Coffee, a made-up coffee shop in New York that opened on July 10, 2026. Its big weekly event is the Saturday Run Club (a 5K from the shop at 8am) and its second is Friday Night Sessions, a DJ night. The data runs to December 6, and the app treats December 8 as "today", so "this Saturday" means Saturday, December 12 (run leader Maya Chen).
+The demo client is MarketMind Coffee, a fictional coffee shop in New York that opened on July 10, 2026. Their big weekly event is a Saturday Run Club (a 5K from the shop at 8am), and its second is Friday Night Sessions, a DJ night. The data runs to December 6, and the app treats December 8 as "today", so "this Saturday" means Saturday, December 12.
 
 ## How it fits together
 
@@ -110,8 +112,8 @@ uv run agency/insights/build_mappings.py      # data/marketing_mappings.json
 uv run scripts/build_research_index.py        # data/research/index/
 ```
 
-There's also a command line: `uv run -m agency "Which campaign brought the most repeat visits?"`
+There's also a command line approach: `uv run -m agency "Which campaign brought the most repeat visits?"`
 
 ## Deployment
 
-Cloud Run (europe-west1) builds and deploys from the `main` branch of this repo through a Cloud Build trigger, using Google's Python buildpack. `.python-version` pins Python 3.13, which the buildpack needs.
+Cloud Run (europe-west1) builds and deploys from the `main` branch of this repo through a Cloud Build trigger, using Google's Python buildpack. `.python-version` pins Python 3.13, which the buildpack needs given our package versions and setup.
