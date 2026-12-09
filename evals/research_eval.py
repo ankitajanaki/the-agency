@@ -77,9 +77,11 @@ def main():
 
     reranker = config.RERANKER if "hybrid_rerank" in a.modes else "-"
     header = f"| Variant | recall@5 | MRR | " + " | ".join(f"recall@5 {c}" for c in cats) + " |"
+    # Built outside the f-string below: reusing ' quotes inside a nested f-string needs Python 3.12+.
+    per_cat = ", ".join(f"{c}: {sum(g['category'] == c for g in gold)}" for c in cats)
     lines = [
         "# Customer Researcher: retrieval eval", "",
-        f"Run {datetime.now():%Y-%m-%d %H:%M} · {len(gold)} questions ({', '.join(f'{c}: {sum(g['category'] == c for g in gold)}' for c in cats)})",
+        f"Run {datetime.now():%Y-%m-%d %H:%M} · {len(gold)} questions ({per_cat})",
         f"Embeddings: {config.EMBED_MODEL} ({config.EMBED_DIM}d) · Reranker: {reranker} "
         f"(top {config.RERANK_K} fused chunks) · LLM: {config.LLM_MODEL}", "",
         header, "|" + "---|" * (3 + len(cats)),

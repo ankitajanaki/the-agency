@@ -38,6 +38,7 @@ AgentName = Literal["insights", "research", "content"]
 
 AGENT_LABELS = {"insights": "Insights Analyst", "research": "Customer Researcher", "content": "Content Studio"}
 HISTORY_ITEMS = 12  # how many earlier messages (user and assistant) the planner sees
+MAX_KEY_FACTS = 3  # facts handed to a later step; the headline numbers, not a whole breakdown
 
 
 # --- 1. Plan ---
@@ -187,7 +188,9 @@ key_facts: the facts from the earlier results that the next step needs, each one
 specific, with its number or name exactly as the results give it. Each fact must say what its
 number counts, and related numbers stay together in one fact so neither can be misread: "117
 people came, out of 150 who RSVP'd", not "117 attendees" and "150 RSVPs" as separate facts. Only facts that serve the sub-question: for a post celebrating the best-attended event,
-the event, its date and its attendance, not every other number. Take key_facts only from
+the event, its date and its attendance, not every other number. Give at most 3 key_facts, the
+headline totals first. Never one fact per row of a breakdown (each week, each date): a single
+social post can't carry them all. Take key_facts only from
 database results (numbers, names, dates), never from customer research: its themes and quotes are
 passed on separately. In the sub-question, name research themes in a few words.
 """
@@ -224,7 +227,8 @@ async def _fill_in(sub_question: str, earlier: list[StepResult]) -> HandOff:
         words = _words(fact)
         if words and len(words & database) > 0 and len(words & database) >= len(words & research_):
             kept.append(fact)
-    return handoff.model_copy(update={"key_facts": kept})
+    # The Content Studio flags any key point a draft leaves out, so a long list sinks every draft.
+    return handoff.model_copy(update={"key_facts": kept[:MAX_KEY_FACTS]})
 
 
 def _words(text: str) -> set[str]:
@@ -242,9 +246,12 @@ def _brief(r: StepResult) -> str:
 
 
 async def _run_insights(question: str):
-    output = (await run_insights(question)).final_output
+    result = await run_insights(question)
+    output = result.final_output
     if isinstance(output, InsightsAnswer):
-        return output, json.dumps({"answer": output.answer, "sql": output.sql})
+        # ran_out_of_turns: the answer came from the turn-limit fallback (the web page flags it).
+        ran_out = bool((result.context_wrapper.context or {}).get("ran_out_of_turns"))
+        return output, json.dumps({"answer": output.answer, "sql": output.sql, "ran_out_of_turns": ran_out})
     return None, str(output)
 
 
@@ -273,6 +280,17 @@ async def run_plan(plan: RoutePlan, on_step=None) -> list[StepResult]:
             uses |= {r.step for r in results if r.agent == "research"}
         earlier = [r for r in results if r.step in uses and r.ok]
         question, key_facts = step.sub_question, []
+        # A step that needs an earlier step's answer can't run without it: its sub-question still
+        # says "our best-attended event" or "{result_1}". Report it as skipped instead.
+        failed = [n for n in step.uses_results_from if any(r.step == n and not r.ok for r in results)]
+        if failed:
+            message = (f"The {AGENT_LABELS[step.agent]} step was skipped: it needs step "
+                       f"{', '.join(map(str, failed))}, which failed.")
+            result = StepResult(i, step.agent, question, json.dumps({"status": "error", "message": message}), ok=False)
+            results.append(result)
+            if on_step:
+                on_step(result)
+            continue
         try:
             # Earlier answers are written into the sub-question, and their key facts picked out.
             # Research also reaches the studio as structured themes, quotes included (below).

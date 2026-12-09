@@ -9,7 +9,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from .config import CORPUS_PATH
+from .config import CORPUS_PATH, UPLOADS_PATH
 
 META_FIELDS = ("doc_id", "doc_type", "date", "city", "neighborhood", "event_id", "campaign_id", "title", "rating")
 
@@ -29,8 +29,14 @@ class Chunk:
 
 
 def load_documents(path=CORPUS_PATH) -> list[dict]:
-    with open(path) as f:
-        return [json.loads(line) for line in f if line.strip()]
+    """The corpus, followed by any documents uploaded from the web console (only for the default
+    path, so evals that pass their own corpus path aren't affected)."""
+    paths = [path] + ([UPLOADS_PATH] if path == CORPUS_PATH and UPLOADS_PATH.exists() else [])
+    docs = []
+    for p in paths:
+        with open(p) as f:
+            docs += [json.loads(line) for line in f if line.strip()]
+    return docs
 
 
 def split_interview(text: str) -> list[str]:
