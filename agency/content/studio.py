@@ -119,8 +119,11 @@ def themes_from(research) -> list[ResearchTheme]:
         if isinstance(t, str):
             out.append(ResearchTheme(theme=t))
         else:
-            t = dict(t)
-            t["quotes"] = [ResearchQuote(**q) for q in t.get("quotes", []) if q.get("quote") and q.get("doc_id")]
+            # The router hands over the researcher's Theme objects, a JSON caller sends dicts:
+            # turn either into plain dicts, quotes included.
+            t = t.model_dump() if hasattr(t, "model_dump") else dict(t)
+            quotes = [q.model_dump() if hasattr(q, "model_dump") else dict(q) for q in t.get("quotes") or []]
+            t["quotes"] = [ResearchQuote(quote=q["quote"], doc_id=q["doc_id"]) for q in quotes if q.get("quote") and q.get("doc_id")]
             out.append(ResearchTheme(**{k: v for k, v in t.items() if k in ResearchTheme.model_fields}))
     return out
 
