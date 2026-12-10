@@ -1,6 +1,7 @@
 ## User story
 As a small business owner or early-stage startup founder, I want to be able to develop marketing materials, evaluate performance of various marketing campaigns, curate and tailor future events, and understand feedback from users and customers without hiring an in-house or external marketing team to gain visibility, grow, and boost engagement.
 
+
 ## Design
 The Agency is broken down into several components. There are three key specialist agents, namely, the insights analyst, the customer researcher, and the content studio strategist.  Beyond these specialists, there is a key orchestrator agent that plans and routes requests to the appropriate agents in the appropriate order such that a cohesive output response can be produced.
 
@@ -34,13 +35,44 @@ The orchestration is featured in the router planner agent, which reads a request
 ### Hand-Offs and Interactions
 There is a small hand-off agent that takes previous answers from an agent for the following steps for the other agents. For example, there are placeholder values throughout the next step questions that look like {highest_attended_event}, which get filled later with the actual database values like {Grand Opening}. The dependencies and order of agent calls is known by the orchestrator agent.
 
+
 ## Evaluation
 
 
 ## Token cost
+ To estimate costs, we ran each type of task 10 times on Vertex AI with caching turned off and then averaged the results. We used the Gemini 3.5 Flash-Lite model which is priced at $0.30 per million input tokens and $2.50 per million output tokens (https://cloud.google.com/model-garden/pricing).
+
+ This table shows the average cost broken down by task.
+
+
+| Task | Example question | Agents used | Input Tokens | Output Tokens | Model Calls | Time (secs) | Cost (cents) |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Marketing Data | “Which social platform gets the most views?” | Insights Analyst | 13.4k | 0.3k | 5 | 6.5 | 0.5 |
+| Customer Research | “What do runners say about the pace of the Saturday Run Club?” | Customer Researcher | 4.3k | 1.4k | 2 | 5.6 | 0.5 |
+| Social Media Post | “Write an Instagram post promoting this Friday Night Session” | Content Studio | 10.4k | 1.1k | 3.5 | 4.4 | 0.6 |
+| Research + Social Media Post | “What do customers say about our espresso? Let's use it to write a TikTok caption.” | Router, Customer Researcher, Content Studio | 20.2k | 2.8k | 8 | 15.2 | 1.3 |
+| Data + Social Media Post | “Which event had the highest attendance? Let's write an Instagram post about it.” | Router, Insights Analyst, Content Studio | 37.5k | 2.2k | 14 | 20.9 | 1.7 |
+| Data + Research + Social Media Post | “What was our best-performing TikTok post, what do customers say about mobile ordering, and draft a TikTok caption promoting mobile order.” | Router, Insights Analyst, Customer Researcher, Content Studio | 40.8k | 3.4k | 15 | 29.3 | 2.1 |
 
 
 ## Metrics
+A marketing app like ours could charge businesses a monthly subscription. Our main goal is to get more businesses using The Agency, create repeating customers and attract new ones. We would track how many businesses sign up, how many use it each month, and how many return.
+
+Then we can break down usage by business to see which agents they use and whether the app is working for them.
+
+We would want to track 4 key elements including Usage, Quality, Reliability and Safety.
+
+### Usage
+What agents are being used more frequently, how many active business do we have on the platform?
+
+### Quality
+Are recommendations and answers supported by the data? For draft posts, are businesses approving them, editing them or rejecting them?
+
+### Reliability
+Do tasks and requests complete, or are there errors and timeouts? How long do people have to wait?
+
+### Safety
+Is private and senstive customer information being revealed? Have any guardrails failed?
 
 
 ## Risks
