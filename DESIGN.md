@@ -40,31 +40,40 @@ There is a small hand-off agent that takes previous answers from an agent for th
 
 
 ## Token cost
-We estimate token costs by running each of the different tasks in Vertex AI with caching turned off. We use Gemini 3.5 Flash-Lite global endpoints pricing rates (https://cloud.google.com/model-garden/pricing) of $0.30 per million input tokens and $2.50 per million output tokens.
+ To estimate costs, we ran each type of task 10 times on Vertex AI with caching turned off and then averaged the results. We used the Gemini 3.5 Flash-Lite model which is priced at $0.30 per million input tokens and $2.50 per million output tokens (https://cloud.google.com/model-garden/pricing).
 
-The following table contains averages over 10 runs each. 
+ This table shows the average cost broken down by task.
 
-| Request | Agents involved | Tokens | Time | Cost |
-|---|---|---|---|---|
-| Data question | Insights Analyst | ~16k | ~6 s | ~0.5–0.8¢ |
-| Research question | Customer Researcher | ~6k | ~6 s | ~0.5¢ |
-| Post request | Content Studio (writer + critic) | ~13k | ~5 s | ~0.7¢ |
-| Research + post | Router, Customer Researcher, Content Studio | ~20k | ~13 s | ~1.2¢ |
-| Data + post | Router, Insights Analyst, Content Studio | ~25k | ~11 s | ~1.0¢ |
-| Data + research + post | Router, Insights Analyst, Customer Researcher, Content Studio | ~35k | ~21 s | ~1.6¢ |
 
-### What drives up the cost:
-- Difficult data questions can take many tool calls
-- Drafts that need extra writing and critic rounds
-- Long research answers with several quotes
-
-### Cost controls that are in place:
-- Turn limits: Insights stops after 15 turns and tries to answer from results gathered so far. The router gets two turns to plan, and one each to hand off results and combine the answer.
-- Drafts: Content Studio creates three post drafts by default; this can be set to one to five to reduce costs
-- Caching: Exact Content Studio calls and research embeddings and reranking results are cached to prevent repeat charges for the same calls.
+| Task | Example question | Agents used | Input Tokens | Output Tokens | Model Calls | Time (secs) | Cost (cents) |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Marketing Data | “Which social platform gets the most views?” | Insights Analyst | 13.4k | 0.3k | 5 | 6.5 | 0.5 |
+| Customer Research | “What do runners say about the pace of the Saturday Run Club?” | Customer Researcher | 4.3k | 1.4k | 2 | 5.6 | 0.5 |
+| Social Media Post | “Write an Instagram post promoting this Friday Night Session” | Content Studio | 10.4k | 1.1k | 3.5 | 4.4 | 0.6 |
+| Research + Social Media Post | “What do customers say about our espresso? Let's use it to write a TikTok caption.” | Router, Customer Researcher, Content Studio | 20.2k | 2.8k | 8 | 15.2 | 1.3 |
+| Data + Social Media Post | “Which event had the highest attendance? Let's write an Instagram post about it.” | Router, Insights Analyst, Content Studio | 37.5k | 2.2k | 14 | 20.9 | 1.7 |
+| Data + Research + Social Media Post | “What was our best-performing TikTok post, what do customers say about mobile ordering, and draft a TikTok caption promoting mobile order.” | Router, Insights Analyst, Customer Researcher, Content Studio | 40.8k | 3.4k | 15 | 29.3 | 2.1 |
 
 
 ## Metrics
+
+A marketing app like ours could charge businesses a monthly subscription. Our main goal is to get more businesses using The Agency, create repeating customers and attract new ones. We would track how many businesses sign up, how many use it each month, and how many return.
+
+Then we can break down usage by business to see which agents they use and whether the app is working for them.
+
+We would want to track 4 key elements including Usage, Quality, Reliability and Safety.
+
+### Usage
+What agents are being used more frequently, how many active business do we have on the platform?
+
+### Quality
+Are recommendations and answers supported by the data? For draft posts, are businesses approving them, editing them or rejecting them?
+
+### Reliability
+Do tasks and requests complete, or are there errors and timeouts? How long do people have to wait?
+
+### Safety
+Is private and senstive customer information being revealed? Have any guardrails failed?
 
 
 ## Risks
