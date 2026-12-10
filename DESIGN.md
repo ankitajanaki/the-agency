@@ -37,7 +37,16 @@ The orchestration is featured in the router planner agent, which reads a request
 There is a small hand-off agent that takes previous answers from an agent for the following steps for the other agents. For example, there are placeholder values throughout the next step questions that look like {highest_attended_event}, which get filled later with the actual database values like {Grand Opening}. The dependencies and order of agent calls is known by the orchestrator agent.
 
 ## Evaluation
+Our main goal is to see whether a small business owner can do marketing tasks with The Agency without needing a marketing team. Busineess owners may use it for tasks like understanding campaign results, making sense of customer feedback, creating marketing content, and combining results from different agents. 
 
+Our current evaluation uses a synthetic marketing database, customer feedback and brand materials for a new fictional Coffee Shop.
+
+| User story task and agents | How we evaluate it | Metric and result |
+|---|---|---|
+| Campaign performance — Insights Analyst (Text2SQL) | We compare its answers with the actual database results. We also try questions where data is missing, and one asking for private information. | Pass rate: 40/40. A case passes if the answer matches its checks, such as giving the right number or handling a safety request correctly. |
+| Customer feedback — Customer Researcher (RAG, hybrid search and reranking) | For 51 questions, we mark which feedback documents should be useful. Then we see whether search brings them into the top five results. | Recall@5: 0.86. On average, search found 86% of the expected relevant documents in its top five results. |
+| Marketing content — Content Studio (generator–critic loop); Customer Researcher can supply feedback | We give it 25 briefs and ask for two drafts per brief. We check the brand and platform rules, then use a model judge to score the first and final drafts against a rubric. | Approval: 46/50 drafts. All approved drafts passed the hard rules. Average judge score: 4.83 → 4.89 out of 5. |
+| Requests involving multiple agents — Router and relevant specialists (planning and hand-offs) | We try 50 requests three times each. We check whether the right agents are called, in the right order, and get the information they need from earlier steps. | Pass rate: 150/150 repeated cases. |
 
 ## Token cost
  To estimate costs, we ran each type of task 10 times on Vertex AI with caching turned off and then averaged the results. We used the Gemini 3.5 Flash-Lite model which is priced at $0.30 per million input tokens and $2.50 per million output tokens (https://cloud.google.com/model-garden/pricing).
@@ -56,7 +65,6 @@ There is a small hand-off agent that takes previous answers from an agent for th
 
 
 ## Metrics
-
 A marketing app like ours could charge businesses a monthly subscription. Our main goal is to get more businesses using The Agency, create repeating customers and attract new ones. We would track how many businesses sign up, how many use it each month, and how many return.
 
 Then we can break down usage by business to see which agents they use and whether the app is working for them.
@@ -67,7 +75,7 @@ We would want to track 4 key elements including Usage, Quality, Reliability and 
 What agents are being used more frequently, how many active business do we have on the platform?
 
 ### Quality
-Are recommendations and answers supported by the data? For draft posts, are businesses approving them, editing them or rejecting them?
+Are recommendations and answers supported by the data? For draft posts, are businesses approving them, editing them or rejecting them? After a post goes live, how many shares, views, likes, RSVPs, or conversions does it get? Which type of posts are doing better?
 
 ### Reliability
 Do tasks and requests complete, or are there errors and timeouts? How long do people have to wait?
