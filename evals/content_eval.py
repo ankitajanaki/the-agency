@@ -43,14 +43,18 @@ def research_for(key):
     return themes_from(FIXTURES[key]) if key else []
 
 
+def example_posts() -> list[tuple[dict, Brief]]:
+    """Each post in data/brand/example_posts.jsonl, with the brief it is checked against."""
+    posts = [json.loads(line) for line in (config.BRAND_DIR / "example_posts.jsonl").read_text().splitlines()]
+    return [(e, Brief(platform=e["platform"], event_id=e["event_id"], as_of=e["as_of"],
+                      research_themes=research_for(e["research"]), key_points=e.get("key_points", []))) for e in posts]
+
+
 # --- 1. rule checker ---
 
 def eval_rules():
     rows, tp, fp, fn = [], 0, 0, 0
-    for line in (config.BRAND_DIR / "example_posts.jsonl").read_text().splitlines():
-        e = json.loads(line)
-        b = Brief(platform=e["platform"], event_id=e["event_id"], as_of=e["as_of"], research_themes=research_for(e["research"]),
-                  key_points=e.get("key_points", []))
+    for e, b in example_posts():
         got = {v.rule for v in rules.errors(rules.check(e["text"], b, "alt text"))}
         exp = set(e["expect"])
         tp += len(got & exp); fp += len(got - exp); fn += len(exp - got)
@@ -70,16 +74,13 @@ def eval_rules():
 # --- 2. critic calibration ---
 
 def eval_critic():
-    lines = [json.loads(l) for l in (config.BRAND_DIR / "example_posts.jsonl").read_text().splitlines()]
-
-    def score(e):
-        b = Brief(platform=e["platform"], event_id=e["event_id"], as_of=e["as_of"], research_themes=research_for(e["research"]),
-                  key_points=e.get("key_points", []))
+    def score(post):
+        e, b = post
         s = critic.critique(b, e["text"], rules.check(e["text"], b, "alt text"))
         return e["id"], e["label"], statistics.mean(x.score for x in s)
 
     with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(score, lines))
+        res = list(ex.map(score, example_posts()))
     g = [m for _, l, m in res if l == "good"]
     bd = [m for _, l, m in res if l == "bad"]
     return {"good_mean": round(statistics.mean(g), 2), "bad_mean": round(statistics.mean(bd), 2),
@@ -138,7 +139,7 @@ def eval_loop(n_drafts: int, limit: int | None, workers: int):
         r = run(b, save=False)
         rows = []
         for d in r.drafts:
-            first, final = d.history[0], next(v for v in reversed(d.history) if v.text == d.text)
+            first, final = d.history[0], d.final
             rows.append({
                 "brief": bid, "draft": d.draft_id, "platform": b.platform, "status": d.status,
                 "revisions": len(d.history) - 1,

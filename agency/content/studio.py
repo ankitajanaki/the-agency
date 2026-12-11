@@ -202,8 +202,7 @@ def _confidence(drafts: list[Draft]) -> float:
     if not drafts:
         return 0.0
     passed = sum(d.status == "passed" for d in drafts) / len(drafts)
-    finals = [next(v for v in reversed(d.history) if v.text == d.text) for d in drafts]
-    quality = sum(v.min_score for v in finals) / (5 * len(finals))
+    quality = sum(d.final.min_score for d in drafts) / (5 * len(drafts))
     return round(0.5 * passed + 0.5 * quality, 2)
 
 
@@ -226,8 +225,7 @@ def _answer(brief: Brief, drafts: list[Draft], run_id: str) -> str:
             + f". {n_pass} of {len(drafts)} passed every brand rule and scored 4 or higher on every rubric item.")
     parts = [head]
     for d in drafts:
-        final = next(v for v in reversed(d.history) if v.text == d.text)
-        first = d.history[0]
+        first, final = d.history[0], d.final
         scores = ", ".join(f"{s.item} {s.score}" for s in final.scores)
         note = "" if d.status == "passed" else "  Needs a human edit: " + "; ".join(
             [v.message for v in final.errors] + [f"{s.item}: {s.fix or s.reason}" for s in final.scores if s.score < config.PASS_SCORE])

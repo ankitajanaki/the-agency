@@ -55,8 +55,8 @@ def system() -> str:
     return SYSTEM.format(docs=brand.brand_docs_text())
 
 
-def generate(brief: Brief, n: int | None = None) -> list[_Draft]:
-    n = n or brief.n_drafts
+def generate(brief: Brief) -> list[_Draft]:
+    n = brief.n_drafts
     prompt = (f"{brief_block(brief)}\n\nWrite {n} distinct drafts for this brief. Give each a different angle "
               f"(for example the host and the route or the music, the coffee and the people, what guests told us). "
               f"Each must stand on its own and meet every rule.")

@@ -46,7 +46,7 @@ r.themes        # list[Theme]: theme, summary, mentions, quotes[{quote, doc_id}]
 r.filters_applied
 ```
 
-`AgentRequest` / `AgentResponse` are pydantic models in `agency/research/schema.py`. If the other agents return the same `answer / sources / confidence` shape, the router can treat them all alike. The router (`agency/router.py`) calls `research(question)` directly as the Customer Researcher step of a plan, and hands `r.themes` to a later Content Studio step as structured data.
+`Filters` and `AgentResponse` are pydantic models in `agency/research/schema.py`. If the other agents return the same `answer / sources / confidence` shape, the router can treat them all alike. The router (`agency/router.py`) calls `research(question)` directly as the Customer Researcher step of a plan, and hands `r.themes` to a later Content Studio step as structured data.
 
 If no filters are passed, the researcher matches event and campaign names in the question ("at our grand opening" becomes `campaign_id=["CMP-02"]`, "the opening party" becomes `event_id=["EVT-004"]`, "the run club" becomes `campaign_id=["CMP-03"]`, "the Halloween run" becomes `event_id=["EVT-020"]`), using the aliases in `data/events.json`. A series name that many events share ("Saturday Run Club", "Friday Night Sessions") maps to its campaign, not to every event. If that leaves fewer than 3 results it searches without the filter. Pass `auto_filters=False` to turn this off.
 

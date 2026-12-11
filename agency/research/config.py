@@ -14,7 +14,7 @@ CORPUS_PATH = DATA_DIR / "research" / "corpus.jsonl"
 # Documents people add from the web console (app.py), git-ignored. Searched with the corpus.
 UPLOADS_PATH = DATA_DIR / "research" / "uploads.jsonl"
 EVENTS_PATH = DATA_DIR / "events.json"
-INDEX_DIR = DATA_DIR / "research" / "index"  # built by scripts/build_research_index.py, git-ignored
+INDEX_DIR = DATA_DIR / "research" / "index"  # built by scripts/build_research_index.py
 CACHE_DIR = DATA_DIR / "research" / "cache"  # model-call cache (query embeddings, rerank scores)
 
 PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")  # falls back to the gcloud ADC project

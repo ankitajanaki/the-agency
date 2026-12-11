@@ -10,24 +10,22 @@ already shows its data, plus the multi-agent Assistant:
                        draft posts (optionally with a photo) and approve them
   Assistant            the router (plan, run, combine) across all three, with each step shown
 
-The client and its sample briefs come from data/ui.json, its campaigns and upcoming events from
-data/events.json, so the page works for any client. Landing data and uploads: agency/console.py.
+The client and its sample briefs come from data/ui.json, its events from data/events.json, so the page works for any client. Landing data and uploads: agency/console.py.
 
     uv run app.py    # then open http://localhost:8000
 
 Needs the marketing database and its mappings (see README), and gcloud credentials for Gemini.
 """
 
+import asyncio
 import json
 import os
+import re
 import uuid
 from pathlib import Path
 
 import uvicorn
 from agents import SQLiteSession
-import asyncio
-import re
-
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -59,11 +57,7 @@ def _step_result(r) -> str:
     warnings."""
     if r.agent != "content" or r.data is None:
         return r.output
-    data = r.data.model_dump(mode="json")
-    for d in data.get("drafts", []):
-        final = next((v for v in reversed(d.get("history", [])) if v["text"] == d["text"]), None)
-        d["history"] = [final] if final else []
-    return json.dumps(data)
+    return json.dumps(console.page_data(r.data))
 
 
 class ChatResponse(BaseModel):
@@ -135,26 +129,18 @@ def scheduled():
     return [p.model_dump() for p in reversed(approval.scheduled())]
 
 
-# --- Page config: the client, its campaigns and upcoming events, sample briefs ---
-
-DATA_DIR = Path(__file__).parent / "data"
-
-
-def _read_json(path: Path) -> dict:
-    return json.loads(path.read_text()) if path.exists() else {}
-
+# --- Page config: the client, its events, sample briefs ---
 
 @app.get("/config")
 def ui_config():
-    ui = _read_json(DATA_DIR / "ui.json")
-    events = _read_json(DATA_DIR / "events.json")
+    ui = console.read_json(console.DATA / "ui.json", {})
+    events = console.read_json(console.DATA / "events.json", {})
     return {
         "client": ui.get("client", "Client"),
         "tagline": ui.get("tagline", ""),
         "brand": ui.get("brand", {}),
         "as_of": os.getenv("CONTENT_AS_OF", ui.get("as_of", "")),
         "sample_briefs": ui.get("sample_briefs", []),
-        "campaigns": events.get("campaigns", []),
         "upcoming": [e for e in events.get("events", []) if e.get("scheduled")],
         "events": [{k: e.get(k) for k in ("event_id", "name", "event_date", "host_name", "campaign_id", "scheduled")}
                    for e in events.get("events", [])],

@@ -9,8 +9,9 @@ Each user message goes through three steps:
    forward: the Customer Researcher's themes and quotes go to the Content Studio as structured
    research, and an earlier answer is written into the next step's sub-question by a small
    hand-off agent ("our best-attended event" becomes "the Halloween Run on Oct 31, 47 attendees").
-3. Combine. The combiner agent writes one reply from the specialists' results. For out_of_scope
-   it gets no results and replies briefly.
+3. Combine. The combiner agent writes one short reply (a one-line answer and at most 3 bullets)
+   from the specialists' results. The page shows the full results in cards above it, so the reply
+   summarizes rather than repeats them. For out_of_scope it gets no results and replies briefly.
 
 The specialists keep their own loops and limits: the Insights Analyst (agency/insights), the
 Customer Researcher (agency/research) and the Content Studio (agency/content).
@@ -326,24 +327,33 @@ async def run_plan(plan: RoutePlan, on_step=None) -> list[StepResult]:
 
 COMBINER_INSTRUCTIONS = """\
 You are the marketing assistant for MarketMind Coffee, a coffee shop in New York. You get the
-user's message, the route it was given, and what each specialist returned. Write one reply.
+user's message and what each part of the team found. Write one short reply that a busy shop owner
+can read in ten seconds. The full results (numbers, quotes, drafts) are shown in cards right above
+your reply, so summarize them; don't repeat them.
 
 ## When the route is out_of_scope
-There are no specialist results. For a greeting or thanks, reply briefly and warmly. Otherwise say
-it's outside what you help with, without answering it, and say what you can do: numbers from the
-marketing data (campaigns, posts, events, RSVPs, conversions), what customers say in interviews,
-surveys and reviews, and drafting social posts.
+There are no results. For a greeting or thanks, reply in one warm sentence. Otherwise say in one
+sentence that it's outside what you help with, without answering it, and that you can help with
+marketing numbers (campaigns, posts, events, RSVPs, conversions), what customers say, and drafting
+social posts.
 
-## Otherwise
-- Lead with the answer, then the supporting detail. Answer every part of the message.
-- Keep numbers, names and quotes exactly as the specialists returned them. Never add numbers,
-  quotes or facts they didn't give you.
-- If a result's status is "needs_details", no drafts were written: don't write any yourself. The
-  question to the user is added after your reply, so don't ask it.
-- If a specialist couldn't answer or failed, say so plainly and give what you have.
-- For research, keep quotes word for word with their document ids.
-- For drafts, show each draft's text and say they still need a person's approval before posting.
-- Don't mention specialists, steps, JSON or SQL unless the user asks how you got the answer.
+## Format
+- First line: the answer in one plain sentence, with the key number or name in **bold**.
+- Then at most 3 bullets, one short line each, only for what the first line doesn't already say.
+  For a message with several parts, one bullet per part.
+- Under 80 words in all. Plain everyday words. No headings, tables, greetings, "Here's" openers
+  or closing recap.
+
+## Rules
+- Keep numbers and names exactly as given. Never add numbers, quotes or facts that aren't there.
+- Customer research: name the main themes in a few words each. Quote at most one short line,
+  word for word, with its document id in brackets.
+- Drafts: don't copy their text. Say how many there are and for which platform, flag any marked
+  needs_review, and end with "They need your approval before posting."
+- If a result's status is "needs_details", no drafts were written: don't write any, and don't
+  ask the question (it is added after your reply).
+- If something failed, say in one sentence which part couldn't be done, then give the rest.
+- Never mention agents, specialists, steps, JSON or SQL unless the user asks how you got it.
 """
 
 combiner_agent = Agent(
@@ -354,12 +364,43 @@ combiner_agent = Agent(
 )
 
 
+def _for_combiner(r: StepResult) -> str:
+    """The part of a result the combiner needs to summarize it: the answer, the research themes
+    with one quote each, and each draft's platform and status. Not the SQL, source snippets, draft
+    text or rubric scores: the page shows those in the step cards, and with them in front of it the
+    combiner tends to repeat them."""
+    data = r.data
+    if not r.ok or data is None:
+        return r.output  # errors and needs_details, as JSON
+    if r.agent == "research":
+        lines = [f"Answer: {data.answer}"]
+        for t in getattr(data, "themes", []):
+            quote = f' Quote: "{t.quotes[0].quote}" ({t.quotes[0].doc_id})' if t.quotes else ""
+            lines.append(f"- Theme: {t.theme} ({t.mentions} sources). {t.summary}{quote}")
+        return "\n".join(lines)
+    if r.agent == "content":
+        platform = getattr(getattr(data, "brief", None), "platform", "")
+        # The studio's answer repeats every draft with its scores; its first line is the summary.
+        lines = [f"Answer: {data.answer.splitlines()[0] if data.answer else ''}", f"{len(data.drafts)} {platform} drafts:"]
+        lines += [f"- Draft {d.draft_id} ({d.angle}): {d.status}" for d in data.drafts]
+        return "\n".join(lines)
+    return getattr(data, "answer", None) or r.output
+
+
 async def combine(message: str, plan: RoutePlan, results: list[StepResult]) -> str:
-    """Step 3: one reply from all the results."""
-    parts = [f"User's message:\n{message}", f"Route: {plan.route} ({plan.reason})"]
+    """Step 3: one short reply from all the results."""
+    parts = [f"User's message:\n{message}", f"Route: {plan.route}"]
     for r in results:
-        parts.append(f"Step {r.step}, {AGENT_LABELS[r.agent]}, asked: {r.sub_question}\nReturned:\n{r.output}")
+        parts.append(f"{AGENT_LABELS[r.agent]} was asked: {r.sub_question}\nFound:\n{_for_combiner(r)}")
     return (await Runner.run(combiner_agent, "\n\n".join(parts), max_turns=1)).final_output
+
+
+def _drafts_for_history(results: list[StepResult]) -> str:
+    """The drafts' text, for the conversation history only: the reply no longer repeats it, but a
+    follow-up like "make draft 2 shorter" needs the planner to see it."""
+    lines = [f"Draft {d.draft_id}: {d.text}" for r in results if r.agent == "content" and r.ok
+             for d in getattr(r.data, "drafts", None) or []]
+    return "Drafts written:\n" + "\n".join(lines) if lines else ""
 
 
 # --- The whole turn ---
@@ -400,5 +441,6 @@ async def handle(message: str, session: SQLiteSession | None = None, on_plan=Non
         if asks and asks[0] not in reply:
             reply = f"{reply}\n\n{asks[0]}"
     if session:
-        await session.add_items([{"role": "user", "content": message}, {"role": "assistant", "content": reply}])
+        saved = "\n\n".join(p for p in (reply, _drafts_for_history(results)) if p)
+        await session.add_items([{"role": "user", "content": message}, {"role": "assistant", "content": saved}])
     return Turn(reply, plan, results)

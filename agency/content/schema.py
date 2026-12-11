@@ -2,6 +2,7 @@
 output is ContentResponse, which follows the shared agent interface (answer, sources, confidence)
 and adds the drafts with their scores."""
 
+from datetime import date as Date
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -36,9 +37,7 @@ class EventDetails(BaseModel):
 
     @property
     def date_display(self) -> str:
-        from datetime import date
-
-        d = date.fromisoformat(self.date) if self.date else None
+        d = Date.fromisoformat(self.date) if self.date else None
         return f"{d.strftime('%a %b')} {d.day}" if d else ""
 
 
@@ -105,6 +104,11 @@ class Draft(BaseModel):
     image: str | None = None  # file in data/content/images, once the picture has been made
     research_doc_ids: list[str] = []
     history: list[Version]  # first draft first; the final text is the best version
+
+    @property
+    def final(self) -> Version | None:
+        """The version in the history that became the draft's text."""
+        return next((v for v in reversed(self.history) if v.text == self.text), None)
 
 
 class ContentSource(BaseModel):

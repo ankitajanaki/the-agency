@@ -4,6 +4,7 @@ event list, the per-platform limits and the banned word lists."""
 import json
 import re
 from dataclasses import dataclass
+from datetime import date
 from functools import lru_cache
 
 from . import config
@@ -85,6 +86,12 @@ def competitors() -> list[str]:
 
 
 @lru_cache(maxsize=1)
+def client_settings() -> dict:
+    """data/ui.json: the client's name, tagline and look."""
+    return json.loads((config.DATA_DIR / "ui.json").read_text())
+
+
+@lru_cache(maxsize=1)
 def events_data() -> dict:
     return json.loads(config.EVENTS_PATH.read_text())
 
@@ -112,8 +119,6 @@ def event_facts(event_id: str | None) -> dict | None:
     e = event(event_id)
     if not e:
         return None
-    from datetime import date
-
     d = date.fromisoformat(e["event_date"])
     start, end = config.EVENT_TIMES.get(e["type"], ("", ""))
     c = campaign(e["campaign_id"]) or {}

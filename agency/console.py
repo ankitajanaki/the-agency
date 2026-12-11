@@ -4,7 +4,7 @@ a question, and the files people add from the page.
 Landing data
     overview()            headline numbers across the three agents
     insights_dashboard()  KPIs, campaigns, platforms, events and monthly conversions from marketing.db
-    research_summary()    the corpus: counts, ratings, tagged themes, latest documents, index status
+    research_summary()    the corpus: counts, ratings, tagged themes, index status
     research_docs()       browse the corpus
     content_library()     brand voice, recent studio runs, photos
 
@@ -37,9 +37,11 @@ from .content import config as content_config
 from .content.schema import ContentResponse
 from .insights.db import DB_PATH
 from .research import config as research_config
+from .research import researcher, vertex
+from .research.corpus import chunk_documents, load_documents
+from .research.search import corpus_hash
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 MEDIA_DIR = content_config.CONTENT_DIR / "media"          # git-ignored with the rest of data/content
 MEDIA_INDEX = MEDIA_DIR / "media.json"
 UPLOADS_PATH = research_config.UPLOADS_PATH
@@ -72,7 +74,7 @@ def _one(sql: str, args=()) -> dict:
     return rows[0] if rows else {}
 
 
-def _read_json(path: Path, default):
+def read_json(path: Path, default):
     try:
         return json.loads(path.read_text()) if path.exists() else default
     except (OSError, json.JSONDecodeError):
@@ -95,7 +97,7 @@ def tables() -> list[dict]:
 
 
 def _known_to_analyst() -> set[str]:
-    mappings = _read_json(DATA / "marketing_mappings.json", {})
+    mappings = read_json(DATA / "marketing_mappings.json", {})
     return {t["name"] for t in mappings.get("tables", [])}
 
 
@@ -208,44 +210,33 @@ def upload_table_csv(filename: str, text: str, table: str | None = None) -> dict
 
 # --- Customer Researcher ---
 
-def _documents() -> list[dict]:
-    from .research.corpus import load_documents
-    return load_documents()
-
-
 def index_status() -> dict:
     """Is the search index in step with the corpus? (Uploads are embedded as they arrive; this
     catches the case where embedding failed, e.g. no gcloud credentials.)"""
-    from .research.corpus import chunk_documents
-    from .research.search import _corpus_hash
-
-    meta = _read_json(research_config.INDEX_DIR / "meta.json", None)
+    meta = read_json(research_config.INDEX_DIR / "meta.json", None)
     if meta is None:
         return {"ok": False, "message": "No search index yet. Run: uv run scripts/build_research_index.py"}
-    if meta.get("corpus_hash") != _corpus_hash(chunk_documents(_documents())):
+    if meta.get("corpus_hash") != corpus_hash(chunk_documents(load_documents())):
         return {"ok": False, "message": "Some documents aren't in the search index yet. Use 'Index now', "
                                         "or run: uv run scripts/build_research_index.py"}
     return {"ok": True, "message": f"Search index is up to date ({len(meta.get('chunk_ids', []))} passages)."}
 
 
 def research_summary() -> dict:
-    docs = _documents()
+    docs = load_documents()
     by_type: dict[str, int] = {}
     for d in docs:
         by_type[d["doc_type"]] = by_type.get(d["doc_type"], 0) + 1
     ratings = [d["rating"] for d in docs if isinstance(d.get("rating"), (int, float))]
     dist = {str(s): sum(1 for r in ratings if round(r) == s) for s in range(1, 6)}
-    labels = _read_json(DATA / "research" / "corpus_labels.json", {})
+    labels = read_json(DATA / "research" / "corpus_labels.json", {})
     themes = sorted(((t, len(ids)) for t, ids in labels.get("themes", {}).items()), key=lambda x: -x[1])
-    latest = sorted(docs, key=lambda d: d.get("date") or "", reverse=True)[:8]
     uploaded = sum(1 for d in docs if d.get("uploaded"))
     return {
         "total": len(docs), "by_type": by_type, "uploaded": uploaded,
         "avg_rating": round(sum(ratings) / len(ratings), 2) if ratings else None, "rating_dist": dist,
         "themes": [{"theme": t, "docs": n} for t, n in themes[:12]],
-        "latest": [_doc_card(d) for d in latest], "index": index_status(),
-        "date_from": min((d["date"] for d in docs if d.get("date")), default=None),
-        "date_to": max((d["date"] for d in docs if d.get("date")), default=None),
+        "index": index_status(),
     }
 
 
@@ -255,11 +246,11 @@ def _doc_card(d: dict) -> dict:
 
 
 def research_docs(doc_type: str | None = None, q: str | None = None, theme: str | None = None, limit: int = 40) -> dict:
-    docs = _documents()
+    docs = load_documents()
     if doc_type:
         docs = [d for d in docs if d["doc_type"] == doc_type]
     if theme:
-        ids = set(_read_json(DATA / "research" / "corpus_labels.json", {}).get("themes", {}).get(theme, []))
+        ids = set(read_json(DATA / "research" / "corpus_labels.json", {}).get("themes", {}).get(theme, []))
         docs = [d for d in docs if d["doc_id"] in ids]
     if q:
         words = q.lower().split()
@@ -269,7 +260,7 @@ def research_docs(doc_type: str | None = None, q: str | None = None, theme: str 
 
 
 def research_doc(doc_id: str) -> dict | None:
-    return next((d for d in _documents() if d["doc_id"] == doc_id), None)
+    return next((d for d in load_documents() if d["doc_id"] == doc_id), None)
 
 
 def _parse_research(filename: str, text: str, doc_type: str) -> list[dict]:
@@ -294,12 +285,12 @@ def _parse_research(filename: str, text: str, doc_type: str) -> list[dict]:
 
 
 def upload_research(filename: str, text: str, doc_type: str = "review", event_id: str | None = None,
-                    campaign_id: str | None = None, embed: bool = True) -> dict:
+                    campaign_id: str | None = None) -> dict:
     raw = _parse_research(filename, text, doc_type)
     if not raw:
         raise ValueError("No documents found in the file.")
     with _lock:
-        existing = _documents()
+        existing = load_documents()
         n = sum(1 for d in existing if d.get("uploaded"))
         today = datetime.now().date().isoformat()
         new = []
@@ -322,21 +313,17 @@ def upload_research(filename: str, text: str, doc_type: str = "review", event_id
             for d in new:
                 f.write(json.dumps(d) + "\n")
     result = {"added": len(new), "doc_ids": [d["doc_id"] for d in new], "preview": [_doc_card(d) for d in new[:5]]}
-    result["index"] = reindex() if embed else index_status()
+    result["index"] = reindex()
     return result
 
 
 def reindex() -> dict:
     """Embed only the passages the index doesn't have yet, append them, and reload the index the
     researcher uses. Falls back to reporting the index as stale if embedding fails."""
-    from .research import researcher, vertex
-    from .research.corpus import chunk_documents
-    from .research.search import _corpus_hash
-
     with _lock:
         meta_path = research_config.INDEX_DIR / "meta.json"
-        meta = _read_json(meta_path, None)
-        chunks = chunk_documents(_documents())
+        meta = read_json(meta_path, None)
+        chunks = chunk_documents(load_documents())
         if meta is None:
             return {"ok": False, "message": "No search index yet. Run: uv run scripts/build_research_index.py"}
         have = meta["chunk_ids"]
@@ -355,7 +342,7 @@ def reindex() -> dict:
                 flat.extend(v)
             with (research_config.INDEX_DIR / "vectors.f32").open("ab") as f:
                 f.write(flat.tobytes())
-        meta.update({"corpus_hash": _corpus_hash(chunks), "chunk_ids": [c.chunk_id for c in chunks]})
+        meta.update({"corpus_hash": corpus_hash(chunks), "chunk_ids": [c.chunk_id for c in chunks]})
         meta_path.write_text(json.dumps(meta))
         researcher.get_index.cache_clear()
     return {"ok": True, "message": f"Indexed {len(todo)} new passage(s). The researcher can use them now."}
@@ -364,7 +351,7 @@ def reindex() -> dict:
 # --- Content Studio ---
 
 def _media() -> list[dict]:
-    return _read_json(MEDIA_INDEX, [])
+    return read_json(MEDIA_INDEX, [])
 
 
 def media_item(media_id: str | None) -> dict | None:
@@ -380,7 +367,6 @@ def _describe_photo(data: bytes, mime: str) -> _PhotoNotes | None:
     try:
         from google.genai import types
 
-        from .research import vertex
         resp = vertex.client(content_config.LLM_LOCATION).models.generate_content(
             model=content_config.LLM_MODEL,
             contents=[types.Part.from_bytes(data=data, mime_type=mime),
@@ -454,7 +440,7 @@ HIDDEN_RUNS = content_config.RUNS_DIR.parent / "hidden_runs.json"
 
 
 def hidden_runs() -> set[str]:
-    return set(_read_json(HIDDEN_RUNS, []))
+    return set(read_json(HIDDEN_RUNS, []))
 
 
 def hide_run(run_id: str) -> None:
@@ -480,35 +466,36 @@ def runs(limit: int = 12) -> list[dict]:
     return out
 
 
+def page_data(run: ContentResponse) -> dict:
+    """A run as the page shows it: each draft keeps only its final version (scores, warnings)."""
+    data = run.model_dump(mode="json")
+    for shown, draft in zip(data["drafts"], run.drafts):
+        shown["history"] = [draft.final.model_dump(mode="json")] if draft.final else []
+    return data
+
+
 def run_for_page(run_id: str) -> dict:
-    """A saved run as the page shows it: each draft keeps only its final version (scores, warnings)."""
-    data = approval.load_run(run_id).model_dump(mode="json")
-    for d in data.get("drafts", []):
-        final = next((v for v in reversed(d.get("history", [])) if v["text"] == d["text"]), None)
-        d["history"] = [final] if final else []
-    m = media_for_run(run_id)
-    data["media"] = m
+    data = page_data(approval.load_run(run_id))
+    data["media"] = media_for_run(run_id)
     scheduled_ids = {p.post_id for p in approval.scheduled()}
-    for d in data.get("drafts", []):
+    for d in data["drafts"]:
         d["scheduled"] = f"{run_id}-{d['draft_id']}" in scheduled_ids
     return data
 
 
-def _md_section(text: str, limit: int = 1400) -> str:
-    return text.strip()[:limit]
-
-
 def content_library() -> dict:
     brand_dir = content_config.BRAND_DIR
-    voice = (brand_dir / "brand_voice.md").read_text() if (brand_dir / "brand_voice.md").exists() else ""
-    platform = (brand_dir / "platform_rules.md").read_text() if (brand_dir / "platform_rules.md").exists() else ""
-    compliance = (brand_dir / "compliance_rules.md").read_text() if (brand_dir / "compliance_rules.md").exists() else ""
+
+    def doc(name: str, limit: int) -> str:
+        path = brand_dir / f"{name}.md"
+        return path.read_text().strip()[:limit] if path.exists() else ""
+
     examples = []
     ex_path = brand_dir / "example_posts.jsonl"
     if ex_path.exists():
         examples = [json.loads(line) for line in ex_path.read_text().splitlines() if line.strip()][:6]
-    return {"brand_voice": _md_section(voice, 6000), "platform_rules": _md_section(platform, 3000),
-            "compliance_rules": _md_section(compliance, 3000), "examples": examples,
+    return {"brand_voice": doc("brand_voice", 6000), "platform_rules": doc("platform_rules", 3000),
+            "compliance_rules": doc("compliance_rules", 3000), "examples": examples,
             "runs": runs(), "media": _media(), "scheduled": [p.model_dump() for p in reversed(approval.scheduled())]}
 
 
@@ -516,16 +503,14 @@ def content_library() -> dict:
 
 def overview() -> dict:
     k = insights_dashboard()["kpis"] if DB_PATH.exists() else {}
-    docs = _documents() if research_config.CORPUS_PATH.exists() else []
+    docs = load_documents() if research_config.CORPUS_PATH.exists() else []
     rs = runs(50)
     sched = approval.scheduled()
     pending = sum(r["drafts"] for r in rs) - len({(p.run_id, p.draft_id) for p in sched if p.run_id in {r["run_id"] for r in rs}})
     return {
-        "insights": {"spend": k.get("spend"), "revenue": k.get("revenue"), "conversions": k.get("conversions"),
-                     "show_up_pct": k.get("show_up_pct"), "contacts": k.get("contacts"), "data_to": k.get("data_to")},
-        "research": {"documents": len(docs), "uploaded": sum(1 for d in docs if d.get("uploaded")),
-                     "reviews": sum(1 for d in docs if d["doc_type"] == "review")},
-        "content": {"runs": len(rs), "drafts_waiting": max(pending, 0), "scheduled": len(sched), "photos": len(_media())},
+        "insights": {"revenue": k.get("revenue"), "conversions": k.get("conversions"), "show_up_pct": k.get("show_up_pct")},
+        "research": {"documents": len(docs), "reviews": sum(1 for d in docs if d["doc_type"] == "review")},
+        "content": {"drafts_waiting": max(pending, 0), "scheduled": len(sched)},
         "recent_runs": rs[:4],
         "scheduled": [p.model_dump() for p in reversed(sched)][:4],
     }

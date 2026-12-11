@@ -10,7 +10,7 @@ from datetime import date
 
 from pydantic import BaseModel, Field
 
-from . import brand, config, llm
+from . import brand, llm
 from .schema import Brief, EventDetails
 
 LABELS = {"date": "the date", "time": "the start time", "place": "the place"}
@@ -76,10 +76,8 @@ def _read(request: str, brief: Brief) -> _EventRead:
 
 def _place(text: str) -> str:
     """'the shop' reads as the client's name on a post."""
-    import json
-
     if re.fullmatch(r"(at )?(the|our) (coffee )?(shop|cafe|café)", text.strip().lower()):
-        return json.loads((config.DATA_DIR / "ui.json").read_text()).get("client", text)
+        return brand.client_settings().get("client", text)
     return text.strip()
 
 

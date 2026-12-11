@@ -16,11 +16,6 @@ class Filters(BaseModel):
     max_rating: int | None = None
 
 
-class AgentRequest(BaseModel):
-    sub_question: str
-    filters: Filters | None = None
-
-
 class Source(BaseModel):
     doc_id: str
     chunk_id: str

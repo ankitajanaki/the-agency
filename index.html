@@ -73,57 +73,27 @@ body {
 .hero-text { display: flex; align-items: center; gap: 0.9rem; }
 .hero .page-title { margin: 0; color: var(--client-dark); }
 .hero p { font-size: 0.8rem; color: color-mix(in srgb, var(--client-dark) 70%, transparent); margin-top: 0.15rem; }
-.hero-ico { width: 52px; height: 52px; border-radius: 14px; background: var(--client); display: grid; place-items: center; font-size: 1.6rem; color: #fff; font-weight: 800; box-shadow: 0 2px 0 var(--client-dark); }
 .hero-art svg { height: 86px; width: auto; display: block; }
 .side-client span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--on-bg-muted); }
 .side-client b { color: var(--on-bg); font-size: 0.86rem; }
 .side-client small { color: var(--on-bg-muted); font-size: 0.68rem; }
-#side nav { display: flex; flex-direction: column; gap: 2px; }
-#side nav a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--on-bg-muted); font-size: 0.86rem; font-weight: 500; padding: 0.5rem 0.6rem; border-radius: 8px; }
+#side nav { display: flex; flex-direction: column; gap: 2px; padding: 0 1.25rem; overflow-x: auto; }
+#side nav a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--on-bg-muted); font-size: 0.86rem; font-weight: 500; padding: 0.5rem 0.6rem; border-radius: 8px; white-space: nowrap; }
 #side nav a:hover { background: var(--side-hover); color: var(--on-bg); }
-#side nav a.active { background: var(--side-active); color: var(--on-bg); font-weight: 600; box-shadow: none; border-bottom: none; }
-#side nav a { border-bottom: none !important; }
+#side nav a.active { background: var(--side-active); color: var(--on-bg); font-weight: 600; }
 #side nav a i { width: 18px; text-align: center; font-style: normal; }
 #side nav a i.dot { width: 9px; height: 9px; border-radius: 50%; margin: 0 4.5px; flex-shrink: 0; box-shadow: 0 0 0 1.5px var(--on-bg-muted); }
-#side nav a { white-space: nowrap; }
 #side .side-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--on-bg-muted); padding: 0.8rem 0.6rem 0.3rem; }
 #side .count { margin-left: auto; background: var(--brand); color: var(--ink); font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0 0.45rem; }
 #side .count:empty { display: none; }
-.serif { font-family: inherit; }
 button { font-family: inherit; }
 a { color: inherit; }
-
-/* ---------- header + tabs ---------- */
-header { background: var(--ink-deep); color: var(--bg); flex-shrink: 0; }
-.topbar { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1.5rem 0.4rem; }
-.logo { width: 34px; height: 34px; border-radius: 9px; background: var(--brand); color: var(--ink); display: grid; place-items: center; font-family: inherit; font-weight: 700; font-size: 19px; }
-.brand h1 { font-size: 1.1rem; font-weight: 600; }
-.brand p { font-size: 0.68rem; color: #a9abc4; text-transform: uppercase; letter-spacing: 0.12em; }
-.spacer { flex: 1; }
-.client { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
-.client b { font-size: 0.86rem; }
-.client span { font-size: 0.68rem; color: #a9abc4; }
-.pill { font-size: 0.72rem; border: 1px solid #3d4060; border-radius: 999px; padding: 0.25rem 0.7rem; color: #d6d7e6; }
-nav { display: flex; gap: 0.25rem; padding: 0 1.25rem; overflow-x: auto; }
-nav a {
-    text-decoration: none; color: #a9abc4; font-size: 0.84rem; font-weight: 600;
-    padding: 0.65rem 0.9rem; border-bottom: 3px solid transparent; white-space: nowrap;
-}
-nav a:hover { color: #fff; }
-nav a.active { color: #fff; border-bottom-color: var(--tab, var(--brand)); }
-nav a[data-tab=insights] { --tab: #7ea3ff; }
-nav a[data-tab=research] { --tab: #5fd39a; }
-nav a[data-tab=content] { --tab: #ff9a62; }
 
 /* ---------- pages ---------- */
 #pages { flex: 1; min-width: 0; height: 100vh; overflow: hidden; }
 .page { display: none; height: 100%; overflow-y: auto; }
 .page.active { display: block; }
 .wrap { max-width: 1680px; padding: 1.75rem 2.25rem 3rem; }
-.page-head { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
-.page-head h2 { font-size: 1.6rem; font-weight: 500; }
-.page-head p { color: var(--muted); max-width: 720px; }
-.page-head .actions { margin-left: auto; display: flex; gap: 0.5rem; }
 .grid { display: grid; gap: 1rem; align-items: start; }
 .grid.stretch { align-items: stretch; }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -131,8 +101,7 @@ nav a[data-tab=content] { --tab: #ff9a62; }
 .g-main { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 @media (max-width: 1000px) { .g2, .g3, .g-main { grid-template-columns: 1fr; } }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.15rem; min-width: 0; }
-.panel h3 { font-size: 0.95rem; margin-bottom: 0.15rem; display: flex; align-items: center; gap: 0.5rem; }
-.panel .sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.75rem; }
+.panel h3 { font-size: 0.95rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
 .section-title { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0.2rem 0 0.6rem; }
 .empty { font-size: 0.8rem; color: var(--muted); font-style: italic; }
 .mt { margin-top: 1rem; }
@@ -142,8 +111,7 @@ nav a[data-tab=content] { --tab: #ff9a62; }
 .page-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
 .page-top .page-title { margin: 0; flex: 1; }
 .panel-top { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-.panel-top h3 { flex: 1; margin: 0; }
-.panel h3 { margin-bottom: 0.6rem; }
+.panel-top h3 { flex: 1; margin: 0 0 0.6rem; }
 .ask { display: flex; gap: 0.5rem; }
 .ask input { flex: 1; font-size: 0.95rem; padding: 0.65rem 0.85rem; border-radius: 10px; }
 #in-answer:not(:empty), #rs-answer:not(:empty) { margin-top: 0.75rem; }
@@ -201,13 +169,10 @@ tr:last-child td { border-bottom: none; }
 .agent-card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--hue); border-radius: var(--radius); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; text-decoration: none; transition: box-shadow 0.15s; }
 .agent-card:hover { box-shadow: 0 6px 20px rgba(22, 24, 43, 0.08); }
 .agent-card h3 { font-size: 1rem; display: flex; gap: 0.5rem; align-items: center; }
-.agent-card p { font-size: 0.8rem; color: var(--muted); }
-.agent-card .nums { display: flex; gap: 1.2rem; }
-.agent-card .nums div b { display: block; font-family: inherit; font-size: 1.3rem; font-weight: 500; }
+.agent-card .nums { display: flex; gap: 1.6rem; }
+.agent-card .nums div b { display: block; font-family: inherit; font-size: 1.7rem; font-weight: 500; }
 .agent-card .nums div span { font-size: 0.68rem; color: var(--muted); }
 .agent-card .go { font-size: 1rem; font-weight: 700; color: var(--ink); margin-left: auto; }
-.agent-card .nums { gap: 1.6rem; }
-.agent-card .nums div b { font-size: 1.7rem; }
 .hero { display: flex; gap: 1.5rem; align-items: flex-end; margin-bottom: 1.25rem; flex-wrap: wrap; }
 .hero h2 { font-size: 1.9rem; font-weight: 500; }
 .hero p { color: var(--muted); }
@@ -321,18 +286,14 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 .post.wide .post-media { aspect-ratio: 16 / 9; }
 .post-icons { display: flex; gap: 0.9rem; padding: 0.55rem 0.75rem 0.2rem; font-size: 1.1rem; color: var(--ink); }
 .post-icons .sp { flex: 1; }
-.post-likes { font-size: 0.74rem; font-weight: 700; padding: 0 0.75rem; }
 .post-cap { font-size: 0.8rem; line-height: 1.45; padding: 0.3rem 0.75rem 0.2rem; white-space: pre-wrap; color: var(--ink); }
 .post-cap .tag { color: var(--ink-soft); }
 .post.wide .post-cap { order: -1; }
 .post-body { padding: 0.35rem 0.75rem 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
 .post-body .angle { font-style: italic; }
 .edit-link { background: none; border: 0; color: var(--muted); font-size: 0.72rem; cursor: pointer; text-align: left; padding: 0; text-decoration: underline; }
-.email-head { padding: 0.5rem 0.75rem; font-size: 0.74rem; border-bottom: 1px solid var(--line); color: var(--muted); }
-.email-head b { color: var(--ink); }
 .draft { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.45rem; background: var(--subtle-bg); }
 .draft img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; }
-.draft-top { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 .plat { font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--solid); color: var(--on-solid); border-radius: 5px; padding: 0.1rem 0.45rem; }
 .status { font-size: 0.66rem; font-weight: 700; border-radius: 999px; padding: 0.1rem 0.5rem; }
 .status.passed { background: var(--research-soft); color: var(--ink); }
@@ -367,7 +328,6 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 .post { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.7rem; margin-bottom: 0.55rem; display: flex; gap: 0.6rem; }
 .post .when { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 0.4rem; align-items: center; }
 .post p { font-size: 0.76rem; margin: 0.3rem 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.post .by { font-size: 0.66rem; color: var(--muted); }
 
 /* photo library */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; }
@@ -405,8 +365,6 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 .msg { max-width: 85%; }
 .msg.user { align-self: flex-end; background: var(--solid); color: var(--on-solid); border-radius: 14px 14px 4px 14px; padding: 0.65rem 0.95rem; }
 .msg.assistant { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 0.85rem 1.05rem; max-width: 92%; }
-.msg .who { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.3rem; }
-.msg.user .who { color: color-mix(in srgb, var(--p-bone) 70%, transparent); text-align: right; }
 .body p { margin-bottom: 0.5rem; }
 .body p:last-child { margin-bottom: 0; }
 .body ul { margin: 0.25rem 0 0.6rem 1.2rem; }
@@ -419,7 +377,6 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 #composer .box { display: flex; gap: 0.6rem; align-items: flex-end; border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.5rem 0.5rem 0.9rem; background: var(--bg); }
 #composer .box:focus-within { border-color: var(--brand); }
 #user-input { flex: 1; border: none; background: transparent; resize: none; font-family: inherit; font-size: 0.92rem; line-height: 1.4; outline: none; max-height: 140px; padding: 0.35rem 0; }
-.hint { font-size: 0.68rem; color: var(--muted); margin-top: 0.35rem; }
 @media (max-width: 1100px) { #page-assistant.active { grid-template-columns: minmax(0, 1fr) 280px; } #page-assistant aside.left { display: none; } }
 @media (max-width: 800px) { #page-assistant.active { grid-template-columns: 1fr; } #page-assistant aside.right { display: none; } }
 
@@ -432,7 +389,6 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 .ask .btn { background: var(--brand); color: var(--ink); }
 .ask .btn:hover { background: var(--brand); filter: brightness(0.92); }
 .msg.user { background: var(--brand); color: var(--ink); }
-.msg.user .who { color: var(--ink-soft); }
 #page-assistant aside.left, #page-assistant aside.right { background: color-mix(in srgb, var(--p-bone) 92%, transparent); border-color: color-mix(in srgb, var(--p-mist) 60%, transparent); }
 
 /* ---------- sidebar logo: stacked label ---------- */
@@ -443,7 +399,6 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 
 /* ---------- home banner: big type, no box ---------- */
 .hero.v-type { background: none; border: none; padding: 0.75rem 0 0.5rem; align-items: center; }
-.hero.v-type .hero-ico { display: none; }
 .hero.v-type .page-title { color: var(--on-bg); font-size: 2.8rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1.05; }
 .hero.v-type p { color: var(--on-bg-muted); font-size: 0.95rem; margin-top: 0.4rem; }
 .hero.v-type .hero-art svg { height: 110px; opacity: 0.92; }
@@ -467,7 +422,7 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 
 <!-- ================= OVERVIEW ================= -->
 <section class="page" id="page-overview"><div class="wrap">
-    <div class="hero v-type" id="ov-hero"><div class="hero-text"><span class="hero-ico" id="ov-ico"></span><div><h2 class="serif page-title" id="ov-title">Overview</h2><p id="ov-tagline"></p></div></div><div class="hero-art" id="ov-art"></div></div>
+    <div class="hero v-type" id="ov-hero"><div class="hero-text"><div><h2 class="page-title" id="ov-title">Overview</h2><p id="ov-tagline"></p></div></div><div class="hero-art" id="ov-art"></div></div>
     <div class="grid g3 stretch" id="ov-agents"></div>
     <div class="ask mt">
         <input type="text" id="ov-brief" placeholder="Brief the whole team…" />
@@ -482,7 +437,7 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 
 <!-- ================= INSIGHTS ================= -->
 <section class="page" id="page-insights"><div class="wrap">
-    <div class="page-top"><h2 class="serif page-title">Insights</h2>
+    <div class="page-top"><h2 class="page-title">Insights</h2>
         <button class="btn ghost" data-toggle="in-upload">Upload CSV</button></div>
     <div class="panel fold-panel" id="in-upload" hidden>
         <div class="row">
@@ -505,7 +460,7 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 
 <!-- ================= RESEARCH ================= -->
 <section class="page" id="page-research"><div class="wrap">
-    <div class="page-top"><h2 class="serif page-title">Customer Research</h2>
+    <div class="page-top"><h2 class="page-title">Customer Research</h2>
         <button class="btn ghost" data-toggle="rs-upload">Upload reviews</button></div>
     <div class="panel fold-panel" id="rs-upload" hidden>
         <div class="row">
@@ -544,7 +499,7 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 
 <!-- ================= CONTENT ================= -->
 <section class="page" id="page-content"><div class="wrap">
-    <div class="page-top"><h2 class="serif page-title">Content Studio</h2>
+    <div class="page-top"><h2 class="page-title">Content Studio</h2>
         <input type="text" id="approver" placeholder="Approver name" style="width:170px" title="Recorded on each approved post" /></div>
     <div class="kpis" id="ct-kpis"></div>
     <div class="panel">
@@ -579,7 +534,7 @@ blockquote { border-left: 3px solid var(--soft, var(--line)); margin: 0.35rem 0 
 <section class="page" id="page-assistant">
     <aside class="left"><div class="section-title">Try</div><div id="as-briefs"></div></aside>
     <main>
-        <div id="messages"><div class="welcome" id="welcome"><h2 class="serif">What's the brief?</h2><p>Plans, runs and combines all three agents.</p></div></div>
+        <div id="messages"><div class="welcome" id="welcome"><h2>What's the brief?</h2><p>Plans, runs and combines all three agents.</p></div></div>
         <div id="composer"><div class="box">
             <textarea id="user-input" rows="1" placeholder="Write a brief…" autocomplete="off"></textarea>
             <button class="btn brand" id="send-btn">Send</button>
@@ -687,11 +642,9 @@ function table(cols, rows) {
 function kpis(target, items) {
     $(target).innerHTML = items.map(([k, v, s]) => `<div class="kpi"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("");
 }
-function chips(target, list, fn) {
-    const box = $(target); box.innerHTML = "";
-    list.forEach((t) => { const c = el("span", "chip"); c.textContent = t; c.addEventListener("click", () => fn(t)); box.appendChild(c); });
-}
 function setStatus(target, cls, text) { $(target).innerHTML = text ? `<div class="status-line ${cls}">${esc(text)}</div>` : ""; }
+function showIn(target, node) { $(target).replaceChildren(node); }
+function onEnter(target, fn) { $(target).addEventListener("keydown", (e) => { if (e.key === "Enter") fn(); }); }
 function loadingInto(target, text) { $(target).innerHTML = `<div class="loading-text">${esc(text)}</div>`; }
 
 // File drop zones: read as text or as a data URL, then hand to fn(file, content).
@@ -724,7 +677,7 @@ document.addEventListener("click", (e) => { const d = e.target.closest?.("[data-
 document.addEventListener("click", (e) => { const t = e.target.closest("[data-toggle]"); if (t) { const x = $(t.dataset.toggle); x.hidden = !x.hidden; } });
 
 // ============ config + tabs ============
-let CFG = { client: "Client", sample_briefs: [], campaigns: [], upcoming: [], events: [] };
+let CFG = { client: "Client", sample_briefs: [], upcoming: [], events: [] };
 const approver = $("approver");
 approver.value = localStorage.getItem("approver") || "";
 approver.addEventListener("input", () => localStorage.setItem("approver", approver.value));
@@ -748,7 +701,7 @@ async function loadConfig() {
     if (col.cream) root.setProperty("--client-cream", col.cream);
     if (col.dark) root.setProperty("--client-dark", col.dark);
     const ico = B.icon || (CFG.client || "C")[0];
-    $("client-ico").textContent = ico; $("ov-ico").textContent = ico;
+    $("client-ico").textContent = ico;
     $("ov-tagline").textContent = CFG.tagline || "";
     $("ov-art").innerHTML = heroArt();
     document.title = CFG.client + " · The Agency";
@@ -778,7 +731,6 @@ async function loadOverview() {
     $("ov-scheduled").innerHTML = calendarHtml(o.scheduled) || `<div class="empty">Nothing yet</div>`;
 }
 function eventsHtml(events) {
-    const camp = Object.fromEntries((CFG.campaigns || []).map((c) => [c.campaign_id, c.name]));
     return (events || []).map((e) => { const d = new Date(e.event_date + "T12:00"); return `
         <div class="event"><div class="date"><span>${d.toLocaleDateString("en-US", { weekday: "short" })}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-US", { month: "short" })}</span></div>
         <div><h4>${esc(e.name)}</h4><p>${esc(e.host_name || "")}</p></div></div>`; }).join("");
@@ -806,7 +758,7 @@ function calendarHtml(posts) {
         </div></div>`).join("");
 }
 $("ov-send").addEventListener("click", () => toAssistant($("ov-brief").value));
-$("ov-brief").addEventListener("keydown", (e) => { if (e.key === "Enter") toAssistant($("ov-brief").value); });
+onEnter("ov-brief", () => toAssistant($("ov-brief").value));
 function toAssistant(text) { if (!text.trim()) return; location.hash = "assistant"; setTimeout(() => send(text), 50); }
 
 // ============ INSIGHTS ============
@@ -826,10 +778,9 @@ async function loadInsights() {
         { h: "Spend / conv.", num: true, v: (c) => c.cost_per_conversion == null ? "–" : "$" + nf(c.cost_per_conversion, 2) },
     ], d.campaigns);
     const mon = (m) => new Date(m + "-15").toLocaleDateString("en-US", { month: "short" });
-    $("in-monthly").innerHTML = ""; $("in-monthly").appendChild(vbars(d.monthly, { lbl: (r) => mon(r.month), val: (r) => r.conversions, hue: "var(--insights)",
+    showIn("in-monthly", vbars(d.monthly, { lbl: (r) => mon(r.month), val: (r) => r.conversions, hue: "var(--insights)",
         tipFn: (r) => `<b>${esc(new Date(r.month + "-15").toLocaleDateString("en-US", { month: "long", year: "numeric" }))}</b><br>${nf(r.conversions)} conversions<br>${money(r.revenue)} revenue` }));
-    $("in-platforms").innerHTML = "";
-    $("in-platforms").appendChild(hbars([...d.platforms].sort((a, b) => (b.engagement_pct || 0) - (a.engagement_pct || 0)), { lbl: (r) => r.platform, val: (r) => r.engagement_pct || 0, fmt: (v) => pct(v, 2), hue: "var(--insights)",
+    showIn("in-platforms", hbars([...d.platforms].sort((a, b) => (b.engagement_pct || 0) - (a.engagement_pct || 0)), { lbl: (r) => r.platform, val: (r) => r.engagement_pct || 0, fmt: (v) => pct(v, 2), hue: "var(--insights)",
         tipFn: (r) => `<b>${esc(r.platform)}</b><br>${nf(r.posts)} posts · ${nf(r.impressions)} impressions<br>engagement ${pct(r.engagement_pct, 2)} · CTR ${pct(r.ctr_pct, 2)}` }));
     $("in-platforms").insertAdjacentHTML("beforeend", `<div class="mt table-scroll">${table([
         { h: "Platform", v: (r) => r.platform }, { h: "Posts", num: true, v: (r) => nf(r.posts) }, { h: "Impressions", num: true, v: (r) => nf(r.impressions) },
@@ -851,12 +802,12 @@ async function askInsights() {
     $("in-ask").disabled = true; loadingInto("in-answer", "The analyst is querying the database");
     try {
         const d = await api("/api/insights/ask", { question: q });
-        $("in-answer").innerHTML = ""; $("in-answer").appendChild(toolCard({ agent: "insights", args: {}, result: JSON.stringify(d) }));
-    } catch (e) { $("in-answer").innerHTML = ""; $("in-answer").appendChild(errorCard("insights", e.message)); }
+        showIn("in-answer", toolCard({ agent: "insights", args: {}, result: JSON.stringify(d) }));
+    } catch (e) { showIn("in-answer", errorCard("insights", e.message)); }
     $("in-ask").disabled = false;
 }
 $("in-ask").addEventListener("click", askInsights);
-$("in-q").addEventListener("keydown", (e) => { if (e.key === "Enter") askInsights(); });
+onEnter("in-q", askInsights);
 dropzone("in-drop", false, async (file, text) => {
     setStatus("in-upload-status", "", "Uploading " + file.name + "…");
     try {
@@ -881,7 +832,7 @@ async function loadResearch() {
         tipFn: (t) => `<b>${esc(label(t.theme))}</b><br>${nf(t.docs)} documents · click to browse`, onClick: (t) => { rsTheme = t.theme; loadDocs(); } }));
     else $("rs-themes").innerHTML = `<div class="empty">No theme labels for this corpus. Ask the researcher instead.</div>`;
     const dist = [5, 4, 3, 2, 1].map((s) => ({ s, n: d.rating_dist[s] || 0 }));
-    $("rs-ratings").innerHTML = ""; $("rs-ratings").appendChild(hbars(dist, { lbl: (r) => "★".repeat(r.s), val: (r) => r.n, hue: "var(--research)", tipFn: (r) => `<b>${r.s} star${r.s > 1 ? "s" : ""}</b><br>${nf(r.n)} documents` }));
+    showIn("rs-ratings", hbars(dist, { lbl: (r) => "★".repeat(r.s), val: (r) => r.n, hue: "var(--research)", tipFn: (r) => `<b>${r.s} star${r.s > 1 ? "s" : ""}</b><br>${nf(r.n)} documents` }));
     loadDocs();
 }
 function renderIndex(ix) {
@@ -914,12 +865,12 @@ async function askResearch() {
     $("rs-ask").disabled = true; loadingInto("rs-answer", "Searching interviews, surveys and reviews");
     try {
         const d = await api("/api/research/ask", { question: q, doc_type: types.length ? types : null, date_from: $("rs-from").value || null, date_to: $("rs-to").value || null });
-        $("rs-answer").innerHTML = ""; $("rs-answer").appendChild(toolCard({ agent: "research", args: {}, result: JSON.stringify(d) }));
-    } catch (e) { $("rs-answer").innerHTML = ""; $("rs-answer").appendChild(errorCard("research", e.message)); }
+        showIn("rs-answer", toolCard({ agent: "research", args: {}, result: JSON.stringify(d) }));
+    } catch (e) { showIn("rs-answer", errorCard("research", e.message)); }
     $("rs-ask").disabled = false;
 }
 $("rs-ask").addEventListener("click", askResearch);
-$("rs-q").addEventListener("keydown", (e) => { if (e.key === "Enter") askResearch(); });
+onEnter("rs-q", askResearch);
 async function uploadResearch(filename, content) {
     setStatus("rs-upload-status", "", "Adding and indexing…");
     try {
@@ -988,7 +939,7 @@ async function openRun(runId) {
 function renderRun(r) {
     $("ct-review-title").textContent = runTitle({ event_id: r.brief.event_id, request: r.brief.request }) + " · " + (r.brief.platform || "").replace(/^./, (c) => c.toUpperCase());
     $("ct-review-sub").textContent = r.brief.request || "";
-    $("ct-review").innerHTML = ""; $("ct-review").appendChild(draftsBody(r));
+    showIn("ct-review", draftsBody(r));
 }
 // An event post with no date, time or place: ask for what's missing, then draft with the answers.
 function askDetails(request, need) {
@@ -1018,7 +969,7 @@ async function draftPosts(allowMissing = false) {
         const r = await api("/api/content/draft", { request, platform: $("ct-platform").value || null, event_id: $("ct-event").value || null, n_drafts: +$("ct-n").value || null, media_id: selectedPhoto, allow_missing: allowMissing });
         if (r.needs_details) { $("ct-go").disabled = false; askDetails(request, r.needs_details); return; }
         r.fresh = true; $("ct-review").dataset.run = r.run_id; renderRun(r); loadContent();
-    } catch (e) { $("ct-review").innerHTML = ""; $("ct-review").appendChild(errorCard("content", e.message)); }
+    } catch (e) { showIn("ct-review", errorCard("content", e.message)); }
     $("ct-go").disabled = false;
 }
 
@@ -1033,7 +984,7 @@ function routeCard(data, n) {
 function toolCard(call, i) {
     const kind = call.agent || call.name, meta = TOOL_META[kind] || { cls: "", label: call.name };
     const data = parseJSON(call.result);
-    const ask = call.args.sub_question || call.args.input || call.args.question || call.args.request || "";
+    const ask = call.args.sub_question || "";
     const facts = call.args.key_facts || [];
     const isError = call.ok === false || (data && data.status === "error");
     const card = el("div", "tool " + (isError ? "error" : meta.cls));
@@ -1097,14 +1048,12 @@ function heroArt() {
 function capHtml(text) { return esc(text).replace(/(#[\w]+|@[\w.]+)/g, '<span class="tag">$1</span>'); }
 function draftCard(run, d) {
     const platform = String(run.brief?.platform || "post").toLowerCase();
-    const shape = /tiktok|reel|short/.test(platform) ? "tiktok" : /instagram|facebook|threads/.test(platform) ? "square" : "wide";
+    const shape = { tiktok: "tiktok", instagram: "square" }[platform] || "wide";
     const card = el("div", "draft post " + shape), last = (d.history || []).at?.(-1) || null;
-    const ev = (CFG.events || []).find((e) => e.event_id === run.brief?.event_id) || null;
     const handle = CFG.brand?.handle || (CFG.client || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "");
     const st = d.scheduled ? ["scheduled", "Scheduled"] : d.status === "passed" ? ["passed", "Ready"] : ["needs_review", "Needs edits"];
     const platName = platform.replace(/^./, (c) => c.toUpperCase());
     card.insertAdjacentHTML("beforeend", `<div class="post-head"><span class="av"><span>${esc(CFG.brand?.icon || (CFG.client || "B")[0])}</span></span><div class="who"><b>${esc(handle)}</b><small>${esc(platName)} · Draft ${d.draft_id}</small></div><span class="status ${st[0]}">${st[1]}</span></div>`);
-    if (/email|newsletter/.test(platform)) card.insertAdjacentHTML("beforeend", `<div class="email-head">From <b>${esc(CFG.client || "")}</b> · ${esc(ev?.name || "Update")}</div>`);
     const media = el("div", "post-media");
     // The picture made for this draft. Blank until there is one, with a soft shimmer while it's being made.
     const P = brandP(), art = el("div", "post-art");
@@ -1171,7 +1120,7 @@ function draftCard(run, d) {
             const body = await api("/approve", { run_id: run.run_id, draft_id: d.draft_id, approved_by: name, text: ta.value !== d.text ? ta.value : null, force: d.status !== "passed" });
             note.className = "note ok"; note.textContent = whenFmt(body.scheduled_for);
             card.querySelector(".status").className = "status scheduled"; card.querySelector(".status").textContent = "Scheduled";
-            ta.readOnly = true; bump("approved"); refreshCalendars();
+            ta.readOnly = true; refreshCalendars();
         } catch (e) { note.className = "note err"; note.textContent = e.message; btn.disabled = false; }
     });
     return card;
@@ -1186,8 +1135,6 @@ async function refreshCalendars() {
 // ============ ASSISTANT ============
 const messages = $("messages"), userInput = $("user-input"), sendBtn = $("send-btn");
 let sessionId = null;
-const stats = { briefs: 0, calls: 0, drafts: 0, approved: 0 };
-function bump(key, n = 1) { stats[key] += n; const s = $("stat-" + key); if (s) s.textContent = stats[key]; }
 function loadAssistant(first) {
     if (first) {
         $("as-briefs").innerHTML = "";
@@ -1205,17 +1152,14 @@ function addMessage(role, html, isLoading = false) {
 async function send(textArg) {
     const text = (textArg ?? userInput.value).trim(); if (!text) return;
     userInput.value = ""; autosize(); sendBtn.disabled = true;
-    addMessage("user", esc(text).replace(/\n/g, "<br>")); bump("briefs");
+    addMessage("user", esc(text).replace(/\n/g, "<br>"));
     const loading = addMessage("assistant", "Working", true);
-    const started = Date.now();
     try {
         const data = await api("/chat", { message: text, session_id: sessionId });
         sessionId = data.session_id;
         const steps = data.tool_calls || [];
         if (data.route) messages.insertBefore(routeCard(data, steps.length), loading);
         steps.forEach((call, i) => {
-            bump("calls");
-            if (call.agent === "content") bump("drafts", (parseJSON(call.result)?.drafts || []).length);
             messages.insertBefore(toolCard(call, steps.length > 1 ? i + 1 : 0), loading);
         });
         loading.querySelector(".body").innerHTML = md(data.response);
@@ -1229,7 +1173,7 @@ sendBtn.addEventListener("click", () => send());
 $("new-chat").addEventListener("click", async () => {
     if (sessionId) await fetch("/clear?session_id=" + encodeURIComponent(sessionId), { method: "POST" });
     sessionId = null;
-    messages.innerHTML = `<div class="welcome" id="welcome"><h2 class="serif">What's the brief?</h2></div>`;
+    messages.innerHTML = `<div class="welcome" id="welcome"><h2>What's the brief?</h2></div>`;
 });
 
 // ============ start ============

@@ -14,9 +14,10 @@ With a photo, a failed image call still gives a picture: the type goes on the or
 """
 
 import io
-import json
+import os
 import threading
 import time
+import uuid
 from functools import lru_cache
 from pathlib import Path
 
@@ -40,7 +41,7 @@ class _Art(BaseModel):
 
 @lru_cache(maxsize=1)
 def look() -> dict:
-    ui = json.loads((config.DATA_DIR / "ui.json").read_text())
+    ui = brand.client_settings()
     return {"client": ui.get("client", ""), "tagline": ui.get("tagline", ""), **ui.get("brand", {})}
 
 
@@ -341,9 +342,6 @@ _lock = threading.Lock()
 
 def save(run_id: str, draft_id: int, data: bytes, alt: str) -> tuple[str, str]:
     """Store the picture and note it on the draft in the run file. Returns (file name, alt text)."""
-    import os
-    import uuid
-
     config.IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     name = f"{run_id}-{draft_id}-{uuid.uuid4().hex[:6]}.jpg"
     (config.IMAGES_DIR / name).write_bytes(data)
