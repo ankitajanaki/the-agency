@@ -9,6 +9,7 @@ dependencies = [
     "openai-agents[litellm]>=0.23",
     "google-cloud-aiplatform>=1.40.0",
     "faker>=40.69.0",
+    "pillow>=12.3.0",
 ]
 
 # Only `agency` is a Python package. Without this, anything that builds the project

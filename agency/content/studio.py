@@ -16,7 +16,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 
-from . import brand, config, critic, generator, rules
+from . import brand, config, critic, details, generator, rules
 from .schema import Brief, ContentResponse, ContentSource, Draft, ResearchQuote, ResearchTheme, Version
 
 # --- turning a request into a brief ---
@@ -63,7 +63,7 @@ def _infer_event(text: str, as_of: date) -> str | None:
 
 def brief_from_request(request: str, research=None, platform: str | None = None, event_id: str | None = None,
                        n_drafts: int | None = None, as_of: str | None = None, infer_event: bool = True,
-                       key_points: list[str] | None = None) -> Brief:
+                       key_points: list[str] | None = None, photo: str = "") -> Brief:
     """Build a Brief from a plain request like "draft three Instagram posts for this Saturday's run club".
     key_points are extra facts the post must carry (e.g. numbers from the Insights Analyst), added
     after the event's own."""
@@ -95,7 +95,7 @@ def brief_from_request(request: str, research=None, platform: str | None = None,
         platform=platform or "instagram", goal=goal or "Build awareness and bring neighbors in",
         key_points=key_points + [k for k in (extra_key_points or []) if k.strip()],
         event_id=event_id, research_themes=themes_from(research), n_drafts=min(max(n_drafts or config.N_DRAFTS, 1), 5),
-        as_of=as_of_d.isoformat(), request=request,
+        as_of=as_of_d.isoformat(), request=request, photo=photo,
     )
 
 
@@ -171,10 +171,28 @@ def run(brief: Brief, max_revisions: int | None = None, save: bool = True) -> Co
     return resp
 
 
-def create_posts(request: str, research=None, brief: Brief | None = None, **brief_kwargs) -> ContentResponse:
-    """The agent entry point: a sub-question (plus research handed forward) in, ContentResponse out."""
+def create_posts(request: str, research=None, brief: Brief | None = None, allow_missing: bool = False,
+                 **brief_kwargs) -> ContentResponse:
+    """The agent entry point: a sub-question (plus research handed forward) in, ContentResponse out.
+    Raises details.NeedsDetails if it's for an event and the date, time or place is nowhere to be
+    found; allow_missing drafts it anyway."""
     if brief is None:
         brief = brief_from_request(request, research=research, **brief_kwargs)
+        d, same, go_ahead = details.resolve(request, brief, keep_event=bool(brief_kwargs.get("event_id")))
+        if brief.event_id and not same:
+            # "A latte class this Friday" isn't Friday Night Sessions: drop the listed event it was
+            # matched to, so its host and time don't end up on this post.
+            brief = brief_from_request(request, research=research, **brief_kwargs, infer_event=False)
+        gaps = details.missing(d)
+        if gaps and not (allow_missing or go_ahead):
+            raise details.NeedsDetails(gaps, d.name)
+        points = []
+        if d and not brief.event_id:
+            points = [x for x in (d.date_display, d.time, d.place) if x]
+            points = ["When and where: " + ", ".join(points)] if points else []
+        elif d and d.place and d.place.lower() in request.lower():
+            points = [f"Where: {d.place}"]
+        brief = brief.model_copy(update={"details": d, "key_points": brief.key_points + points})
     elif research is not None and not brief.research_themes:
         brief = brief.model_copy(update={"research_themes": themes_from(research)})
     return run(brief)

@@ -8,6 +8,7 @@
     "short_name": "MarketMind",
     "handle": "marketmindcoffee",
     "icon": "☕",
+    "logo": "brand/logo.png",
     "colors": {
       "primary": "#7b4a2d",
       "accent": "#d9a066",

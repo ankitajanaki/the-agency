@@ -1,4 +1,6 @@
 runs/
 cache/
+media/
+images/
 scheduled.jsonl
 hidden_runs.json

@@ -28,6 +28,7 @@ from typing import Literal
 from agents import Agent, Runner, SQLiteSession, trace
 from pydantic import BaseModel, Field
 
+from .content.details import NeedsDetails
 from .content.studio import create_posts
 from .insights import InsightsAnswer, run_insights
 from .models import GEMINI_SETTINGS, gemini
@@ -94,6 +95,9 @@ You don't answer requests. You decide which specialists handle each one and what
    from the conversation the specialist needs. A short follow-up keeps the shape of the previous
    question and changes only what it names: after "Which campaign spent the most?", "And
    conversions?" means "Which campaign had the most conversions?".
+   For content, copy every date, time, place and host the user gave word for word, and never add
+   one they didn't give. When your last reply asked for an event's date, time or place, the user's
+   answer completes that request: route it to content with the original request plus the answer.
 3. If a step needs an earlier step's result, put it after that step and list the earlier step's
    number in uses_results_from. Write the sub-question as if the result were known ("Write an
    Instagram post celebrating our best-attended event"): it will be filled in before the step runs.
@@ -164,6 +168,7 @@ class StepResult:
     ok: bool = True
     data: object = field(default=None, repr=False)  # the specialist's own response object
     key_facts: list[str] = field(default_factory=list)  # facts handed forward from earlier steps
+    asks: str = ""  # a question the user has to answer before this step can run
 
 
 class HandOff(BaseModel):
@@ -305,6 +310,9 @@ async def run_plan(plan: RoutePlan, on_step=None) -> list[StepResult]:
                 data, output = await _run_content(question, [r.data for r in earlier if r.agent == "research"],
                                                   key_facts)
             result = StepResult(i, step.agent, question, output, data=data, key_facts=key_facts)
+        except NeedsDetails as e:  # an event post with no date, time or place: ask the user
+            result = StepResult(i, step.agent, question, json.dumps({"status": "needs_details", "answer": e.question}),
+                                key_facts=key_facts, asks=e.question)
         except Exception as e:  # missing index, credentials, model errors: report it, keep going
             message = f"The {AGENT_LABELS[step.agent]} failed: {type(e).__name__}: {str(e)[:300]}"
             result = StepResult(i, step.agent, question, json.dumps({"status": "error", "message": message}), ok=False)
@@ -330,6 +338,8 @@ surveys and reviews, and drafting social posts.
 - Lead with the answer, then the supporting detail. Answer every part of the message.
 - Keep numbers, names and quotes exactly as the specialists returned them. Never add numbers,
   quotes or facts they didn't give you.
+- If a result's status is "needs_details", no drafts were written: don't write any yourself. The
+  question to the user is added after your reply, so don't ask it.
 - If a specialist couldn't answer or failed, say so plainly and give what you have.
 - For research, keep quotes word for word with their document ids.
 - For drafts, show each draft's text and say they still need a person's approval before posting.
@@ -384,7 +394,11 @@ async def handle(message: str, session: SQLiteSession | None = None, on_plan=Non
         if on_plan:
             on_plan(plan)
         results = await run_plan(plan, on_step=on_step)
-        reply = await combine(message, plan, results)
+        asks = [r.asks for r in results if r.asks]
+        # A question on its own goes to the user as it is; otherwise the combiner works it in.
+        reply = asks[0] if asks and len(results) == 1 else await combine(message, plan, results)
+        if asks and asks[0] not in reply:
+            reply = f"{reply}\n\n{asks[0]}"
     if session:
         await session.add_items([{"role": "user", "content": message}, {"role": "assistant", "content": reply}])
     return Turn(reply, plan, results)

@@ -32,7 +32,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from .content import approval
+from .content import approval, images
 from .content import config as content_config
 from .content.schema import ContentResponse
 from .insights.db import DB_PATH
@@ -430,6 +430,24 @@ def attach_media(media_id: str, run_id: str) -> None:
 
 def media_for_run(run_id: str) -> dict | None:
     return next((m for m in _media() if run_id in m.get("runs", [])), None)
+
+
+def make_draft_image(run_id: str, draft_id: int, text: str | None = None, note: str = "") -> dict:
+    """Make the picture for one saved draft, on the run's inspiration photo if it has one."""
+    if not re.fullmatch(r"[\w-]+", run_id):
+        raise ValueError("Not a run id.")
+    try:
+        run = approval.load_run(run_id)
+    except approval.ApprovalError as e:
+        raise ValueError(str(e))
+    draft = next((d for d in run.drafts if d.draft_id == draft_id), None)
+    if draft is None:
+        raise ValueError(f"Run {run_id} has no draft {draft_id}.")
+    m = media_for_run(run_id)
+    photo = {"path": MEDIA_DIR / m["file"], "description": m.get("description", "")} if m else None
+    data, alt = images.make(run, draft, text=text, photo=photo, note=note)
+    name, alt = images.save(run_id, draft_id, data, alt)
+    return {"image": name, "alt_text": alt}
 
 
 HIDDEN_RUNS = content_config.RUNS_DIR.parent / "hidden_runs.json"
