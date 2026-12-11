@@ -34,6 +34,7 @@ from pydantic import BaseModel
 
 from agency import console
 from agency.content import approval
+from agency.content.details import NeedsDetails
 from agency.content.studio import create_posts
 from agency.research import research
 from agency.router import AGENT_LABELS, _run_insights, handle
@@ -283,20 +284,47 @@ class DraftRequest(BaseModel):
     event_id: str | None = None
     n_drafts: int | None = None
     media_id: str | None = None
+    allow_missing: bool = False   # draft an event post even without its date, time or place
 
 
 @app.post("/api/content/draft")
 async def content_draft(d: DraftRequest):
     media = console.media_item(d.media_id)
-    key_points = [f"The post goes with a photo: {media['description']}"] if media and media.get("description") else None
     try:
         r = await asyncio.to_thread(create_posts, d.request, platform=d.platform or None, event_id=d.event_id or None,
-                                    n_drafts=d.n_drafts or None, key_points=key_points)
+                                    n_drafts=d.n_drafts or None, photo=(media or {}).get("description", ""), allow_missing=d.allow_missing)
+    except NeedsDetails as e:
+        return {"needs_details": {"question": e.question, "missing": e.missing}}
     except Exception as e:
         raise _model_error("Content Studio", e)
     if media:
         console.attach_media(media["id"], r.run_id)
     return console.run_for_page(r.run_id)
+
+
+class ImageRequest(BaseModel):
+    run_id: str
+    draft_id: int
+    text: str | None = None   # the caption as edited on the page, if it was
+    note: str = ""            # what to change about the last picture
+
+
+@app.post("/api/content/image")
+async def content_image(q: ImageRequest):
+    try:
+        return await asyncio.to_thread(console.make_draft_image, q.run_id, q.draft_id, q.text, q.note.strip())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise _model_error("image model", e)
+
+
+@app.get("/content-image/{name}")
+def content_image_file(name: str):
+    path = console.content_config.IMAGES_DIR / name
+    if not re.fullmatch(r"[\w-]+\.jpg", name) or not path.exists():
+        raise HTTPException(status_code=404)
+    return FileResponse(path)
 
 
 class MediaUpload(BaseModel):

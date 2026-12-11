@@ -26,7 +26,16 @@ def brief_block(brief: Brief) -> str:
             + f"Capacity {facts['capacity']}. "
             + ("Serves alcohol: posts must say \"21+ with ID\"." if brief.serves_alcohol else "No alcohol is served.")
         )
-    if not facts:
+    d = brief.details
+    if d and not facts:
+        lines.append("Event: " + ". ".join(x for x in (
+            d.name, f"Date: {d.date_display}" if d.date else "", f"Time: {d.time}" if d.time else "",
+            f"Place: {d.place}" if d.place else "",
+            f"Host: {d.host} (credit by name, spelled exactly like this)" if d.host else "") if x)
+            + ". State the date, time and place. No alcohol is served.")
+        if d.past:
+            lines.append("This event has already happened: the post is a recap. Don't ask people to RSVP to it.")
+    if not facts and not d:
         # The platform CTA styles are written for events ("RSVP at the link in bio", "save a spot").
         # Without this, a post with no event asks for an RSVP to nothing, the critic marks it down,
         # and the reviser keeps it.
@@ -50,6 +59,8 @@ def brief_block(brief: Brief) -> str:
         lines.append("What guests told us (from the Customer Researcher):\n" + "\n".join(th))
     else:
         lines.append("What guests told us: no research was passed for this brief.")
+    if brief.photo:
+        lines.append(f"The post goes with a photo (background only, the post doesn't have to describe it): {brief.photo}")
     if brief.request:
         lines.append(f"Original request (facts it states are part of the brief): {brief.request}")
     return "\n\n".join(lines)

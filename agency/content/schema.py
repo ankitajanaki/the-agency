@@ -24,14 +24,34 @@ class ResearchTheme(BaseModel):
     quotes: list[ResearchQuote] = []
 
 
+class EventDetails(BaseModel):
+    """When and where, as the post and its picture state them (agency/content/details.py)."""
+
+    name: str = ""
+    date: str = ""       # ISO
+    time: str = ""       # "8am", "6:30pm to 9pm"
+    place: str = ""
+    host: str = ""
+    past: bool = False   # a recap: nothing left to invite people to
+
+    @property
+    def date_display(self) -> str:
+        from datetime import date
+
+        d = date.fromisoformat(self.date) if self.date else None
+        return f"{d.strftime('%a %b')} {d.day}" if d else ""
+
+
 class Brief(BaseModel):
     platform: Platform = "instagram"
     goal: str = Field("", description="What the post should achieve, e.g. 'RSVPs for Saturday's run club'")
     audience: str = "New York neighbors, runners of every pace, remote workers, students and music fans"
     key_points: list[str] = Field(default_factory=list, description="Facts the post must carry")
     event_id: str | None = None
+    details: EventDetails | None = Field(None, description="When and where, for an event post")
     research_themes: list[ResearchTheme] = []
     n_drafts: int = 3
+    photo: str = Field("", description="What the photo the post goes with shows, if the person picked one")
     serves_alcohol: bool = False
     as_of: str | None = Field(None, description="ISO date the post is written on; default today")
     request: str = Field("", description="The original request, if the brief was built from one")
@@ -82,6 +102,7 @@ class Draft(BaseModel):
     status: Literal["passed", "needs_review"]  # passed = no rule errors and every rubric item >= pass score
     text: str
     alt_text: str
+    image: str | None = None  # file in data/content/images, once the picture has been made
     research_doc_ids: list[str] = []
     history: list[Version]  # first draft first; the final text is the best version
 

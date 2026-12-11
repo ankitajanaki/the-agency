@@ -24,6 +24,7 @@ class ScheduledPost(BaseModel):
     event_id: str | None
     text: str
     alt_text: str
+    image: str | None = None  # file in data/content/images
     status: str = "scheduled"
     scheduled_for: str
     approved_by: str
@@ -78,7 +79,7 @@ def approve(run_id: str, draft_id: int, approved_by: str, scheduled_for: str | N
     if any(p.post_id == post_id for p in scheduled()):
         raise ApprovalError(f"{post_id} is already scheduled.")
     post = ScheduledPost(post_id=post_id, run_id=run_id, draft_id=draft_id, platform=run.brief.platform,
-                         event_id=run.brief.event_id, text=final_text, alt_text=d.alt_text,
+                         event_id=run.brief.event_id, text=final_text, alt_text=d.alt_text, image=d.image,
                          scheduled_for=scheduled_for or _default_slot(run.brief.event_id), approved_by=approved_by,
                          approved_at=datetime.now().isoformat(timespec="seconds"), research_doc_ids=d.research_doc_ids)
     config.SCHEDULED_PATH.parent.mkdir(parents=True, exist_ok=True)
