@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 from . import config
@@ -17,10 +18,11 @@ class DiskCache:
     name (use DiskCache.get_instance), writes are atomic (temp file, then rename), and an
     unreadable cache file is treated as empty instead of crashing."""
 
+    cache_dir = config.CACHE_DIR
     _instances: dict = {}
 
     def __init__(self, name: str):
-        self.path = config.CACHE_DIR / f"{name}.json"
+        self.path = self.cache_dir / f"{name}.json"
         self.lock = threading.Lock()
         try:
             self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
@@ -81,21 +83,16 @@ def client(location: str):
 
 # --- Embeddings ---
 
-_embed_cache = None
-
-
 def embed(texts: list[str], task_type: str, batch_size: int = 50) -> list[list[float]]:
     """Embed texts with the Vertex embedding model. task_type: RETRIEVAL_DOCUMENT or RETRIEVAL_QUERY."""
-    global _embed_cache
     from google.genai import types
 
-    if _embed_cache is None:
-        _embed_cache = DiskCache.get_instance("query_embeddings")
+    cache = DiskCache.get_instance("query_embeddings")
     use_cache = task_type == "RETRIEVAL_QUERY"  # documents are cached in the index itself
     out: list[list[float] | None] = [None] * len(texts)
     todo = []
     for i, t in enumerate(texts):
-        hit = _embed_cache.get(DiskCache.key(config.EMBED_MODEL, config.EMBED_DIM, task_type, t)) if use_cache else None
+        hit = cache.get(DiskCache.key(config.EMBED_MODEL, config.EMBED_DIM, task_type, t)) if use_cache else None
         if hit:
             out[i] = hit
         else:
@@ -115,39 +112,41 @@ def embed(texts: list[str], task_type: str, batch_size: int = 50) -> list[list[f
         )
         return idx, [list(e.values) for e in resp.embeddings]
 
-    from concurrent.futures import ThreadPoolExecutor
-
     with ThreadPoolExecutor(max_workers=8) as ex:
         for idx, vecs in ex.map(run, batches):
             for i, v in zip(idx, vecs):
                 out[i] = v
                 if use_cache:
-                    _embed_cache.put(DiskCache.key(config.EMBED_MODEL, config.EMBED_DIM, task_type, texts[i]), v)
+                    cache.put(DiskCache.key(config.EMBED_MODEL, config.EMBED_DIM, task_type, texts[i]), v)
     return out
 
 
 # --- Gemini, structured output ---
 
-def generate_json(prompt: str, schema, system: str | None = None, cache_name: str | None = None):
-    """Call Gemini and parse the reply into the given pydantic model (or a dict if parsing fails)."""
+def call_json(prompt: str, schema, system: str | None, *, model: str, location: str, temperature: float = 0.0):
+    """One Gemini call with structured output, parsed into the pydantic `schema`."""
     from google.genai import types
 
-    cache = DiskCache.get_instance(cache_name) if cache_name else None
-    key = DiskCache.key(config.LLM_MODEL, system, prompt, schema.__name__)
-    if cache and (hit := cache.get(key)):
-        return schema.model_validate(hit)
-    c = client(config.LLM_LOCATION)
-    resp = c.models.generate_content(
-        model=config.LLM_MODEL,
+    resp = client(location).models.generate_content(
+        model=model,
         contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=system,
-            temperature=0,
+            temperature=temperature,
             response_mime_type="application/json",
             response_schema=schema,
         ),
     )
-    parsed = resp.parsed if resp.parsed is not None else schema.model_validate_json(resp.text)
+    return resp.parsed if resp.parsed is not None else schema.model_validate_json(resp.text)
+
+
+def generate_json(prompt: str, schema, system: str | None = None, cache_name: str | None = None):
+    """call_json with the researcher's model, cached on disk when given a cache_name."""
+    cache = DiskCache.get_instance(cache_name) if cache_name else None
+    key = DiskCache.key(config.LLM_MODEL, system, prompt, schema.__name__)
+    if cache and (hit := cache.get(key)):
+        return schema.model_validate(hit)
+    parsed = call_json(prompt, schema, system, model=config.LLM_MODEL, location=config.LLM_LOCATION)
     if cache:
         cache.put(key, parsed.model_dump())
     return parsed

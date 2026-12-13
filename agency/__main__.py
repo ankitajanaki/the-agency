@@ -28,6 +28,8 @@ def print_step(r):
     if r.key_facts:
         print(f"     key facts: {r.key_facts}")
     print(f"     {r.output[:250]}")
+    for d in getattr(r.data, "drafts", None) or []:  # the reply only summarizes drafts; show them here
+        print(f"\n     Draft {d.draft_id} ({d.angle}, {d.status}):\n     " + d.text.replace("\n", "\n     "))
 
 
 async def main(messages: list[str]) -> None:

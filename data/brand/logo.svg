@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 240" width="930" height="240" role="img" aria-label="MarketMind Coffee">
+<rect width="930" height="240" rx="120" fill="#f6ece1"/><g transform="translate(20 20)"><circle cx="100" cy="100" r="96" fill="#7b4a2d"/>
+<path d="M66 86 V52 Q66 42 73 50 L95 74 L117 50 Q124 42 124 52 V86" fill="none" stroke="#d9a066" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 102 H140 V122 A36 36 0 0 1 104 158 H86 A36 36 0 0 1 50 122 Z" fill="#f6ece1"/>
+<path d="M140 110 H146 A16 16 0 0 1 146 142 H135" fill="none" stroke="#f6ece1" stroke-width="9" stroke-linecap="round"/></g>
+<text x="250" y="128" font-family="Avenir Next, Avenir, Helvetica Neue, Segoe UI, sans-serif" font-size="104" font-weight="700" fill="#3b2418" textLength="590" lengthAdjust="spacingAndGlyphs">MarketMind</text>
+<text x="255" y="190" font-family="Avenir Next, Avenir, Helvetica Neue, Segoe UI, sans-serif" font-size="52" font-weight="600" fill="#7b4a2d" textLength="350" lengthAdjust="spacing">COFFEE</text></svg>

@@ -10,30 +10,29 @@ already shows its data, plus the multi-agent Assistant:
                        draft posts (optionally with a photo) and approve them
   Assistant            the router (plan, run, combine) across all three, with each step shown
 
-The client and its sample briefs come from data/ui.json, its campaigns and upcoming events from
-data/events.json, so the page works for any client. Landing data and uploads: agency/console.py.
+The client and its sample briefs come from data/ui.json, its events from data/events.json, so the page works for any client. Landing data and uploads: agency/console.py.
 
     uv run app.py    # then open http://localhost:8000
 
 Needs the marketing database and its mappings (see README), and gcloud credentials for Gemini.
 """
 
+import asyncio
 import json
 import os
+import re
 import uuid
 from pathlib import Path
 
 import uvicorn
 from agents import SQLiteSession
-import asyncio
-import re
-
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from agency import console
 from agency.content import approval
+from agency.content.details import NeedsDetails
 from agency.content.studio import create_posts
 from agency.research import research
 from agency.router import AGENT_LABELS, _run_insights, handle
@@ -58,11 +57,7 @@ def _step_result(r) -> str:
     warnings."""
     if r.agent != "content" or r.data is None:
         return r.output
-    data = r.data.model_dump(mode="json")
-    for d in data.get("drafts", []):
-        final = next((v for v in reversed(d.get("history", [])) if v["text"] == d["text"]), None)
-        d["history"] = [final] if final else []
-    return json.dumps(data)
+    return json.dumps(console.page_data(r.data))
 
 
 class ChatResponse(BaseModel):
@@ -134,26 +129,18 @@ def scheduled():
     return [p.model_dump() for p in reversed(approval.scheduled())]
 
 
-# --- Page config: the client, its campaigns and upcoming events, sample briefs ---
-
-DATA_DIR = Path(__file__).parent / "data"
-
-
-def _read_json(path: Path) -> dict:
-    return json.loads(path.read_text()) if path.exists() else {}
-
+# --- Page config: the client, its events, sample briefs ---
 
 @app.get("/config")
 def ui_config():
-    ui = _read_json(DATA_DIR / "ui.json")
-    events = _read_json(DATA_DIR / "events.json")
+    ui = console.read_json(console.DATA / "ui.json", {})
+    events = console.read_json(console.DATA / "events.json", {})
     return {
         "client": ui.get("client", "Client"),
         "tagline": ui.get("tagline", ""),
         "brand": ui.get("brand", {}),
         "as_of": os.getenv("CONTENT_AS_OF", ui.get("as_of", "")),
         "sample_briefs": ui.get("sample_briefs", []),
-        "campaigns": events.get("campaigns", []),
         "upcoming": [e for e in events.get("events", []) if e.get("scheduled")],
         "events": [{k: e.get(k) for k in ("event_id", "name", "event_date", "host_name", "campaign_id", "scheduled")}
                    for e in events.get("events", [])],
@@ -283,20 +270,47 @@ class DraftRequest(BaseModel):
     event_id: str | None = None
     n_drafts: int | None = None
     media_id: str | None = None
+    allow_missing: bool = False   # draft an event post even without its date, time or place
 
 
 @app.post("/api/content/draft")
 async def content_draft(d: DraftRequest):
     media = console.media_item(d.media_id)
-    key_points = [f"The post goes with a photo: {media['description']}"] if media and media.get("description") else None
     try:
         r = await asyncio.to_thread(create_posts, d.request, platform=d.platform or None, event_id=d.event_id or None,
-                                    n_drafts=d.n_drafts or None, key_points=key_points)
+                                    n_drafts=d.n_drafts or None, photo=(media or {}).get("description", ""), allow_missing=d.allow_missing)
+    except NeedsDetails as e:
+        return {"needs_details": {"question": e.question, "missing": e.missing}}
     except Exception as e:
         raise _model_error("Content Studio", e)
     if media:
         console.attach_media(media["id"], r.run_id)
     return console.run_for_page(r.run_id)
+
+
+class ImageRequest(BaseModel):
+    run_id: str
+    draft_id: int
+    text: str | None = None   # the caption as edited on the page, if it was
+    note: str = ""            # what to change about the last picture
+
+
+@app.post("/api/content/image")
+async def content_image(q: ImageRequest):
+    try:
+        return await asyncio.to_thread(console.make_draft_image, q.run_id, q.draft_id, q.text, q.note.strip())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise _model_error("image model", e)
+
+
+@app.get("/content-image/{name}")
+def content_image_file(name: str):
+    path = console.content_config.IMAGES_DIR / name
+    if not re.fullmatch(r"[\w-]+\.jpg", name) or not path.exists():
+        raise HTTPException(status_code=404)
+    return FileResponse(path)
 
 
 class MediaUpload(BaseModel):

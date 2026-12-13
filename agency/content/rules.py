@@ -156,15 +156,12 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
             err("unbriefed_offer", f'"{m.group(0)}" announces a price or offer that is not in the brief (compliance rule 7). Remove it.')
 
     # --- compliance rule 7: changes the brief doesn't back ("we turned it down a notch") ---
-    if not brief.key_points or not any(_overlap(kp, text) for kp in brief.key_points):
-        for m in re.finditer(brand.CHANGE_CLAIM_RE, tn):
+    if m := re.search(brand.CHANGE_CLAIM_RE, tn):
+        if any(_overlap(point, text) for point in brief.key_points):
+            warn("check_change", f'"{m.group(0)}": make sure this matches the brief\'s key points exactly.')
+        else:
             err("unbacked_change", f'"{m.group(0)}" claims a change the brief doesn\'t list (compliance rule 7). '
                                    "Acknowledge the feedback without saying what changed, or drop it.")
-            break
-    else:
-        for m in re.finditer(brand.CHANGE_CLAIM_RE, tn):
-            warn("check_change", f'"{m.group(0)}": make sure this matches the brief\'s key points exactly.')
-            break
 
     # --- key points: the brief says the post must carry them ---
     for kp in brief.key_points:
@@ -203,7 +200,7 @@ def check(text: str, brief: Brief, alt_text: str | None = None) -> list[RuleViol
         err("all_caps", f"No all-caps words ({', '.join(sorted(set(caps)))}); the voice is laid-back.")
 
     # --- alt text ---
-    if alt_text is not None and brief.platform in ("instagram", "tiktok", "x", "linkedin") and not alt_text.strip():
+    if alt_text is not None and not alt_text.strip():
         warn("alt_text", "Add alt text for the image.")
     return out
 

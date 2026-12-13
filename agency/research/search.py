@@ -51,7 +51,7 @@ passage helps answer the question, from 0 (unrelated) to 10 (directly answers it
 only shares words with the question but is about something else scores low. Rate every passage."""
 
 
-def _corpus_hash(chunks: list[Chunk]) -> str:
+def corpus_hash(chunks: list[Chunk]) -> str:
     h = hashlib.sha256()
     for c in chunks:
         h.update(c.chunk_id.encode() + b"\0" + c.index_text.encode())
@@ -74,18 +74,17 @@ class ResearchIndex:
         return array("f", (x / n for x in v))
 
     @classmethod
-    def build(cls, embed_fn=None) -> "ResearchIndex":
+    def build(cls) -> "ResearchIndex":
         """Chunk the corpus, embed every chunk, and save the vectors to INDEX_DIR."""
-        embed_fn = embed_fn or (lambda texts: vertex.embed(texts, "RETRIEVAL_DOCUMENT"))
         chunks = chunk_documents(load_documents())
-        vectors = embed_fn([c.index_text for c in chunks])
+        vectors = vertex.embed([c.index_text for c in chunks], "RETRIEVAL_DOCUMENT")
         config.INDEX_DIR.mkdir(parents=True, exist_ok=True)
         flat = array("f")
         for v in vectors:
             flat.extend(v)
         (config.INDEX_DIR / "vectors.f32").write_bytes(flat.tobytes())
         (config.INDEX_DIR / "meta.json").write_text(json.dumps({
-            "corpus_hash": _corpus_hash(chunks), "model": config.EMBED_MODEL, "dim": len(vectors[0]),
+            "corpus_hash": corpus_hash(chunks), "model": config.EMBED_MODEL, "dim": len(vectors[0]),
             "chunk_ids": [c.chunk_id for c in chunks],
         }))
         return cls(chunks, vectors)
@@ -99,7 +98,7 @@ class ResearchIndex:
                 raise FileNotFoundError("No research index. Run `uv run scripts/build_research_index.py` first.")
             return cls(chunks, None)
         meta = json.loads(meta_path.read_text())
-        if meta["corpus_hash"] != _corpus_hash(chunks) or meta["model"] != config.EMBED_MODEL:
+        if meta["corpus_hash"] != corpus_hash(chunks) or meta["model"] != config.EMBED_MODEL:
             raise RuntimeError("The research index is stale (corpus or embedding model changed). "
                                "Rerun `uv run scripts/build_research_index.py`.")
         flat = array("f")

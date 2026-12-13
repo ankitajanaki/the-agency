@@ -38,7 +38,6 @@ rng = random.Random(SEED)
 LAST_DAY = "2026-12-06"  # research runs to the same last day as the marketing database
 # Only events that have already happened get feedback (EVT-032 and EVT-033 are scheduled).
 EVENTS_BY_ID = {e["event_id"]: e for e in EVENTS["events"] if e["event_date"] <= LAST_DAY}
-POPUP_IDS = [i for i, e in EVENTS_BY_ID.items() if e["type"] == "popup"]
 OPENING_IDS = [i for i, e in EVENTS_BY_ID.items() if e["type"] == "grand_opening"]
 RUN_IDS = [i for i, e in EVENTS_BY_ID.items() if e["type"] == "run_club"]
 DJ_IDS = [i for i, e in EVENTS_BY_ID.items() if e["type"] == "dj_night"]
