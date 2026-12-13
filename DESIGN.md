@@ -37,6 +37,8 @@ The orchestration is featured in the router planner agent, which reads a request
 ### Hand-Offs and Interactions
 There is a small hand-off agent that takes previous answers from an agent for the following steps for the other agents. For example, there are placeholder values throughout the next step questions that look like {highest_attended_event}, which get filled later with the actual database values like {Grand Opening}. The dependencies and order of agent calls is known by the orchestrator agent.
 
+### Diagram
+![Diagram](Diagram.jpg)
 
 ## Evaluation
 Our main goal is to see whether a small business owner can do marketing tasks with The Agency without needing a marketing team. Busineess owners may use it for tasks like understanding campaign results, making sense of customer feedback, creating marketing content, and combining results from different agents. 
