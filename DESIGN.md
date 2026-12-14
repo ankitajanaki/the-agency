@@ -5,12 +5,14 @@ As a small business owner or early-stage startup founder, I want to be able to d
 ## Design
 The Agency is broken down into several components. There are three key specialist agents, namely, the insights analyst, the customer researcher, and the content studio strategist.  Beyond these specialists, there is a key orchestrator agent that plans and routes requests to the appropriate agents in the appropriate order such that a cohesive output response can be produced.
 
+Overall, there aren’t really any write abilities given to the agents to the data and to the environment. There is a small hand off agent that passes information between agents as needed in the required format. Users do have “write” abilities via the upload features (CSV uploads for the marketing.db, media, research, and conversations.db content). For social post approvals, the approvals are “writes.”
+
 ### Insights Analyst
 To elaborate further on the various specialists, the insights analyst agent employs Text2SQL over a generated mock marketing database. 
 
 <details>
 <summary>Data</summary>
-The data for the insights analyst comes from a SQLite marketing database. It is created using the generate_marketing_data.py file in the repo under /scripts. All of the data is fictional, and we leverage faker and embed “trends” and “patterns” into the data.
+The data for the insights analyst comes from a SQLite marketing database. It is created using the generate_marketing_data.py file in the repo under /scripts. All of the data is fictional, and we leverage faker and embed “trends” and “patterns” into the data. The data is in data/marketing.db and data/marketing_mappings.json.
 </details>
 
 ### Customer Researcher
@@ -18,7 +20,7 @@ The customer researcher leverages RAG, and it leverages hybrid search and rerank
 
 <details>
 <summary>Data</summary>
-The data for the customer researcher comes from documents. These documents are interview transcripts, surveys, and reviews. To reiterate, this is mock data. The interview transcripts were generated using an LLM, and the survey data connects with the marketing database via event_ids.
+The data for the customer researcher comes from documents. These documents are interview transcripts, surveys, and reviews. To reiterate, this is mock data. The interview transcripts were generated using an LLM, and the survey data connects with the marketing database via event_ids. The data is in data/research/corpus.jsonl, data/research/uploads.jsonl, and index/events.json. There is a cache of calls to the model maintained for this agent, so writes happen to data/research/cache.
 </details>
 
 ### Content Studio
@@ -26,15 +28,17 @@ Lastly, the content studio strategist is the in-house “content creator.” Thi
 
 <details>
 <summary>Data</summary>
-The data for the content studio comes from brand documents. This includes a brand voice guide, platform rules, and compliance rules.
+The data for the content studio comes from brand documents. This includes a brand voice guide, platform rules, and compliance rules. The data is in data/brand/*, events.json, ui.json, and anything else that gets uploaded. Runs are saved, hence written, to data/content/runs/{run_id}.json. For images that are uploaded, they are saved to images/, and the cache is maintained under cache/.
 </details>
 
 ### Orchestrator
-The orchestration is featured in the router planner agent, which reads a request and prior context before creating a structured plan that details the specialist agents required for the request and their dependencies.
+The orchestration is featured in the router planner agent, which reads a request and prior context before creating a structured plan that details the specialist agents required for the request and their dependencies. The last 12 messages are saved as chat history for memory reference.
 
 ### Hand-Offs and Interactions
 There is a small hand-off agent that takes previous answers from an agent for the following steps for the other agents. For example, there are placeholder values throughout the next step questions that look like {highest_attended_event}, which get filled later with the actual database values like {Grand Opening}. The dependencies and order of agent calls is known by the orchestrator agent.
 
+### Diagram
+![Diagram](Diagram.jpg)
 
 ## Evaluation
 Our main goal is to see whether a small business owner can do marketing tasks with The Agency without needing a marketing team. Busineess owners may use it for tasks like understanding campaign results, making sense of customer feedback, creating marketing content, and combining results from different agents. 
